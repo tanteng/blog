@@ -248,6 +248,138 @@
     }
    ],
    "cameras": []
+  },
+  {
+   "id": "hongkong",
+   "color": "#fbd38d",
+   "slug": "",
+   "title": "香港",
+   "subtitle": "香港",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "香港",
+     "lat": 22.3193,
+     "lng": 114.1694
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "macau",
+   "color": "#fed7e2",
+   "slug": "",
+   "title": "澳门",
+   "subtitle": "澳门",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "澳门",
+     "lat": 22.1987,
+     "lng": 113.5439
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "changbaishan",
+   "color": "#b2f5ea",
+   "slug": "",
+   "title": "长白山",
+   "subtitle": "长白山",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "长白山",
+     "lat": 42.0062,
+     "lng": 128.0574
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "xishuangbanna",
+   "color": "#9ae6b4",
+   "slug": "",
+   "title": "西双版纳",
+   "subtitle": "西双版纳",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "西双版纳",
+     "lat": 22.0088,
+     "lng": 100.7972
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "guilin",
+   "color": "#c4b5fd",
+   "slug": "",
+   "title": "桂林",
+   "subtitle": "桂林",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "桂林",
+     "lat": 25.2736,
+     "lng": 110.2902
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "xian",
+   "color": "#fca5a5",
+   "slug": "",
+   "title": "西安",
+   "subtitle": "西安",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "西安",
+     "lat": 34.3416,
+     "lng": 108.9398
+    }
+   ],
+   "cameras": []
   }
  ]
 }

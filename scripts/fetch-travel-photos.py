@@ -111,6 +111,48 @@ MANUAL_TRIPS = [
         "subtitle": "巴厘岛",
         "places": [{"name": "巴厘岛", "lat": -8.4095, "lng": 115.1889}],
     },
+    {
+        "id": "hongkong",
+        "color": "#fbd38d",
+        "title": "香港",
+        "subtitle": "香港",
+        "places": [{"name": "香港", "lat": 22.3193, "lng": 114.1694}],
+    },
+    {
+        "id": "macau",
+        "color": "#fed7e2",
+        "title": "澳门",
+        "subtitle": "澳门",
+        "places": [{"name": "澳门", "lat": 22.1987, "lng": 113.5439}],
+    },
+    {
+        "id": "changbaishan",
+        "color": "#b2f5ea",
+        "title": "长白山",
+        "subtitle": "长白山",
+        "places": [{"name": "长白山", "lat": 42.0062, "lng": 128.0574}],
+    },
+    {
+        "id": "xishuangbanna",
+        "color": "#9ae6b4",
+        "title": "西双版纳",
+        "subtitle": "西双版纳",
+        "places": [{"name": "西双版纳", "lat": 22.0088, "lng": 100.7972}],
+    },
+    {
+        "id": "guilin",
+        "color": "#c4b5fd",
+        "title": "桂林",
+        "subtitle": "桂林",
+        "places": [{"name": "桂林", "lat": 25.2736, "lng": 110.2902}],
+    },
+    {
+        "id": "xian",
+        "color": "#fca5a5",
+        "title": "西安",
+        "subtitle": "西安",
+        "places": [{"name": "西安", "lat": 34.3416, "lng": 108.9398}],
+    },
 ]
 
 # 每段旅行在页面上最多展示几张（其余跳转相册站）
