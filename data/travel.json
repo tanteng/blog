@@ -1,0 +1,187 @@
+{
+ "source": "https://photos.tanteng.space",
+ "home": {
+  "name": "深圳",
+  "lat": 22.5431,
+  "lng": 114.0579
+ },
+ "total": 217,
+ "trips": [
+  {
+   "id": "malaysia",
+   "color": "#63b3ed",
+   "slug": "马来西亚之旅",
+   "title": "马来西亚",
+   "subtitle": "槟城 · 兰卡威",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E9%A9%AC%E6%9D%A5%E8%A5%BF%E4%BA%9A%E4%B9%8B%E6%97%85",
+   "start": "2026-11-05",
+   "end": "2026-11-09",
+   "count": 59,
+   "shown": 10,
+   "geoCount": 29,
+   "places": [
+    {
+     "name": "槟城",
+     "lat": 5.4141,
+     "lng": 100.3288
+    },
+    {
+     "name": "兰卡威",
+     "lat": 6.35,
+     "lng": 99.8
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     56
+    ],
+    [
+     "Apple iPhone 16 Pro Max",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "egypt",
+   "color": "#f6ad55",
+   "slug": "埃及之旅",
+   "title": "埃及",
+   "subtitle": "开罗 · 亚历山大 · 卢克索 · 红海",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E5%9F%83%E5%8F%8A%E4%B9%8B%E6%97%85",
+   "start": "2026-10-02",
+   "end": "2026-10-08",
+   "count": 72,
+   "shown": 10,
+   "geoCount": 17,
+   "places": [
+    {
+     "name": "开罗",
+     "lat": 30.0444,
+     "lng": 31.2357
+    },
+    {
+     "name": "亚历山大",
+     "lat": 31.2001,
+     "lng": 29.9187
+    },
+    {
+     "name": "卢克索",
+     "lat": 25.6872,
+     "lng": 32.6396
+    },
+    {
+     "name": "赫尔格达",
+     "lat": 27.2579,
+     "lng": 33.8116
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     65
+    ],
+    [
+     "Apple iPhone 16 Pro Max",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "korea",
+   "color": "#68d391",
+   "slug": "韩国之旅",
+   "title": "韩国",
+   "subtitle": "济州岛",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E9%9F%A9%E5%9B%BD%E4%B9%8B%E6%97%85",
+   "start": "2026-05-04",
+   "end": "2026-05-08",
+   "count": 24,
+   "shown": 10,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "济州岛",
+     "lat": 33.38,
+     "lng": 126.55
+    }
+   ],
+   "cameras": [
+    [
+     "Nikon FM2",
+     13
+    ],
+    [
+     "SONY ILCE-7M4",
+     8
+    ],
+    [
+     "Apple iPhone 16 Pro Max",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "jiuzhaigou",
+   "color": "#b794f4",
+   "slug": "九寨沟",
+   "title": "九寨沟",
+   "subtitle": "川西 · 九寨沟",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E4%B9%9D%E5%AF%A8%E6%B2%9F",
+   "start": "2024-10-25",
+   "end": "2024-10-25",
+   "count": 12,
+   "shown": 10,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "九寨沟",
+     "lat": 33.26,
+     "lng": 103.92
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     12
+    ]
+   ]
+  },
+  {
+   "id": "russia",
+   "color": "#fc8181",
+   "slug": "俄罗斯",
+   "title": "俄罗斯",
+   "subtitle": "莫斯科 · 圣彼得堡",
+   "description": "让人印象深刻的一次旅行！",
+   "albumUrl": "https://photos.tanteng.space/album/%E4%BF%84%E7%BD%97%E6%96%AF",
+   "start": "2024-10-04",
+   "end": "2024-10-10",
+   "count": 50,
+   "shown": 10,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "莫斯科",
+     "lat": 55.7558,
+     "lng": 37.6173
+    },
+    {
+     "name": "圣彼得堡",
+     "lat": 59.9343,
+     "lng": 30.3351
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     50
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{{ define "header" }}
+  {{/* 不用站点的封面 banner：这一页的主角是地球，导航直接叠在深色舞台上 */}}
+  <div class="tv-topbar">
+    {{ partials.Include "site-navigation.html" . }}
+  </div>
+{{ end }}
+
+{{ define "head" }}
+  {{ partials.Include "head-additions.html" . }}
+  {{/* three.js 走本地 vendor（static/interactive/lib/three），不走 CDN */}}
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/interactive/lib/three/three.module.min.js",
+      "three/addons/": "/interactive/lib/three/"
+    }
+  }
+  </script>
+{{ end }}
+
+{{ define "main" }}
+{{- $data := site.Data.travel -}}
+
+<section class="tv-hero">
+  <div class="tv-stage" id="tv-stage">
+    <canvas id="tv-canvas" class="tv-canvas" aria-label="点阵地球，标出每段旅行去过的城市"></canvas>
+    <div class="tv-overlay" id="tv-overlay" aria-hidden="true"></div>
+
+    <div class="tv-head">
+      <h1 class="tv-title">旅行足迹</h1>
+    </div>
+
+    <div class="tv-foot">
+      <div class="tv-chips" id="tv-chips" role="group" aria-label="按旅行筛选照片">
+        <button type="button" class="tv-chip" data-trip="" aria-pressed="true">全部</button>
+        {{- range $data.trips }}
+        <button type="button" class="tv-chip" data-trip="{{ .id }}" aria-pressed="false" style="--tv-color: {{ .color }}">{{ .title }}</button>
+        {{- end }}
+      </div>
+      <p class="tv-hint" id="tv-hint">拖拽旋转地球 · 点城市光点或标签筛选</p>
+    </div>
+  </div>
+</section>
+
+<section class="tv-main">
+  {{- range $data.trips }}
+  {{- $start := time.AsTime .start }}
+  {{- $end := time.AsTime .end }}
+  <article class="tv-trip" id="trip-{{ .id }}" data-trip="{{ .id }}" style="--tv-color: {{ .color }}">
+    <header class="tv-trip-head">
+      <h2 class="tv-trip-title">
+        {{ .title }}
+        <span class="tv-trip-sub">{{ .subtitle }}</span>
+      </h2>
+      <p class="tv-trip-meta">
+        <span class="tv-trip-date">
+          {{ $start.Format "2006.01.02" }}
+          {{- if ne ($start.Format "2006") ($end.Format "2006") }} — {{ $end.Format "2006.01.02" }}
+          {{- else if ne ($start.Format "01.02") ($end.Format "01.02") }} — {{ $end.Format "01.02" }}
+          {{- end }}
+        </span>
+        <span class="tv-dot" aria-hidden="true">·</span>
+        <span>{{ .count }} 张</span>
+        {{- with .cameras }}
+        <span class="tv-dot" aria-hidden="true">·</span>
+        <span class="tv-trip-cams">{{ range $i, $cam := . }}{{ if $i }}、{{ end }}{{ index $cam 0 }}{{ end }}</span>
+        {{- end }}
+      </p>
+      <a class="tv-trip-link" href="{{ .albumUrl }}" target="_blank" rel="noopener">在相册里看全部 {{ .count }} 张 →</a>
+    </header>
+    <div class="tv-grid" data-trip="{{ .id }}">
+      <noscript><p class="tv-noscript">照片墙需要启用 JavaScript，可直接前往相册查看。</p></noscript>
+    </div>
+  </article>
+  {{- end }}
+</section>
+
+<div class="tv-lightbox" id="tv-lightbox" role="dialog" aria-modal="true" aria-label="照片大图" hidden>
+  <button type="button" class="tv-lb-btn tv-lb-close" id="tv-lb-close" aria-label="关闭">×</button>
+  <button type="button" class="tv-lb-btn tv-lb-prev" id="tv-lb-prev" aria-label="上一张">‹</button>
+  <figure class="tv-lb-figure">
+    <div class="tv-lb-media">
+      <img id="tv-lb-img" alt="">
+      <span class="tv-lb-spinner" aria-hidden="true"></span>
+      <p class="tv-lb-error">图片加载失败，可点下方链接在相册中查看</p>
+    </div>
+    <figcaption class="tv-lb-cap">
+      <p class="tv-lb-count" id="tv-lb-count"></p>
+      <h3 class="tv-lb-title" id="tv-lb-title"></h3>
+      <p class="tv-lb-desc" id="tv-lb-desc"></p>
+      <p class="tv-lb-meta" id="tv-lb-meta"></p>
+      <a class="tv-lb-link" id="tv-lb-link" href="#" target="_blank" rel="noopener">在相册中查看 →</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="tv-lb-btn tv-lb-next" id="tv-lb-next" aria-label="下一张">›</button>
+</div>
+
+{{/* 旅行元信息内联给前端（3KB），照片明细走 /js/travel/photos.json */}}
+<script type="application/json" id="tv-meta">{{ $data | jsonify | safeJS }}</script>
+<script type="module" src="/js/travel/main.js"></script>
+{{ end }}

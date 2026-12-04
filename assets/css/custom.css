@@ -645,3 +645,514 @@ article.page-nasa-lunar-photography-guide .nested-copy-line-height p > img {
 .nested-copy-line-height b {
   -webkit-text-stroke: 0.03em currentColor;
 }
+
+/* ------------------------------------------------------------------
+ * 旅行足迹页（layouts/_default/travel.html + static/js/travel/main.js）
+ *
+ * 顶部是深色的点阵地球舞台，下方是按旅行分组的照片墙（浅色，与站点一致）。
+ * 球面只有均匀点阵和经纬线，不含陆地轮廓与国界 —— 详见 main.js 顶部注释。
+ *
+ * 颜色 token 与 static/interactive/lib/core/interactive.css 的 --ix-* 对齐，
+ * 演示页和这一页看起来是同一套视觉。
+ * ------------------------------------------------------------------ */
+.tv-topbar {
+  background: #0f1115;
+}
+
+.tv-hero {
+  --tv-bg: #0f1115;
+  --tv-text: #e8eaed;
+  --tv-dim: #9aa0a6;
+  --tv-faint: #6b7280;
+  --tv-border: #262a35;
+  --tv-accent: #7fb3d5;
+  --tv-warm: #f6ad55;
+  background: var(--tv-bg);
+}
+
+.tv-stage {
+  position: relative;
+  height: 460px;
+  overflow: hidden;
+  color: var(--tv-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+.tv-stage.is-fallback {
+  background: radial-gradient(120% 90% at 50% 45%, #171b24 0%, var(--tv-bg) 70%);
+}
+
+.tv-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+.tv-canvas:active { cursor: grabbing; }
+
+.tv-stage.is-fallback .tv-canvas { display: none; }
+
+/* 3D 标签由 stage.js 用 transform 定位，自身需绝对定位在左上角 */
+.tv-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tv-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(15, 17, 21, 0.72);
+  border: 1px solid rgba(127, 179, 213, 0.28);
+  color: #cfe3f2;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.tv-label-home {
+  border-color: rgba(246, 173, 85, 0.5);
+  color: #fbd38d;
+}
+
+.tv-head {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  pointer-events: none;
+}
+
+.tv-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tv-text);
+}
+
+.tv-sub {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--tv-dim);
+}
+
+.tv-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  padding: 0 24px;
+}
+
+.tv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tv-chip {
+  appearance: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--tv-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--tv-dim);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.tv-chip::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--tv-color, var(--tv-accent));
+  vertical-align: 1px;
+}
+
+.tv-chip[data-trip=""]::before { display: none; }
+
+.tv-chip:hover {
+  color: var(--tv-text);
+  border-color: #3a4152;
+}
+
+.tv-chip[aria-pressed="true"] {
+  color: #fff;
+  border-color: var(--tv-color, var(--tv-accent));
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tv-chip:focus-visible,
+.tv-item:focus-visible {
+  outline: 2px solid var(--tv-accent);
+  outline-offset: 2px;
+}
+
+.tv-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--tv-faint);
+}
+
+/* ---------- 照片墙 ---------- */
+
+.tv-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 24px;
+}
+
+.tv-trip { margin-bottom: 56px; }
+.tv-trip[hidden] { display: none; }
+
+.tv-trip-head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tv-trip-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2933;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.tv-trip-title::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--tv-color, #7fb3d5);
+  align-self: center;
+}
+
+.tv-trip-sub {
+  font-size: 15px;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+.tv-trip-meta {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.tv-dot { margin: 0 6px; color: #cbd5e1; }
+
+.tv-trip-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #2b6cb0;
+  text-decoration: none;
+}
+
+.tv-trip-link:hover { text-decoration: underline; }
+
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.tv-item {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e5e7eb;
+  cursor: zoom-in;
+}
+
+.tv-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.tv-item.is-loaded img { opacity: 1; }
+.tv-item:hover img { transform: scale(1.04); }
+.tv-item.is-error { background: #f1f5f9; }
+
+/* 缩略图还没加载完时，占位块上扫一道高光，比一块死灰更像在加载 */
+.tv-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.6) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: tv-shimmer 1.4s ease-in-out infinite;
+}
+
+.tv-item.is-loaded::after,
+.tv-item.is-error::after { display: none; }
+
+@keyframes tv-shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* 每段旅行末尾的「更多」入口：点进相册站看这一段的全部照片 */
+.tv-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 4 / 3;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.tv-more:hover {
+  border-color: var(--tv-color, #7fb3d5);
+  background: #f1f5f9;
+  color: #1f2933;
+}
+
+.tv-more:focus-visible {
+  outline: 2px solid var(--tv-color, #7fb3d5);
+  outline-offset: 2px;
+}
+
+.tv-more-num {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--tv-color, #2b6cb0);
+}
+
+.tv-more-text { font-size: 13px; line-height: 1.5; }
+
+.tv-noscript,
+.tv-noscript p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  color: #6b7280;
+  background: #f8fafc;
+  border-radius: 6px;
+}
+
+/* ---------- 灯箱 ---------- */
+
+.tv-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(10, 12, 16, 0.94);
+}
+
+.tv-lightbox[hidden] { display: none; }
+
+.tv-lb-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  min-width: 0;
+}
+
+.tv-lb-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.tv-lb-media img {
+  max-width: 100%;
+  max-height: calc(100vh - 210px);
+  width: auto;
+  height: auto;
+  border-radius: 4px;
+  background: #1a1d24;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+/* 大图解码完成后才淡入；加载中由下面的转圈占位 */
+.tv-lightbox.is-ready .tv-lb-media img { opacity: 1; }
+
+.tv-lb-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: #7fb3d5;
+  opacity: 0;
+  visibility: hidden;
+  animation: tv-spin 0.8s linear infinite;
+}
+
+.tv-lightbox.is-loading .tv-lb-spinner {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes tv-spin {
+  to { transform: rotate(360deg); }
+}
+
+.tv-lb-error {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0 16px;
+  font-size: 14px;
+  color: #9aa0a6;
+  text-align: center;
+  display: none;
+}
+
+.tv-lightbox.is-error .tv-lb-error { display: block; }
+
+.tv-lb-cap {
+  margin-top: 14px;
+  text-align: center;
+  color: #e8eaed;
+  max-width: 760px;
+}
+
+.tv-lb-count {
+  margin: 0;
+  font-size: 12px;
+  color: #9aa0a6;
+  letter-spacing: 0.04em;
+}
+
+.tv-lb-title {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tv-lb-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.tv-lb-meta {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #9aa0a6;
+}
+
+.tv-lb-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #7fb3d5;
+  text-decoration: none;
+}
+
+.tv-lb-link:hover { text-decoration: underline; }
+
+.tv-lb-btn {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #2d323d;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8eaed;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tv-lb-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.tv-lb-btn:focus-visible { outline: 2px solid #7fb3d5; outline-offset: 2px; }
+
+.tv-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+body.tv-lock { overflow: hidden; }
+
+/* ---------- 移动端 ---------- */
+
+@media (max-width: 768px) {
+  .tv-stage { height: 400px; }
+  .tv-head { left: 16px; top: 14px; }
+  .tv-title { font-size: 21px; }
+  .tv-sub { font-size: 13px; }
+  .tv-foot { bottom: 12px; padding: 0 16px; }
+  .tv-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .tv-chip { flex: none; }
+  .tv-hint { margin-top: 6px; }
+  .tv-main { padding: 28px 16px 16px; }
+  .tv-trip { margin-bottom: 40px; }
+  .tv-trip-title { font-size: 20px; }
+  .tv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tv-lightbox { padding: 56px 12px 16px; gap: 0; }
+  .tv-lb-media img { max-height: calc(100vh - 260px); }
+  .tv-lb-prev, .tv-lb-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .tv-lb-prev { left: 8px; }
+  .tv-lb-next { right: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tv-item img { transition: none; }
+  .tv-item:hover img { transform: none; }
+  .tv-item::after { animation: none; }
+  .tv-lb-media img { transition: none; }
+  /* 转圈还是要转（否则看不出在加载），只是放慢一点 */
+  .tv-lb-spinner { animation-duration: 2s; }
+}
