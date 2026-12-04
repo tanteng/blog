@@ -241,8 +241,15 @@ jobs:
                 url="$BASE/about/";;
               content/search.md)
                 url="$BASE/search/";;
+              # travel 页的元信息在 data/travel.json，两者都映射到 /travel/
+              content/travel.md|data/travel.json)
+                url="$BASE/travel/";;
               *)
                 continue;;
+            esac
+            # 同一个 URL 只加一次（travel.md 和 data/travel.json 会映射到同一地址）
+            case "$TOP_URLS_JSON" in
+              *"\"$url\""*) continue;;
             esac
             if [ "$TOP_FIRST" = true ]; then
               TOP_URLS_JSON="${TOP_URLS_JSON}\"${url}\""
