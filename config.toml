@@ -45,7 +45,7 @@ weight = 1
 
   [[menu.main]]
     identifier = "travel"
-    name = "足迹"
+    name = "旅行"
     url = "/travel/"
     weight = 5
 
