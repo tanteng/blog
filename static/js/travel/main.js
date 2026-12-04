@@ -18,6 +18,8 @@ const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const $ = (id) => document.getElementById(id);
 const meta = JSON.parse($('tv-meta').textContent);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 操作提示的默认文案；选中没有相册的旅行时临时替换，切回「全部」时还原
+const HINT = ($('tv-hint')?.textContent || '').trim();
 
 const state = {
   trip: '',
@@ -177,7 +179,13 @@ function addMarker(scene, { trip, name, lat, lng, color, home = false }) {
   scene.add(dot, halo);
   const label = stage.createLabel(`<span>${name}</span>`, home ? 'tv-label tv-label-home' : 'tv-label');
   label.setPosition(position.x * 1.07, position.y * 1.07, position.z * 1.07);
-  const marker = { trip, name, position, dot, halo, label, home, width: label.el.offsetWidth || 60 };
+  // 引导线：标签被挤远时连回光点，否则分不清它属于哪个城市
+  const lead = document.createElement('i');
+  lead.className = 'tv-lead';
+  lead.hidden = true;
+  lead.style.background = `#${new THREE.Color(color).getHexString()}`;
+  $('tv-overlay').appendChild(lead);
+  const marker = { trip, name, position, dot, halo, label, lead, home, width: label.el.offsetWidth || 60 };
   dot.userData.marker = marker;
   state.markers.push(marker);
   return marker;
@@ -218,10 +226,25 @@ function flyTo(lat, lng) {
   state.lastInteract = performance.now();
 }
 
-// 标签布局：背面的不显示；撞上标题区、筛选区或别的标签时，低优先级的先隐藏，
-// 转动后自然出现
+// 标签布局：背面的不显示；撞上标题区、筛选区或别的标签时，先上下错开试放，
+// 还是放不下才隐藏，转动后自然出现
 const labelSlots = [];
 const slotVec = new THREE.Vector3();
+const LABEL_SHIFTS = [
+  [0, 0],
+  [0, -26],
+  [0, 26],
+  [48, 0],
+  [-48, 0],
+  [0, -52],
+  [0, 52],
+  [48, -26],
+  [-48, -26],
+  [48, 26],
+  [-48, 26],
+  [0, -78],
+  [0, 78],
+];
 let reserved = [];
 
 function measureReserved() {
@@ -250,6 +273,7 @@ function layoutLabels() {
     const facing = slotVec.copy(m.position).normalize().dot(camDir);
     if (facing <= 0.12 || m.active === false) {
       m.label.setVisible(false);
+      m.lead.hidden = true;
       continue;
     }
     slotVec.copy(m.position).multiplyScalar(1.07).project(stage.camera);
@@ -263,13 +287,40 @@ function layoutLabels() {
   labelSlots.sort((a, b) => a.priority - b.priority);
   const placed = reserved.slice();
   for (const slot of labelSlots) {
-    const hit = placed.some(
-      (p) =>
-        Math.abs(p.x - slot.x) < (p.w + slot.m.width) / 2 + 4 &&
-        Math.abs(p.y - slot.y) < (p.h + 20) / 2 + 2,
-    );
-    slot.m.label.setVisible(!hit);
-    if (!hit) placed.push({ x: slot.x, y: slot.y, w: slot.m.width, h: 20 });
+    // 原位放不下就上下、左右错开一点再试，仍撞上才隐藏（关西三城、泰国三城这类近距离城市靠这个共存）
+    let shift = null;
+    for (const [dx, dy] of LABEL_SHIFTS) {
+      const x = slot.x + dx;
+      const y = slot.y + dy;
+      const hit = placed.some(
+        (p) =>
+          Math.abs(p.x - x) < (p.w + slot.m.width) / 2 + 4 &&
+          Math.abs(p.y - y) < (p.h + 20) / 2 + 2,
+      );
+      if (!hit) {
+        shift = [dx, dy];
+        break;
+      }
+    }
+    slot.m.label.setVisible(shift !== null);
+    if (shift === null) {
+      slot.m.lead.hidden = true;
+      continue;
+    }
+    slot.m.label.setOffset(shift[0], shift[1]);
+    placed.push({ x: slot.x + shift[0], y: slot.y + shift[1], w: slot.m.width, h: 20 });
+    // 标签中心相对光点的位置；离得远（>30px）才画引导线，短偏移靠贴得近就能认出来
+    const lx = shift[0];
+    const ly = shift[1] - 13;
+    const len = Math.hypot(lx, ly);
+    if (len > 30) {
+      slot.m.lead.hidden = false;
+      slot.m.lead.style.transform =
+        `translate3d(${slot.x.toFixed(1)}px, ${(slot.y + 13).toFixed(1)}px, 0) ` +
+        `rotate(${Math.atan2(ly, lx).toFixed(3)}rad) scaleX(${len.toFixed(1)})`;
+    } else {
+      slot.m.lead.hidden = true;
+    }
   }
 }
 
@@ -499,14 +550,20 @@ async function loadPhotos() {
 
 function setTrip(id, { flyToPlace = true } = {}) {
   state.trip = id;
+  const trip = meta.trips.find((t) => t.id === id) || null;
+  // 没有相册的旅行（count 0）只在地图上高亮，照片墙保持全部显示，否则会筛成空白
+  const hasAlbum = !!trip && trip.count > 0;
   document.querySelectorAll('.tv-chip').forEach((chip) => {
     chip.setAttribute('aria-pressed', String(chip.dataset.trip === id));
   });
   document.querySelectorAll('.tv-trip').forEach((el) => {
-    el.hidden = id !== '' && el.dataset.trip !== id;
+    el.hidden = hasAlbum && el.dataset.trip !== id;
   });
+  const hint = $('tv-hint');
+  if (hint && !$('tv-stage').classList.contains('is-fallback')) {
+    hint.textContent = !hasAlbum && trip ? `${trip.title}暂时还没有照片，照片墙先看其他旅行` : HINT;
+  }
   if (flyToPlace) {
-    const trip = meta.trips.find((t) => t.id === id);
     const place = trip ? trip.places[0] : meta.home;
     if (place) flyTo(place.lat, place.lng);
   }

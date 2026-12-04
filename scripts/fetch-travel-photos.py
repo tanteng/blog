@@ -77,6 +77,42 @@ PLACES = {
 
 HOME = {"name": "深圳", "lat": 22.5431, "lng": 114.0579}
 
+# 没有对应相册的足迹：about 页里有记录、相册站暂时还没有的旅行。
+# 这些只参与地图（城市光点、弧线、标签），照片墙和筛选 chips 都不渲染；
+# 字段与相册旅行保持一致，count 为 0、start/end/albumUrl 为空。
+# 之后相册补上了，把条目挪进 PLACES + TRIP_STYLE 即可。
+#
+# 相距几十到几百公里的城市群（关西三城、泰国三城）在地球尺度上光点会重叠，
+# 标签也挤不下（东南亚一带还有槟城、兰卡威、巴厘岛、深圳），所以各合并成一个
+# 标记，名字写全，坐标取几城的中间位置。
+MANUAL_TRIPS = [
+    {
+        "id": "japan",
+        "color": "#f687b3",
+        "title": "日本",
+        "subtitle": "大阪 · 奈良 · 京都",
+        "places": [
+            {"name": "大阪 · 奈良 · 京都", "lat": 34.8000, "lng": 135.6900},
+        ],
+    },
+    {
+        "id": "thailand",
+        "color": "#f6e05e",
+        "title": "泰国",
+        "subtitle": "清迈 · 曼谷 · 芭提雅",
+        "places": [
+            {"name": "清迈 · 曼谷 · 芭提雅", "lat": 15.5000, "lng": 99.9000},
+        ],
+    },
+    {
+        "id": "indonesia",
+        "color": "#4fd1c5",
+        "title": "印尼",
+        "subtitle": "巴厘岛",
+        "places": [{"name": "巴厘岛", "lat": -8.4095, "lng": 115.1889}],
+    },
+]
+
 # 每段旅行在页面上最多展示几张（其余跳转相册站）
 MAX_PER_TRIP = 10
 
@@ -225,11 +261,33 @@ def main():
     trips.sort(key=lambda t: t["start"], reverse=True)
     total = sum(t["count"] for t in trips)
 
+    # 无相册的足迹排在有相册的之后，字段对齐（count 0 表示照片墙不渲染）
+    manual = [
+        {
+            "id": t["id"],
+            "color": t["color"],
+            "slug": "",
+            "title": t["title"],
+            "subtitle": t["subtitle"],
+            "description": "",
+            "albumUrl": "",
+            "start": "",
+            "end": "",
+            "count": 0,
+            "shown": 0,
+            "geoCount": 0,
+            "places": t["places"],
+            "cameras": [],
+        }
+        for t in MANUAL_TRIPS
+    ]
+    all_trips = trips + manual
+
     meta = {
         "source": BASE,
         "home": HOME,
         "total": total,
-        "trips": [{k: v for k, v in t.items() if k != "photos"} for t in trips],
+        "trips": [{k: v for k, v in t.items() if k != "photos"} for t in all_trips],
     }
     photos = {
         "total": total,
@@ -251,10 +309,14 @@ def main():
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"写入 {path.relative_to(ROOT)}  {path.stat().st_size / 1024:.1f} KB")
 
-    print(f"共 {len(trips)} 段旅行 / {total} 张照片（页面每段展示 {MAX_PER_TRIP} 张）")
+    print(f"共 {len(trips)} 段有相册的旅行 / {total} 张照片（页面每段展示 {MAX_PER_TRIP} 张）"
+          f"，另有 {len(manual)} 段只在地图上标记的足迹")
     for t in trips:
         print(f"  {t['start']} ~ {t['end']}  {t['title']:<6} {t['count']:>3} 张（展示 {t['shown']}）  "
               f"带坐标 {t['geoCount']:>2}  相机 {', '.join(c for c, _ in t['cameras'])}")
+    for t in manual:
+        print(f"  （无相册）          {t['title']:<6}   地图标记 {len(t['places'])} 个城市："
+              f"{'、'.join(p['name'] for p in t['places'])}")
 
 
 if __name__ == "__main__":

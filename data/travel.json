@@ -182,6 +182,72 @@
      50
     ]
    ]
+  },
+  {
+   "id": "japan",
+   "color": "#f687b3",
+   "slug": "",
+   "title": "日本",
+   "subtitle": "大阪 · 奈良 · 京都",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "大阪 · 奈良 · 京都",
+     "lat": 34.8,
+     "lng": 135.69
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "thailand",
+   "color": "#f6e05e",
+   "slug": "",
+   "title": "泰国",
+   "subtitle": "清迈 · 曼谷 · 芭提雅",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "清迈 · 曼谷 · 芭提雅",
+     "lat": 15.5,
+     "lng": 99.9
+    }
+   ],
+   "cameras": []
+  },
+  {
+   "id": "indonesia",
+   "color": "#4fd1c5",
+   "slug": "",
+   "title": "印尼",
+   "subtitle": "巴厘岛",
+   "description": "",
+   "albumUrl": "",
+   "start": "",
+   "end": "",
+   "count": 0,
+   "shown": 0,
+   "geoCount": 0,
+   "places": [
+    {
+     "name": "巴厘岛",
+     "lat": -8.4095,
+     "lng": 115.1889
+    }
+   ],
+   "cameras": []
   }
  ]
 }

@@ -34,7 +34,9 @@
       <div class="tv-chips" id="tv-chips" role="group" aria-label="按旅行筛选照片">
         <button type="button" class="tv-chip" data-trip="" aria-pressed="true">全部</button>
         {{- range $data.trips }}
+        {{- if .count }}
         <button type="button" class="tv-chip" data-trip="{{ .id }}" aria-pressed="false" style="--tv-color: {{ .color }}">{{ .title }}</button>
+        {{- end }}
         {{- end }}
       </div>
       <p class="tv-hint" id="tv-hint">拖拽旋转地球 · 点城市光点或标签筛选</p>
@@ -43,7 +45,9 @@
 </section>
 
 <section class="tv-main">
+  {{/* 只渲染有相册的旅行；count 为 0 的只在地图上标记城市（见 scripts/fetch-travel-photos.py 的 MANUAL_TRIPS） */}}
   {{- range $data.trips }}
+  {{- if .count }}
   {{- $start := time.AsTime .start }}
   {{- $end := time.AsTime .end }}
   <article class="tv-trip" id="trip-{{ .id }}" data-trip="{{ .id }}" style="--tv-color: {{ .color }}">
@@ -72,6 +76,7 @@
       <noscript><p class="tv-noscript">照片墙需要启用 JavaScript，可直接前往相册查看。</p></noscript>
     </div>
   </article>
+  {{- end }}
   {{- end }}
 </section>
 

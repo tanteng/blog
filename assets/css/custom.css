@@ -708,6 +708,7 @@ article.page-nasa-lunar-photography-guide .nested-copy-line-height p > img {
   position: absolute;
   left: 0;
   top: 0;
+  z-index: 1;
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(15, 17, 21, 0.72);
@@ -722,6 +723,20 @@ article.page-nasa-lunar-photography-guide .nested-copy-line-height p > img {
 .tv-label-home {
   border-color: rgba(246, 173, 85, 0.5);
   color: #fbd38d;
+}
+
+/* 标签被挤到离光点较远时画的引导线：从光点连到标签中心（由 main.js 每帧设置 transform） */
+.tv-lead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 50%;
+  opacity: 0.55;
+  pointer-events: none;
+  will-change: transform;
 }
 
 .tv-head {
