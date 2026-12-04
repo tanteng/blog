@@ -73,6 +73,24 @@ PLACES = {
             {"name": "兰卡威", "lat": 6.3500, "lng": 99.8000},
         ],
     },
+    "阿联酋之旅": {
+        "title": "阿联酋",
+        "subtitle": "迪拜 · 沙迦 · 阿布扎比",
+        "places": [
+            {"name": "迪拜 · 沙迦", "lat": 25.2700, "lng": 55.3300},
+            {"name": "阿布扎比", "lat": 24.4539, "lng": 54.3773},
+        ],
+    },
+    "泰国之行": {
+        "title": "泰国",
+        # 2025.05 这次是曼谷、芭提雅、沙美岛；清迈是另一次（about 页记的「泰国 * 2」），
+        # 没有单独相册，所以在地图上单独标一个点，照片墙只有这次的。
+        "subtitle": "曼谷 · 芭提雅 · 沙美岛 · 清迈",
+        "places": [
+            {"name": "曼谷 · 芭提雅 · 沙美岛", "lat": 13.1000, "lng": 100.9000},
+            {"name": "清迈", "lat": 18.7883, "lng": 98.9853},
+        ],
+    },
 }
 
 HOME = {"name": "深圳", "lat": 22.5431, "lng": 114.0579}
@@ -93,15 +111,6 @@ MANUAL_TRIPS = [
         "subtitle": "大阪 · 奈良 · 京都",
         "places": [
             {"name": "大阪 · 奈良 · 京都", "lat": 34.8000, "lng": 135.6900},
-        ],
-    },
-    {
-        "id": "thailand",
-        "color": "#f6e05e",
-        "title": "泰国",
-        "subtitle": "清迈 · 曼谷 · 芭提雅",
-        "places": [
-            {"name": "清迈 · 曼谷 · 芭提雅", "lat": 15.5000, "lng": 99.9000},
         ],
     },
     {
@@ -165,6 +174,8 @@ TRIP_STYLE = {
     "韩国之旅": {"id": "korea", "color": "#68d391"},
     "九寨沟": {"id": "jiuzhaigou", "color": "#b794f4"},
     "俄罗斯": {"id": "russia", "color": "#fc8181"},
+    "阿联酋之旅": {"id": "uae", "color": "#fb923c"},
+    "泰国之行": {"id": "thailand", "color": "#f6e05e"},
 }
 
 
@@ -211,6 +222,51 @@ def json_array_at(text, key):
     return out
 
 
+def json_object_at(text, key):
+    """从 RSC 文本里取出 key 对应的第一个对象（括号配平，避开字符串内的括号）。"""
+    m = re.search('"' + re.escape(key) + r'":\{', text)
+    if not m:
+        return None
+    start = text.index("{", m.start())
+    depth, in_str, esc = 0, False, False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(text[start:i + 1])
+                except json.JSONDecodeError:
+                    return None
+    return None
+
+
+def album_by_slug(text, slug):
+    """从相册页 RSC 里取出指定 slug 的 album 对象。
+
+    相册页里 `"album":{...}` 会出现多次：侧栏相册列表（uniqueAlbums）里每个相册一个，
+    当前相册自身还有一个。必须按 slug 匹配 —— 取第一个会拿到列表首项，
+    之前就因此把俄罗斯的 description 丢成了空。
+    """
+    for m in re.finditer(r'"album":\{', text):
+        obj = json_object_at(text[m.start():], "album")
+        if obj and obj.get("slug") == slug:
+            return obj
+    return None
+
+
 def pick(photo):
     """只保留页面用得到的字段，减小 JSON 体积。"""
     return {
@@ -253,15 +309,21 @@ def sample(items, k):
 
 
 def main():
-    albums = json_array_at(rsc_stream(fetch("/")), "uniqueAlbums")
-    if not albums:
-        raise SystemExit("未取到相册列表，站点结构可能已变")
+    # 相册 slug 以 PLACES 登记的为准，逐个直接抓相册页。
+    # 不依赖首页的 uniqueAlbums：相册站首页是 force-static 静态页，新建相册后
+    # 要等 revalidate 才会重新生成，首页列表可能滞后（泰国之行就遇到过）。
+    slugs = list(PLACES)
+    # 首页里多出来的、还没登记的相册也一并抓，避免漏掉（用默认标题与配色）
+    for entry in json_array_at(rsc_stream(fetch("/")), "uniqueAlbums"):
+        slug = entry["album"]["slug"]
+        if slug not in slugs:
+            slugs.append(slug)
 
     trips = []
-    for entry in albums:
-        album = entry["album"]
-        slug = album["slug"]
-        photos = json_array_at(rsc_stream(fetch("/album/" + urllib.parse.quote(slug))), "photos")
+    for slug in slugs:
+        text = rsc_stream(fetch("/album/" + urllib.parse.quote(slug)))
+        album = album_by_slug(text, slug) or {"title": slug, "slug": slug, "description": None}
+        photos = json_array_at(text, "photos")
         # 只跳过 hidden；excludeFromFeeds 的照片在相册页里照常显示（只是不进首页 feed），要保留
         seen, unique = set(), []
         for p in photos:

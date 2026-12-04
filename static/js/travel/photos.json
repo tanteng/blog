@@ -1,5 +1,5 @@
 {
- "total": 217,
+ "total": 258,
  "trips": [
   {
    "id": "malaysia",
@@ -679,6 +679,453 @@
       "随拍",
       "胶片",
       "旅行"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "uae",
+   "slug": "阿联酋之旅",
+   "title": "阿联酋",
+   "color": "#fb923c",
+   "count": 32,
+   "photos": [
+    {
+     "id": "kUNu2orf",
+     "url": "https://assets.tanteng.space/photo-5rK8f1efe3Bn2FVm.jpeg",
+     "t": "帆船酒店",
+     "c": "这里可以看到远处的帆船酒店",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-10-07 16:22:14",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 44,
+     "fn": 5.6,
+     "iso": 100,
+     "sh": 0.0008,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "阿联酋",
+      "旅行"
+     ]
+    },
+    {
+     "id": "zA90p1pT",
+     "url": "https://assets.tanteng.space/photo-11KACtJ0t9ATOLgA.jpeg",
+     "t": "迪拜日落",
+     "c": "可以同时看见哈利法塔，迪拜相框等多个标志性建筑",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-07 21:32:37",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 39,
+     "fn": 7.1,
+     "iso": 100,
+     "sh": 0.0025,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "日落",
+      "阿联酋",
+      "夕阳"
+     ]
+    },
+    {
+     "id": "omrb3Jnz",
+     "url": "https://assets.tanteng.space/photo-YLsOJnwFubBExahn.jpeg",
+     "t": "沙迦",
+     "c": "沙迦街拍",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-08 15:54:46",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 42,
+     "fn": 6.3,
+     "iso": 100,
+     "sh": 0.003125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "沙迦",
+      "阿联酋"
+     ]
+    },
+    {
+     "id": "WjRnblOB",
+     "url": "https://assets.tanteng.space/photo-Bo1oeaVALx8njx0Y.jpeg",
+     "t": "沙迦",
+     "c": "沙迦酋长国",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-08 17:50:44",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 58,
+     "fn": 8,
+     "iso": 100,
+     "sh": 0.0025,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "阿联酋"
+     ]
+    },
+    {
+     "id": "1b0SNuTP",
+     "url": "https://assets.tanteng.space/photo-6Fd8TyCTo7II7D1p.jpeg",
+     "t": "古代豪宅",
+     "c": "一个古老的房子，门前有树，表示豪宅",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-08 19:34:16",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 72,
+     "fn": 6.3,
+     "iso": 100,
+     "sh": 0.0015625,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "阿联酋",
+      "迪拜"
+     ]
+    },
+    {
+     "id": "3jf2VdrG",
+     "url": "https://assets.tanteng.space/photo-2opId34CTkK6R4AU.jpeg",
+     "t": "棕榈岛观景台",
+     "c": "迪拜观景台上俯瞰棕榈岛",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-09 19:47:10",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 28,
+     "fn": 6.3,
+     "iso": 100,
+     "sh": 0.002,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "阿联酋",
+      "旅行"
+     ]
+    },
+    {
+     "id": "B326gY2J",
+     "url": "https://assets.tanteng.space/photo-VnLLedOZvKvXeCIi.jpeg",
+     "t": "迪拜",
+     "c": "迪拜的夜晚，像小说的“A市”",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-09 22:57:30",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 28,
+     "fn": 2.8,
+     "iso": 2500,
+     "sh": 0.03333333333333333,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "阿联酋"
+     ]
+    },
+    {
+     "id": "d9ZwaJtT",
+     "url": "https://assets.tanteng.space/photo-GB1Gckgv9I9UWPWW.jpeg",
+     "t": "吊灯",
+     "c": "谢赫扎伊德清真寺里的奢华吊灯",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-10-10 15:54:05",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 38,
+     "fn": 4,
+     "iso": 100,
+     "sh": 0.025,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "阿联酋",
+      "阿布扎比"
+     ]
+    },
+    {
+     "id": "rgi5qjPg",
+     "url": "https://assets.tanteng.space/photo-O5xe2bYny0D0HJUx.jpeg",
+     "t": "迪拜塔上",
+     "c": "在迪拜塔俯瞰底下的喷泉",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-10-11 16:44:08",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 28,
+     "fn": 8,
+     "iso": 100,
+     "sh": 0.02,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "阿联酋"
+     ]
+    },
+    {
+     "id": "1KCDsrbE",
+     "url": "https://assets.tanteng.space/photo-tqxW5p7wqL6ZPwjm.jpeg",
+     "t": "哈利法塔",
+     "c": "跟世界第一高楼哈利法塔合影",
+     "w": 2880,
+     "h": 3840,
+     "at": "2025-10-11 23:03:04",
+     "make": "Apple",
+     "model": "iPhone 16 Pro Max",
+     "lens": "iPhone 16 Pro Max back triple camera 2.22mm f/2.2",
+     "fl": 14,
+     "fn": 2.2,
+     "iso": 16,
+     "sh": 0.0010526315789473684,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "迪拜",
+      "阿联酋"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thailand",
+   "slug": "泰国之行",
+   "title": "泰国",
+   "color": "#f6e05e",
+   "count": 9,
+   "photos": [
+    {
+     "id": "9TTRUrhk",
+     "url": "https://assets.tanteng.space/photo-LZooipWMNWF4oMiZ.jpg",
+     "t": "寺庙",
+     "c": "曼谷的一坐寺庙",
+     "w": 2880,
+     "h": 3840,
+     "at": "2025-05-03 17:07:39",
+     "make": "Apple",
+     "model": "iPhone 16 Pro Max",
+     "lens": "iPhone 16 Pro Max back triple camera 6.765mm f/1.78",
+     "fl": 28,
+     "fn": 1.8,
+     "iso": 64,
+     "sh": 6.25e-05,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "泰国"
+     ]
+    },
+    {
+     "id": "JUYMwW6m",
+     "url": "https://assets.tanteng.space/photo-8UJ9PiEtq2SJuTm9.jpg",
+     "t": "大佛",
+     "c": "正在装修中的水门寺大佛",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-05-03 18:33:24",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 180,
+     "fn": 5.6,
+     "iso": 800,
+     "sh": 0.0005,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "泰国",
+      "旅行"
+     ]
+    },
+    {
+     "id": "2cK5Sklx",
+     "url": "https://assets.tanteng.space/photo-NIUumtGRlWr9mvtT.jpg",
+     "t": "曼谷水门寺大佛",
+     "c": "泰国曼谷一个巷子里可以看到水门寺大佛",
+     "w": 2561,
+     "h": 3840,
+     "at": "2025-05-03 18:36:37",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 148,
+     "fn": 7.1,
+     "iso": 800,
+     "sh": 0.0015625,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "泰国",
+      "旅行",
+      "favs"
+     ]
+    },
+    {
+     "id": "VoxnFsIt",
+     "url": "https://assets.tanteng.space/photo-4Oeg3idcBKpGBICy.jpeg",
+     "t": "一只松鼠",
+     "c": "曼谷街头拍到的一只松鼠",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-05-04 11:22:15",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 35,
+     "fn": 1.8,
+     "iso": 3200,
+     "sh": 0.0025,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "旅行"
+     ]
+    },
+    {
+     "id": "HBE8bHNg",
+     "url": "https://assets.tanteng.space/photo-dNAR7wld7PIOALx2.jpeg",
+     "t": "曼谷的唐人街",
+     "c": "曼谷唐人街的夜色",
+     "w": 2559,
+     "h": 3840,
+     "at": "2025-05-04 20:03:26",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 52,
+     "fn": 7.1,
+     "iso": 3200,
+     "sh": 0.03333333333333333,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "泰国"
+     ]
+    },
+    {
+     "id": "EoIGXHQj",
+     "url": "https://assets.tanteng.space/photo-cdcR8ixj2mQv7Tps.jpeg",
+     "t": "曼谷唐人街小女孩",
+     "c": "曼谷唐人街遇到的一个外国小女孩",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-05-04 21:11:19",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 35,
+     "fn": 1.8,
+     "iso": 640,
+     "sh": 0.01,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "旅行",
+      "泰国",
+      "人像",
+      "favs"
+     ]
+    },
+    {
+     "id": "cf3eQdd2",
+     "url": "https://assets.tanteng.space/photo-cEwLQ02SimKOlz3v.jpeg",
+     "t": "Koh Samet",
+     "c": "泰国沙美岛海滩",
+     "w": 3840,
+     "h": 2560,
+     "at": "2025-05-06 13:59:04",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 70,
+     "fn": 2.8,
+     "iso": 200,
+     "sh": 0.000125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "泰国",
+      "旅行",
+      "大海"
+     ]
+    },
+    {
+     "id": "01FJfWcG",
+     "url": "https://assets.tanteng.space/photo-YomeJtA3B8kdKx0A.jpg",
+     "t": "芭提雅",
+     "c": "芭提雅看人妖表演",
+     "w": 3840,
+     "h": 2559,
+     "at": "2025-05-06 19:20:21",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 52,
+     "fn": 5,
+     "iso": 100,
+     "sh": 0.0125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "泰国",
+      "旅行"
+     ]
+    },
+    {
+     "id": "gHFzNeMS",
+     "url": "https://assets.tanteng.space/photo-TuB3iIF9QszH2I44.jpeg",
+     "t": "像素大厦",
+     "c": "位于曼谷帝国大厦（Empire Tower）的 Arabica 咖啡店，俯瞰对面的“像素大厦”",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-05-08 12:35:51",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 78,
+     "fn": 11,
+     "iso": 200,
+     "sh": 0.0125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "曼谷",
+      "咖啡",
+      "旅行",
+      "泰国"
      ]
     }
    ]
