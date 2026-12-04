@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-pagefind-ignore>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>大模型是怎么训练出来的 · 交互演示</title>
+<meta name="description" content="在浏览器里真实训练一个迷你语言模型：预测下一个 token、计算损失、反向传播、梯度下降，全部实时可见。">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="../lib/core/interactive.css">
+<style>
+  /* 本演示专有样式；通用样式在 ../lib/core/interactive.css */
+  .ix-hud .ix-head { flex: 1 1 260px; min-width: 0; }
+  .ix-steps { flex: 1 1 100%; }
+  .ix-sub-short { display: none; }
+
+  /* 嵌入模式（?embed=1）：文章正文里已经有标题和说明，iframe 内不再重复一遍，
+     把顶部空间让给三维画面 —— 否则窄屏下两行步骤条会压住三层标题。 */
+  .ix-embed .ix-head { display: none; }
+  .ix-embed .ix-steps { flex: 1 1 auto; }
+
+  .tok { font-size: 13px; color: var(--ix-text); }
+  .tok b { font-weight: 600; }
+  .tok .pct { color: var(--ix-text-dim); font-family: var(--ix-mono); font-size: 11px; margin-left: 4px; }
+  .tok.is-top { color: var(--ix-good); }
+  .tok.is-target { color: var(--ix-accent); }
+  .layer-title { font-size: 12px; color: var(--ix-text-dim); letter-spacing: 0.02em; }
+  .layer-title.is-active { color: var(--ix-accent); }
+
+  #explain { min-height: 4.5em; }
+  #explain code { font-family: var(--ix-mono); font-size: 12px; color: var(--ix-warm); }
+  #explain .num { font-family: var(--ix-mono); color: var(--ix-warm); }
+
+  .ix-section { margin-top: 4px; }
+  .ix-panel section { display: grid; gap: 8px; }
+
+  .arrow { color: var(--ix-text-faint); font-size: 13px; }
+
+  .legend { display: grid; gap: 6px; font-size: 12px; color: var(--ix-text-dim); }
+  .legend-row { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .line { width: 18px; height: 3px; border-radius: 2px; flex: 0 0 auto; }
+
+  @media (max-width: 860px) {
+    .tok { font-size: 11px; }
+    .tok .pct { font-size: 10px; }
+    .layer-title { font-size: 11px; }
+    .ix-title { font-size: 15px; }
+    .ix-sub-long { display: none; }
+    .ix-sub-short { display: inline; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../lib/three/three.module.min.js",
+    "three/addons/": "../lib/three/"
+  }
+}
+</script>
+</head>
+<body class="ix-body">
+<div class="ix-layout">
+  <main class="ix-stage" id="stage">
+    <canvas class="ix-canvas" id="canvas" tabindex="0"
+            aria-label="大模型训练过程的三维可视化：输入层、隐藏层、输出层与权重连线"></canvas>
+    <div class="ix-overlay" id="overlay"></div>
+
+    <div class="ix-hud">
+      <div class="ix-head">
+        <h1 class="ix-title">大模型是怎么训练出来的</h1>
+        <p class="ix-sub">
+          <span class="ix-sub-long">浏览器里真实训练：10 个词的词表 · 4 个 token 的上下文 · 12 个神经元</span>
+          <span class="ix-sub-short">浏览器里真实训练 · 词表 10 个词 · 上下文 4 个 token</span>
+        </p>
+      </div>
+      <div class="ix-steps" id="steps" role="tablist" aria-label="讲解步骤"></div>
+    </div>
+
+    <div class="ix-hud-bottom">
+      <span class="ix-note" id="hint">拖拽旋转 · 滚轮缩放 · 点击神经元查看它的权重</span>
+    </div>
+  </main>
+
+  <aside class="ix-panel" id="panel">
+    <section>
+      <p class="ix-section" id="explain-title">讲解</p>
+      <div class="ix-callout" id="explain"></div>
+    </section>
+
+    <section>
+      <p class="ix-section">训练</p>
+      <div class="ix-row">
+        <button class="ix-btn ix-btn-primary" id="btn-run">开始训练</button>
+        <button class="ix-btn" id="btn-step">单步更新</button>
+        <button class="ix-btn" id="btn-reset">重置参数</button>
+      </div>
+      <label class="ix-field">
+        <span>学习率</span>
+        <input class="ix-range" id="lr" type="range" min="0.01" max="2.5" step="0.01" value="0.05">
+        <span class="ix-field-value" id="lr-val">0.05</span>
+      </label>
+      <label class="ix-field">
+        <span>每帧步数</span>
+        <input class="ix-range" id="speed" type="range" min="1" max="10" step="1" value="1">
+        <span class="ix-field-value" id="speed-val">1</span>
+      </label>
+      <div class="ix-stats">
+        <div class="ix-stat">
+          <div class="ix-stat-label">训练步数</div>
+          <div class="ix-stat-value" id="stat-step">0</div>
+        </div>
+        <div class="ix-stat">
+          <div class="ix-stat-label">Loss</div>
+          <div class="ix-stat-value" id="stat-loss">–</div>
+        </div>
+        <div class="ix-stat">
+          <div class="ix-stat-label">准确率</div>
+          <div class="ix-stat-value" id="stat-acc">–</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="ix-section">当前样本：上下文 → 原文的下一个 token</p>
+      <div class="ix-row ix-row-tight" id="sample-chips"></div>
+      <div class="ix-row ix-row-tight">
+        <button class="ix-btn" id="btn-next-sample">换一条样本</button>
+      </div>
+    </section>
+
+    <section>
+      <p class="ix-section">模型预测（Top 3）</p>
+      <div class="ix-bars" id="top3"></div>
+    </section>
+
+    <section>
+      <p class="ix-section">Loss 曲线（对数坐标）</p>
+      <canvas class="ix-canvas-2d" id="loss-canvas" aria-label="训练损失随步数下降的曲线"></canvas>
+    </section>
+
+    <section>
+      <p class="ix-section">用当前模型生成</p>
+      <div class="ix-row ix-row-tight" id="prefix-chips"></div>
+      <div class="ix-row ix-row-tight">
+        <button class="ix-btn" id="btn-generate">生成下一个 token</button>
+        <button class="ix-btn" id="btn-auto">自动生成</button>
+        <button class="ix-btn" id="btn-sample" aria-pressed="false">按概率采样</button>
+        <button class="ix-btn" id="btn-gen-clear">清空</button>
+      </div>
+      <div class="ix-row ix-row-tight" id="gen-output"></div>
+      <p class="ix-note" id="gen-note"></p>
+    </section>
+
+    <section>
+      <p class="ix-section">图例</p>
+      <div class="legend">
+        <div class="legend-row"><span class="line" style="background:#7fb3d5"></span>权重为正：让下游神经元更容易激活</div>
+        <div class="legend-row"><span class="line" style="background:#fc8181"></span>权重为负：抑制下游神经元</div>
+        <div class="legend-row"><span class="line" style="background:#2a3140"></span>连线越粗，权重绝对值越大</div>
+        <div class="legend-row"><span class="dot" style="background:#f6ad55"></span>输入 token（one-hot 激活）</div>
+        <div class="legend-row"><span class="dot" style="background:#7fb3d5"></span>隐藏层神经元，越亮激活值越大</div>
+        <div class="legend-row"><span class="dot" style="background:#68d391"></span>输出概率最高的 token</div>
+        <div class="legend-row"><span class="dot" style="background:#7fb3d5"></span>训练目标 token（原文的下一个词）</div>
+        <div class="legend-row"><span class="dot" style="background:#9ae6ff"></span>前向传播信号</div>
+        <div class="legend-row"><span class="dot" style="background:#ff8a8a"></span>反向传播的误差信号</div>
+      </div>
+    </section>
+
+    <p class="ix-note">规模说明：真实大模型的上下文是几千个 token、参数上千亿，这里压到 10 个词和 4 个 token，只为让每一步都看得见。训练算法本身（softmax、交叉熵、反向传播、梯度下降）与真实模型是同一套。</p>
+  </aside>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互演示 · Tony老师的博客</title>
+<meta name="description" content="可以直接操作的交互演示页：用 Three.js、WebGL 与 Canvas 写成，包括大模型训练过程的三维可视化。">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="./lib/core/interactive.css">
+<style>
+  /* 索引页专有样式；设计 token 与基础样式来自 ./lib/core/interactive.css */
+  html, body.ix-body { height: auto; min-height: 100%; }
+  body.ix-body { background: var(--ix-bg); }
+
+  .ix-index {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 72px;
+  }
+
+  .ix-index h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .ix-index > header p {
+    margin: 0 0 32px;
+    color: var(--ix-text-dim);
+    font-size: 14px;
+  }
+
+  .ix-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .ix-card {
+    display: block;
+    padding: 18px 20px;
+    border: 1px solid var(--ix-border);
+    border-radius: var(--ix-radius);
+    background: var(--ix-panel);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .ix-card:hover,
+  .ix-card:focus-visible {
+    border-color: var(--ix-accent);
+    background: var(--ix-panel-2);
+    outline: none;
+  }
+
+  .ix-card h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ix-accent);
+  }
+
+  .ix-card p {
+    margin: 0 0 12px;
+    color: var(--ix-text);
+    font-size: 14px;
+  }
+
+  .ix-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ix-tag {
+    padding: 3px 9px;
+    border: 1px solid var(--ix-border);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ix-text-dim);
+    font-family: var(--ix-mono);
+  }
+
+  .ix-index > p.ix-note {
+    margin-top: 28px;
+  }
+
+  .ix-index code {
+    font-family: var(--ix-mono);
+    font-size: 12px;
+    color: var(--ix-warm);
+  }
+
+  @media (max-width: 600px) {
+    .ix-index { padding: 36px 16px 56px; }
+    .ix-index h1 { font-size: 21px; }
+  }
+</style>
+</head>
+<body class="ix-body">
+<main class="ix-index">
+  <header>
+    <h1>交互演示</h1>
+    <p>可以直接操作的页面：Three.js、WebGL 与 Canvas 全部由代码写出，画面随操作实时响应。</p>
+  </header>
+
+  <ul class="ix-cards">
+    <li>
+      <a class="ix-card" href="./llm-training/">
+        <h2>大模型是怎么训练出来的</h2>
+        <p>在浏览器里真实训练一个迷你语言模型：预测下一个 token、计算损失、反向传播、梯度下降、自回归生成，权重连线与概率分布随训练实时变化。</p>
+        <div class="ix-tags">
+          <span class="ix-tag">Three.js</span>
+          <span class="ix-tag">WebGL</span>
+          <span class="ix-tag">Canvas</span>
+          <span class="ix-tag">真实梯度下降</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="ix-card" href="./blog-knowledge-graph.html">
+        <h2>围绕「乔布斯」的知识图谱</h2>
+        <p>把博客文章之间的关联画成可拖拽的图谱，是这个目录下最早的单文件演示页。</p>
+        <div class="ix-tags">
+          <span class="ix-tag">vis-network</span>
+          <span class="ix-tag">单文件</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+
+  <p class="ix-note">演示页托管在 <code>/interactive/</code> 下，不经过 Hugo 模板，依赖库放在 <code>lib/</code> 里本地引用。</p>
+</main>
+</body>
+</html>

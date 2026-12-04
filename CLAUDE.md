@@ -19,6 +19,7 @@ Pagefind 默认会索引 `public/**/*.html`。要排除某个页面，**官方�
 **Hard rule：以下页面永远不进搜索索引：**
 
 - `/profile.html`（个人介绍传送门 — 含联系方式 / 邮箱 / 外部链接）
+- `/interactive/llm-training/`（WebGL 演示页 — 内容全在 canvas 里，无可索引文本）
 
 新增排除页面时，在 `<html>` 标签加 `data-pagefind-ignore`，并在本节列表追加；不要使用 Pagefind CLI glob 黑名单（维护性差）。
 
@@ -57,6 +58,42 @@ Pagefind 默认会索引 `public/**/*.html`。要排除某个页面，**官方�
 ### Mermaid 图表
 
 使用 ```mermaid ``` 代码块渲染图表（与现有文章一致，如 `vibe-coding-to-sdd.md`、`mcp-complete-guide.md`、`pulsar-vs-kafka-core-differences.md`）。mermaid JS 通过 `layouts/partials/head-additions.html` 全局加载，脚本会扫描页面所有 `.mermaid` div（包括 markdown 渲染后的代码块）并自动调用 `mermaid.render()` 输出 SVG。**不要使用** `{{< mermaid >}}...{{< /mermaid >}}` shortcode —— 项目未定义该 shortcode，Hugo 构建会报 `template for shortcode "mermaid" not found`。
+
+### 交互网页（static/interactive）
+
+独立演示页放 `static/interactive/`，不经过 Hugo 模板；线上路径是 `/interactive/<slug>/`。`static/` 有变动会触发 CI 的全站缓存清理（`purge_prefix`），无需额外配置。
+
+**目录约定：**
+
+```
+static/interactive/
+├── index.html            # 演示索引页（可进搜索索引）
+├── lib/                  # 共享基础，所有演示共用，不要复制到各演示目录
+│   ├── three/            # vendor：three.module.min.js（r170）、OrbitControls.js、LICENSE
+│   └── core/             # interactive.css（设计 token + 通用控件）、stage.js（WebGL 舞台封装）
+└── <slug>/index.html     # 每个演示一个目录，自带 main.js / model.js 等
+```
+
+**硬性约定：**
+
+1. **依赖走本地 vendor，不走 CDN**：页面用 importmap 把 `three` 指向 `../lib/three/three.module.min.js`、`three/addons/` 指向 `../lib/three/`。新增库放进 `lib/` 并保留 LICENSE（国内访问 CDN 不稳，且演示页要能离线自测）。
+2. **ES module 必须走 http**：`file://` 打不开，本地预览用 `hugo server`，不要直接双击 HTML。
+3. **演示页不进搜索索引**：`<html>` 加 `data-pagefind-ignore`，并在上方「Pagefind 搜索索引规范」的列表里登记；索引页 `interactive/index.html` 例外，它负责被搜到。
+4. **复用 `lib/core`**：页面用 `body.ix-body` + `.ix-layout` / `.ix-stage` / `.ix-canvas` / `.ix-overlay` / `.ix-panel` 骨架与 `.ix-btn` / `.ix-step` / `.ix-stat` / `.ix-range` 等控件；演示专有样式写在自己页面的 `<style>` 里，不要复制一份通用样式。`stage.js` 负责 renderer、DPR 上限、resize、不可见时停帧、3D 标签投影、拾取。
+5. **自动化校验**：headless 下 `--dump-dom` + `--virtual-time-budget` **不会**推进 `requestAnimationFrame` 循环（表现为训练步数为 0、看起来像没跑）。必须用 CDP 脚本按真实时间等待后读运行时状态并截图（参考 `~/.workbuddy/skills/hugo-post-preflight/scripts/cdp-shot.mjs`）；WebGL 需要 `--enable-unsafe-swiftshader --use-angle=swiftshader`。演示页可暴露只读调试句柄（如 `window.__llmDemo`）供校验读取内部状态。校验嵌入场景时要先 `scrollTo` 到 iframe 位置再等（`loading="lazy"` + 舞台 IntersectionObserver 停帧），用 `iframe.contentWindow` 读内部状态（同源可读）。
+
+**嵌进文章正文：**
+
+用项目级 shortcode `layouts/shortcodes/interactive.html`（ananke 无，属新增），不要手写 `<iframe>`：
+
+```
+{{< interactive src="/interactive/llm-training/" title="大模型训练过程交互演示" caption="图注文字" height="760" >}}
+```
+
+- `src` 与 `title` 必填（缺任一 `errorf` 中断构建）；`title` 是 iframe 的无障碍标题，同时用作新窗口链接文字。`caption`、`height`（默认 760）可选。
+- shortcode 自动给 `src` 补 `?embed=1`，输出 `.pi-frame`（圆角描边 + 深色底，防加载闪白）+ `.pi-cap`（图注 + `target="_blank" rel="noopener"` 链接）。样式在 `assets/css/custom.css`「正文里的交互演示」节，高度走 `--pi-height` 变量，H5（≤768px）覆盖成 620px。
+- 演示页必须认 `?embed=1`：给 `<html>` 加 `ix-embed` 类，然后关掉 `controls.enableZoom`（滚轮缩放会抢走文章页滚动）、把画布 `touch-action` 放行纵向（`pan-y`）、隐藏 `.ix-head` 大标题（文章里已有标题说明，且窄屏下两行步骤条会压住三层标题）。
+- 这是「正文不放任何链接」约定的**唯一例外**，仅在用户明确要求时使用。
 
 ### 文章修改规范
 

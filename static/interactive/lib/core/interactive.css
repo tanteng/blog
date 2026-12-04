@@ -1,0 +1,429 @@
+/* 交互演示页共享样式（static/interactive/lib/core/interactive.css）
+ * 约定：所有演示页 <link rel="stylesheet" href="../lib/core/interactive.css">，
+ * 页面主体用 <body class="ix-body"> + .ix-layout 结构。
+ * 只放跨演示复用的东西：设计 token、布局骨架、控件、3D 标签。
+ * 单个演示的专有样式写在它自己的 index.html <style> 里。
+ */
+
+:root {
+  --ix-bg: #0f1115;
+  --ix-panel: #181b22;
+  --ix-panel-2: #1e222b;
+  --ix-border: #262a35;
+  --ix-text: #e8eaed;
+  --ix-text-dim: #9aa0a6;
+  --ix-text-faint: #6b7280;
+  --ix-accent: #7fb3d5;
+  --ix-accent-soft: rgba(127, 179, 213, 0.16);
+  --ix-warm: #f6ad55;
+  --ix-good: #68d391;
+  --ix-bad: #fc8181;
+  --ix-radius: 10px;
+  --ix-radius-sm: 6px;
+  --ix-gap: 12px;
+  --ix-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ix-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --ix-panel-width: 340px;
+}
+
+* { box-sizing: border-box; }
+
+html, body.ix-body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ix-bg);
+  color: var(--ix-text);
+  font-family: var(--ix-font);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ---------- 布局骨架 ---------- */
+
+.ix-layout {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ix-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #171b24 0%, var(--ix-bg) 70%);
+}
+
+.ix-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.ix-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 3D → 屏幕标签：stage.js 负责写 transform */
+.ix-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--ix-text-dim);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.6);
+  will-change: transform;
+  user-select: none;
+}
+
+.ix-panel {
+  width: var(--ix-panel-width);
+  flex: 0 0 var(--ix-panel-width);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ix-gap);
+  padding: 16px 18px 20px;
+  background: var(--ix-panel);
+  border-left: 1px solid var(--ix-border);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 舞台内浮层：标题、步骤条、提示 */
+.ix-hud {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  pointer-events: none;
+}
+
+.ix-hud > * { pointer-events: auto; }
+
+.ix-hud-bottom {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ix-hud-bottom > * { pointer-events: auto; }
+
+/* ---------- 文本 ---------- */
+
+.ix-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ix-sub {
+  margin: 0;
+  color: var(--ix-text-dim);
+  font-size: 12px;
+}
+
+.ix-section {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ix-text-dim);
+  letter-spacing: 0.02em;
+}
+
+.ix-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ix-text-faint);
+}
+
+.ix-mono { font-family: var(--ix-mono); }
+
+/* ---------- 控件 ---------- */
+
+.ix-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ix-row-tight { gap: 6px; }
+
+.ix-btn {
+  appearance: none;
+  border: 1px solid var(--ix-border);
+  background: var(--ix-panel-2);
+  color: var(--ix-text);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 8px 12px;
+  border-radius: var(--ix-radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.ix-btn:hover { border-color: #3a4150; background: #242936; }
+
+.ix-btn:active { transform: translateY(1px); }
+
+.ix-btn:focus-visible,
+.ix-range:focus-visible {
+  outline: 2px solid var(--ix-accent);
+  outline-offset: 2px;
+}
+
+.ix-btn[aria-pressed="true"],
+.ix-btn.is-active {
+  background: var(--ix-accent-soft);
+  border-color: var(--ix-accent);
+  color: var(--ix-accent);
+}
+
+.ix-btn-primary {
+  background: var(--ix-accent);
+  border-color: var(--ix-accent);
+  color: #0d1117;
+  font-weight: 600;
+}
+
+.ix-btn-primary:hover { background: #93c1de; border-color: #93c1de; }
+
+.ix-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ix-field {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ix-text-dim);
+}
+
+.ix-field .ix-field-value {
+  font-family: var(--ix-mono);
+  color: var(--ix-text);
+  min-width: 3.2em;
+  text-align: right;
+}
+
+.ix-range {
+  width: 100%;
+  accent-color: var(--ix-accent);
+  margin: 0;
+}
+
+/* 步骤条 */
+.ix-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ix-step {
+  appearance: none;
+  border: 1px solid var(--ix-border);
+  background: var(--ix-panel-2);
+  color: var(--ix-text-dim);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ix-step:hover { color: var(--ix-text); border-color: #3a4150; }
+
+.ix-step.is-active {
+  background: var(--ix-accent-soft);
+  border-color: var(--ix-accent);
+  color: var(--ix-accent);
+}
+
+/* 指标块 */
+.ix-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ix-stat {
+  padding: 8px 10px;
+  border: 1px solid var(--ix-border);
+  border-radius: var(--ix-radius-sm);
+  background: var(--ix-panel-2);
+}
+
+.ix-stat-label {
+  font-size: 11px;
+  color: var(--ix-text-faint);
+}
+
+.ix-stat-value {
+  font-family: var(--ix-mono);
+  font-size: 15px;
+  color: var(--ix-text);
+  margin-top: 2px;
+}
+
+/* 词元 / 概率条 */
+.ix-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--ix-radius-sm);
+  border: 1px solid var(--ix-border);
+  background: var(--ix-panel-2);
+  font-size: 13px;
+}
+
+.ix-chip.is-target {
+  border-color: var(--ix-accent);
+  background: var(--ix-accent-soft);
+}
+
+.ix-chip.is-pred {
+  border-color: var(--ix-good);
+}
+
+.ix-bars {
+  display: grid;
+  gap: 5px;
+}
+
+.ix-bar-row {
+  display: grid;
+  grid-template-columns: 3.6em 1fr 3.4em;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ix-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #232834;
+  overflow: hidden;
+}
+
+.ix-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--ix-accent);
+  transition: width 0.12s linear;
+}
+
+.ix-bar-fill.is-top { background: var(--ix-good); }
+
+.ix-bar-fill.is-wrong { background: var(--ix-bad); }
+
+.ix-bar-value {
+  font-family: var(--ix-mono);
+  text-align: right;
+  color: var(--ix-text-dim);
+}
+
+.ix-canvas-2d {
+  display: block;
+  width: 100%;
+  height: 120px;
+  border: 1px solid var(--ix-border);
+  border-radius: var(--ix-radius-sm);
+  background: #12151c;
+}
+
+/* 面板内的说明块 */
+.ix-callout {
+  padding: 10px 12px;
+  border-radius: var(--ix-radius-sm);
+  border: 1px solid var(--ix-border);
+  background: #151922;
+  font-size: 13px;
+  color: var(--ix-text);
+}
+
+.ix-callout strong { color: var(--ix-accent); font-weight: 600; }
+
+.ix-divider {
+  height: 1px;
+  background: var(--ix-border);
+  margin: 2px 0;
+}
+
+/* WebGL 不可用时的降级提示 */
+.ix-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--ix-text-dim);
+  font-size: 14px;
+}
+
+/* ---------- 移动端：面板改为底部抽屉 ---------- */
+
+@media (max-width: 860px) {
+  .ix-layout {
+    flex-direction: column;
+  }
+
+  .ix-panel {
+    width: 100%;
+    flex: 0 0 auto;
+    max-height: 46dvh;
+    border-left: none;
+    border-top: 1px solid var(--ix-border);
+    padding: 12px 14px 16px;
+  }
+
+  .ix-stage {
+    min-height: 44dvh;
+  }
+
+  .ix-hud { left: 10px; right: 10px; top: 8px; }
+  .ix-hud-bottom { left: 10px; right: 10px; bottom: 8px; }
+  .ix-stat-value { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ix-btn,
+  .ix-step,
+  .ix-bar-fill { transition: none; }
+}

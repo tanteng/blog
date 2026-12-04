@@ -1,0 +1,51 @@
+{{/*
+  interactive.html — 在文章正文里嵌入 static/interactive/ 下的交互演示页
+
+  用法（用 {{< >}}，内部不走 markdown）：
+
+    {{< interactive src="/interactive/llm-training/" title="大模型训练过程演示" >}}
+    {{< interactive src="/interactive/llm-training/" title="…" caption="图注文字" height="760" >}}
+
+  参数：
+
+    src      必填，演示页路径。必须带 ?embed=1 时由本 shortcode 自动补上，
+             演示页据此关掉会抢走文章滚动的交互（滚轮缩放、画布 touch-action）。
+    title    必填，iframe 的无障碍标题（读屏软件会念它），也用作「在新窗口打开」的链接文字。
+    caption  可选，图注。不写就只留一行打开链接。
+    height   可选，桌面端 iframe 高度（px），默认 760；H5 断点由 CSS 另行覆盖。
+
+  样式在 assets/css/custom.css 的「正文里的交互演示」一节。
+  相对主题的差异：ananke 没有这个 shortcode，属项目级新增。
+
+  约定：演示页必须在 static/interactive/<slug>/index.html，自带 ../lib/ 共享基础，
+  且不得依赖 CDN —— 见 CLAUDE.md「交互网页」一节。
+*/}}
+
+{{- $src := .Get "src" -}}
+{{- $title := .Get "title" -}}
+{{- if not $src -}}
+  {{- errorf "interactive 缺少 src 参数，见 %s" .Page.File.Path -}}
+{{- end -}}
+{{- if not $title -}}
+  {{- errorf "interactive 缺少 title 参数（iframe 的无障碍标题），见 %s" .Page.File.Path -}}
+{{- end -}}
+{{- $embed := $src -}}
+{{- if not (strings.Contains $src "embed=1") -}}
+  {{- $embed = printf "%s?embed=1" $src -}}
+{{- end -}}
+{{- $height := .Get "height" | default "760" -}}
+<figure class="post-interactive">
+  <div class="pi-frame" style="--pi-height: {{ $height }}px;">
+    <iframe
+      class="pi-iframe"
+      src="{{ $embed | safeURL }}"
+      title="{{ $title }}"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      scrolling="no"></iframe>
+  </div>
+  <figcaption class="pi-cap">
+    {{- with .Get "caption" }}<span class="pi-cap-text">{{ . }}</span>{{ end -}}
+    <a class="pi-open" href="{{ $src | safeURL }}" target="_blank" rel="noopener noreferrer">{{ $title }} · 在新窗口打开 ↗</a>
+  </figcaption>
+</figure>

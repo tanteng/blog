@@ -555,6 +555,74 @@ article.page-nasa-lunar-photography-guide .nested-copy-line-height p > img {
 }
 
 /* ------------------------------------------------------------------
+ * 正文里的交互演示（layouts/shortcodes/interactive.html）
+ *
+ * 演示页本身是 100dvh 的整屏布局（static/interactive/<slug>/index.html），
+ * 放进 iframe 后它会按自身视口自适应：宽度 ≤ 860px 自动切成「上舞台 + 下抽屉」，
+ * 所以桌面端正文栏（mw7 = 48rem = 768px）里看到的就是堆叠布局。
+ *
+ * 高度用 CSS 变量 --pi-height（shortcode 的 height 参数，默认 760），
+ * H5 断点改成 620：窄屏下面板抽屉更占地方，压一点高度让下面的文字更容易够到。
+ * 圆角 + 描边是为了在浅色正文里把深色演示框住，避免和正文糊在一起。
+ * ------------------------------------------------------------------ */
+.nested-copy-line-height > figure.post-interactive {
+  margin: 2rem auto;
+}
+
+.pi-frame {
+  height: var(--pi-height, 760px);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f1115; /* 与演示页 --ix-bg 同色，iframe 加载前不闪白 */
+}
+
+.pi-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pi-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #777;
+}
+
+.pi-cap-text {
+  flex: 1 1 16em;
+  min-width: 0;
+}
+
+.pi-open {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: #357edd; /* Ananke 主色 */
+  text-decoration: none;
+}
+.pi-open:hover,
+.pi-open:focus {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .nested-copy-line-height > figure.post-interactive {
+    margin: 1.5rem auto;
+  }
+  .pi-frame {
+    height: 620px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------
  * 衬线正文里的中文加粗是失效的（2026-09-29 发现，全站问题）
  *
  * 正文容器带 tachyons 的 .serif，栈是 `georgia, times, serif` —— 三张都没有汉字字形，
