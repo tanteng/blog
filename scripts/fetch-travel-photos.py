@@ -23,6 +23,7 @@ data/travel.json 里的 count 仍是相册的完整张数。
 只有城市级信息，用下方 PLACES 里的城市中心坐标做示意。页面的球面是程序化点阵，
 不含陆地轮廓与国界，也不加载任何地图数据源，因此不存在坐标系转换问题。
 """
+import hashlib
 import json
 import re
 import urllib.parse
@@ -418,10 +419,21 @@ def main():
         ],
     }
 
-    for path, payload in ((OUT_META, meta), (OUT_PHOTOS, photos)):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # photos.json 的内容哈希写进 travel.json，前端按 ?v=<hash> 请求。
+    # photos.json 没有 Cache-Control（只有 etag/last-modified），浏览器和 CDN 都会长期
+    # 缓存；内容变了而 URL 没变，就出现「HTML 已是新版、photos.json 还是旧版」——
+    # 新区块有标题但照片墙空白（版本撕裂）。带上内容哈希后，内容不变 URL 不变，
+    # 内容一变 URL 跟着变，HTML 与数据文件始终绑定在同一版本。
+    photos_text = json.dumps(photos, ensure_ascii=False, indent=1) + "\n"
+    meta["photosVersion"] = hashlib.md5(photos_text.encode("utf-8")).hexdigest()[:8]
+
+    OUT_META.parent.mkdir(parents=True, exist_ok=True)
+    OUT_META.write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    OUT_PHOTOS.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PHOTOS.write_text(photos_text, encoding="utf-8")
+    for path in (OUT_META, OUT_PHOTOS):
         print(f"写入 {path.relative_to(ROOT)}  {path.stat().st_size / 1024:.1f} KB")
+    print(f"photos.json 版本号 {meta['photosVersion']}")
 
     print(f"共 {len(trips)} 段有相册的旅行 / {total} 张照片（页面每段展示 {MAX_PER_TRIP} 张）"
           f"，另有 {len(manual)} 段只在地图上标记的足迹")

@@ -533,8 +533,13 @@ function renderGrids() {
 
 async function loadPhotos() {
   const grid = document.querySelector('.tv-grid');
+  // 带内容哈希请求：photos.json 没有 Cache-Control，浏览器和 CDN 都会长期缓存。
+  // 不带版本号就会出现「HTML 是新版、photos.json 还是旧版」—— 新区块有标题但照片墙空白。
+  const url = meta.photosVersion
+    ? `/js/travel/photos.json?v=${meta.photosVersion}`
+    : '/js/travel/photos.json';
   try {
-    const res = await fetch('/js/travel/photos.json');
+    const res = await fetch(url);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.photos = await res.json();
     renderGrids();

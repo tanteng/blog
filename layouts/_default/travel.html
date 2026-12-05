@@ -102,5 +102,7 @@
 
 {{/* 旅行元信息内联给前端（3KB），照片明细走 /js/travel/photos.json */}}
 <script type="application/json" id="tv-meta">{{ $data | jsonify | safeJS }}</script>
-<script type="module" src="/js/travel/main.js"></script>
+{{/* main.js 与 photos.json 都带内容哈希作 cache buster：两者都没有 Cache-Control，
+     不带版本号时 CDN/浏览器会长期用旧版，出现「HTML 新、数据旧」的照片墙空白 */}}
+<script type="module" src="/js/travel/main.js?v={{ $data.photosVersion }}"></script>
 {{ end }}
