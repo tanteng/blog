@@ -1,5 +1,5 @@
 {
- "total": 258,
+ "total": 464,
  "trips": [
   {
    "id": "malaysia",
@@ -1602,6 +1602,691 @@
       "莫斯科",
       "旅行",
       "俄罗斯"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "macau",
+   "slug": "澳门",
+   "title": "澳门",
+   "color": "#fed7e2",
+   "count": 16,
+   "photos": [
+    {
+     "id": "CV94i1Js",
+     "url": "https://assets.tanteng.space/photo-5bxbNzElTaZk6QKY.jpg",
+     "t": "威尼斯人",
+     "c": "澳门威尼斯人的天空",
+     "w": 2560,
+     "h": 3840,
+     "at": "2024-07-30 15:08:35",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 35,
+     "fn": 4,
+     "iso": 200,
+     "sh": 0.025,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "旅行"
+     ]
+    },
+    {
+     "id": "4eZE4kF4",
+     "url": "https://assets.tanteng.space/photo-1A3bSFitxK2eO26M.jpg",
+     "t": "走在澳门街道上",
+     "c": "行走在澳门的街道上，新葡京赫然在目",
+     "w": 2560,
+     "h": 3840,
+     "at": "2024-07-30 20:42:03",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 71,
+     "fn": 2.8,
+     "iso": 2000,
+     "sh": 0.0125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "旅行"
+     ]
+    },
+    {
+     "id": "vvnWNU3S",
+     "url": "https://assets.tanteng.space/photo-ex5ocaIZt9eifAKy.jpeg",
+     "t": "柠檬冰美式",
+     "c": "妈祖庙旁边一家咖啡店",
+     "w": 2880,
+     "h": 3840,
+     "at": "2025-07-13 17:55:05",
+     "make": "Apple",
+     "model": "iPhone 16 Pro Max",
+     "lens": "iPhone 16 Pro Max back triple camera 2.22mm f/2.2",
+     "fl": 28,
+     "fn": 2.2,
+     "iso": 800,
+     "sh": 0.02,
+     "lat": 22.188872222222223,
+     "lng": 113.53237777777778,
+     "tags": [
+      "澳门",
+      "咖啡"
+     ]
+    },
+    {
+     "id": "8nWQq5n4",
+     "url": "https://assets.tanteng.space/photo-F7ysOU1l2NUdw869.jpeg",
+     "t": "吉祥树",
+     "c": "澳门永利皇宫吉祥树",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-07-13 21:53:37",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 52,
+     "fn": 2.8,
+     "iso": 800,
+     "sh": 0.01,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门"
+     ]
+    },
+    {
+     "id": "SHVaYbJp",
+     "url": "https://assets.tanteng.space/photo-0oRmKXRMXIpuU0j3.jpeg",
+     "t": "黑沙滩",
+     "c": "澳门黑沙滩",
+     "w": 2075,
+     "h": 1463,
+     "at": "2026-01-16 14:04:18",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片",
+      "大海"
+     ]
+    },
+    {
+     "id": "uxx7bpn5",
+     "url": "https://assets.tanteng.space/photo-npeP1EJJ7KiVH1fv.jpeg",
+     "t": "路环图书馆",
+     "c": "澳门路环图书馆，很有韦斯安德森的风格",
+     "w": 2056,
+     "h": 1450,
+     "at": "2026-01-16 22:18:05",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片"
+     ]
+    },
+    {
+     "id": "b7PybZMi",
+     "url": "https://assets.tanteng.space/photo-O3s4WQrMLqY99KdR.jpeg",
+     "t": "十字架",
+     "c": "澳门路环的教堂",
+     "w": 1463,
+     "h": 2075,
+     "at": "2026-01-16 23:51:04",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片"
+     ]
+    },
+    {
+     "id": "nTpmBYn6",
+     "url": "https://assets.tanteng.space/photo-Krd1NjEuPql7yMPE.jpeg",
+     "t": "一张曝光的胶片",
+     "c": "澳门路环一张曝光的胶片",
+     "w": 2075,
+     "h": 1463,
+     "at": "2026-01-16 23:58:07",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片"
+     ]
+    },
+    {
+     "id": "4gCofhEx",
+     "url": "https://assets.tanteng.space/photo-trIF7UPnBbwDeTCv.jpeg",
+     "t": "手打咖啡",
+     "c": "澳门路环一家手打咖啡店",
+     "w": 1463,
+     "h": 2075,
+     "at": "2026-01-17 08:43:29",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片",
+      "咖啡"
+     ]
+    },
+    {
+     "id": "57V8Pm3i",
+     "url": "https://assets.tanteng.space/photo-m71nxo5ZtPT1kRtm.jpeg",
+     "t": "黑沙滩",
+     "c": "澳门黑沙滩",
+     "w": 2075,
+     "h": 1463,
+     "at": "2026-03-21 13:15:43",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "澳门",
+      "胶片",
+      "大海"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "xian",
+   "slug": "西安",
+   "title": "西安",
+   "color": "#fca5a5",
+   "count": 50,
+   "photos": [
+    {
+     "id": "pbOlhncB",
+     "url": "https://assets.tanteng.space/photo-p0hGKy9OQ861jRsG.jpg",
+     "t": "玄奘与大雁塔",
+     "c": "大唐不夜城的玄奘雕像，身后是大雁塔",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-09-23 22:10:57",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 75,
+     "fn": 2.8,
+     "iso": 2000,
+     "sh": 0.0125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "西安",
+      "旅行"
+     ]
+    },
+    {
+     "id": "6imgdl96",
+     "url": "https://assets.tanteng.space/photo-bAYXKeAk4BInYWtm.jpg",
+     "t": "广仁寺万年灯",
+     "c": "通过门缝拍万年灯",
+     "w": 2560,
+     "h": 3840,
+     "at": "2023-10-02 15:15:20",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 75,
+     "fn": 2.8,
+     "iso": 1250,
+     "sh": 0.0125,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "旅行",
+      "西安"
+     ]
+    },
+    {
+     "id": "tPmLKoNV",
+     "url": "https://assets.tanteng.space/photo-YGvGBZJ1vgKMntlt.jpg",
+     "t": "狗尾巴草",
+     "c": "西安雁南公园",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-10-15 17:43:32",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 106,
+     "fn": 2.8,
+     "iso": 125,
+     "sh": 0.008,
+     "lat": 34.17916388888889,
+     "lng": 108.89420555555556,
+     "tags": [
+      "西安"
+     ]
+    },
+    {
+     "id": "Kbgnz5vl",
+     "url": "https://assets.tanteng.space/photo-9uM59cLskmMn0Uwd.jpg",
+     "t": "大雁塔",
+     "c": "夜晚的大雁塔",
+     "w": 2559,
+     "h": 3840,
+     "at": "2023-11-07 21:20:23",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 35,
+     "fn": 1.8,
+     "iso": 800,
+     "sh": 0.02,
+     "lat": 34.219837221666666,
+     "lng": 108.95761388833333,
+     "tags": [
+      "西安",
+      "旅行"
+     ]
+    },
+    {
+     "id": "2uLkFzfh",
+     "url": "https://assets.tanteng.space/photo-fXolNPtayt72bocR.jpg",
+     "t": "雪中长安城",
+     "c": "在大雁塔上看雪中长安城",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-11-11 16:10:44",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 28,
+     "fn": 8,
+     "iso": 400,
+     "sh": 0.00625,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "旅行",
+      "西安"
+     ]
+    },
+    {
+     "id": "Gl9o6oJR",
+     "url": "https://assets.tanteng.space/photo-NKLJvZHfwTXHL83n.jpg",
+     "t": "小熊猫",
+     "c": "西安秦岭野生动物园",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-11-19 16:10:33",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 180,
+     "fn": 5,
+     "iso": 1250,
+     "sh": 0.004,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "西安"
+     ]
+    },
+    {
+     "id": "nDNk2o1z",
+     "url": "https://assets.tanteng.space/photo-LfC2T5hPtSlE2cQM.jpg",
+     "t": "小鹿",
+     "c": "西安秦岭野生动物园",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-11-19 17:23:40",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 70-180mm F2.8 A065",
+     "fl": 70,
+     "fn": 2.8,
+     "iso": 2000,
+     "sh": 0.004,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "西安"
+     ]
+    },
+    {
+     "id": "PPydbloq",
+     "url": "https://assets.tanteng.space/photo-FhHliTMi6yWFtTCL.jpg",
+     "t": "兵马俑一角",
+     "c": "西安秦兵马俑",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-12-08 13:20:48",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 112,
+     "fn": 5,
+     "iso": 6400,
+     "sh": 0.01,
+     "lat": 34.385026945,
+     "lng": 109.27416277833333,
+     "tags": [
+      "西安"
+     ]
+    },
+    {
+     "id": "p1g2UDaH",
+     "url": "https://assets.tanteng.space/photo-bTGlMXBDDG4fu6IO.jpg",
+     "t": "西安钟楼",
+     "c": "机位在对面开元商场观景平台",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-12-08 18:38:15",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 32,
+     "fn": 2.8,
+     "iso": 640,
+     "sh": 0.02,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "西安",
+      "旅行"
+     ]
+    },
+    {
+     "id": "rnQzlVuD",
+     "url": "https://assets.tanteng.space/photo-CE23rfc7b6DqLBZm.jpg",
+     "t": "冰煮羊",
+     "c": "西安特色美食冰煮羊",
+     "w": 3840,
+     "h": 2560,
+     "at": "2023-12-12 17:56:22",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 35,
+     "fn": 5,
+     "iso": 250,
+     "sh": 0.025,
+     "lat": 34.241501666666665,
+     "lng": 108.942534445,
+     "tags": [
+      "西安",
+      "美食"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hongkong",
+   "slug": "香港",
+   "title": "香港",
+   "color": "#fbd38d",
+   "count": 140,
+   "photos": [
+    {
+     "id": "rqsryabs",
+     "url": "https://assets.tanteng.space/photo-88Eskr2JN6ggNCcN.jpg",
+     "t": "维港夜色",
+     "c": "这天在香港买了一台 Sony A7M4 相机，又开启了摄影之旅，来到晚上的维多利亚港",
+     "w": 2560,
+     "h": 3840,
+     "at": "2023-04-06 21:14:43",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 36,
+     "fn": 2.8,
+     "iso": 12800,
+     "sh": 0.005,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "旅行"
+     ]
+    },
+    {
+     "id": "3L4Xuk0C",
+     "url": "https://assets.tanteng.space/photo-ZNHZ70ijV1CcQ9P5.jpg",
+     "t": "香港的士",
+     "c": "香港旺角弥敦道飞驰而过的TAXI",
+     "w": 3840,
+     "h": 2560,
+     "at": "2024-05-12 19:53:04",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 49,
+     "fn": 2.8,
+     "iso": 640,
+     "sh": 0.03333333333333333,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "随拍"
+     ]
+    },
+    {
+     "id": "x6AUbmz7",
+     "url": "https://assets.tanteng.space/photo-Vx7HmoQYEu5LHp9x.jpeg",
+     "t": "元朗大马路",
+     "c": "香港元朗大马路，又叫青山公路-元朗段",
+     "w": 2560,
+     "h": 3840,
+     "at": "2025-03-09 20:06:00",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "FE 35mm F1.8",
+     "fl": 52,
+     "fn": 1.8,
+     "iso": 640,
+     "sh": 0.016666666666666666,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "元朗"
+     ]
+    },
+    {
+     "id": "i289RRB5",
+     "url": "https://assets.tanteng.space/photo-iLPFYQyZ9uyUL1JP.jpg",
+     "t": "红色taxi",
+     "c": "",
+     "w": 3840,
+     "h": 2708,
+     "at": "2025-09-09 18:56:55",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": 400,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "胶片"
+     ]
+    },
+    {
+     "id": "ob1rBSeM",
+     "url": "https://assets.tanteng.space/photo-NyRjPDdcqlqoMK0H.jpeg",
+     "t": "南丫岛",
+     "c": "香港南丫岛登山",
+     "w": 3840,
+     "h": 2560,
+     "at": "2026-01-01 16:53:45",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 74,
+     "fn": 4,
+     "iso": 100,
+     "sh": 0.01,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "大海"
+     ]
+    },
+    {
+     "id": "asoMqAql",
+     "url": "https://assets.tanteng.space/photo-fMNggjXLtR3cusSi.jpeg",
+     "t": "新界的士",
+     "c": "香港绿色新界的士",
+     "w": 1463,
+     "h": 2075,
+     "at": "2026-01-01 23:34:00",
+     "make": "PENTAX",
+     "model": "PENTAX 17",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "胶片"
+     ]
+    },
+    {
+     "id": "uy0xYdm9",
+     "url": "https://assets.tanteng.space/photo-8BZ8L42hhUcY3bWL.jpeg",
+     "t": "莫奈《睡莲池》",
+     "c": "香港艺术馆莫念真迹展",
+     "w": 3840,
+     "h": 2560,
+     "at": "2026-05-03 18:31:46",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 35,
+     "fn": 2.8,
+     "iso": 800,
+     "sh": 0.03333333333333333,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "看展"
+     ]
+    },
+    {
+     "id": "hAISeJdK",
+     "url": "https://assets.tanteng.space/photo-96RF5zop02mOLPf5.jpeg",
+     "t": "赤柱海滨长廊",
+     "c": "远处可以看到美利楼",
+     "w": 6048,
+     "h": 4011,
+     "at": "2026-08-08 17:20:00",
+     "make": "Nikon",
+     "model": "Nikon FM2",
+     "lens": "",
+     "fl": null,
+     "fn": null,
+     "iso": null,
+     "sh": null,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "胶片"
+     ]
+    },
+    {
+     "id": "6xNrXAWN",
+     "url": "https://assets.tanteng.space/photo-VSBqFJLqePvEUso8.jpeg",
+     "t": "香港大馆",
+     "c": "香港大馆错落的红砖老墙与连廊，仿佛置身于《肖申克的救赎》场景里",
+     "w": 2560,
+     "h": 3840,
+     "at": "2026-08-23 17:04:29",
+     "make": "SONY",
+     "model": "ILCE-7M4",
+     "lens": "E 28-75mm F2.8 A063",
+     "fl": 28,
+     "fn": 9,
+     "iso": 400,
+     "sh": 0.01,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港"
+     ]
+    },
+    {
+     "id": "1CD5rwtI",
+     "url": "https://assets.tanteng.space/photo-xiaMyUo6759hEYPh.jpeg",
+     "t": "浪茄湾海滩",
+     "c": "下山途中望见浪茄湾细软如雪的沙滩",
+     "w": 2880,
+     "h": 3840,
+     "at": "2026-09-26 17:39:54",
+     "make": "Apple",
+     "model": "iPhone 16 Pro Max",
+     "lens": "iPhone 16 Pro Max back triple camera 15.66mm f/2.8",
+     "fl": 120,
+     "fn": 2.8,
+     "iso": 50,
+     "sh": 0.004347826086956522,
+     "lat": null,
+     "lng": null,
+     "tags": [
+      "香港",
+      "风光",
+      "大海"
      ]
     }
    ]

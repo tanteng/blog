@@ -91,6 +91,23 @@ PLACES = {
             {"name": "清迈", "lat": 18.7883, "lng": 98.9853},
         ],
     },
+    # 港澳与西安的相册是多次旅行累积的（香港 2023.04–2026.09、澳门 2024.07–2026.03、
+    # 西安 2023.09–12），页面上按相册的起止日期显示，不拆成多段。
+    "香港": {
+        "title": "香港",
+        "subtitle": "香港",
+        "places": [{"name": "香港", "lat": 22.3193, "lng": 114.1694}],
+    },
+    "澳门": {
+        "title": "澳门",
+        "subtitle": "澳门",
+        "places": [{"name": "澳门", "lat": 22.1987, "lng": 113.5439}],
+    },
+    "西安": {
+        "title": "西安",
+        "subtitle": "西安",
+        "places": [{"name": "西安", "lat": 34.3416, "lng": 108.9398}],
+    },
 }
 
 HOME = {"name": "深圳", "lat": 22.5431, "lng": 114.0579}
@@ -121,20 +138,6 @@ MANUAL_TRIPS = [
         "places": [{"name": "巴厘岛", "lat": -8.4095, "lng": 115.1889}],
     },
     {
-        "id": "hongkong",
-        "color": "#fbd38d",
-        "title": "香港",
-        "subtitle": "香港",
-        "places": [{"name": "香港", "lat": 22.3193, "lng": 114.1694}],
-    },
-    {
-        "id": "macau",
-        "color": "#fed7e2",
-        "title": "澳门",
-        "subtitle": "澳门",
-        "places": [{"name": "澳门", "lat": 22.1987, "lng": 113.5439}],
-    },
-    {
         "id": "changbaishan",
         "color": "#b2f5ea",
         "title": "长白山",
@@ -155,13 +158,6 @@ MANUAL_TRIPS = [
         "subtitle": "桂林",
         "places": [{"name": "桂林", "lat": 25.2736, "lng": 110.2902}],
     },
-    {
-        "id": "xian",
-        "color": "#fca5a5",
-        "title": "西安",
-        "subtitle": "西安",
-        "places": [{"name": "西安", "lat": 34.3416, "lng": 108.9398}],
-    },
 ]
 
 # 每段旅行在页面上最多展示几张（其余跳转相册站）
@@ -176,6 +172,9 @@ TRIP_STYLE = {
     "俄罗斯": {"id": "russia", "color": "#fc8181"},
     "阿联酋之旅": {"id": "uae", "color": "#fb923c"},
     "泰国之行": {"id": "thailand", "color": "#f6e05e"},
+    "香港": {"id": "hongkong", "color": "#fbd38d"},
+    "澳门": {"id": "macau", "color": "#fed7e2"},
+    "西安": {"id": "xian", "color": "#fca5a5"},
 }
 
 
@@ -267,6 +266,17 @@ def album_by_slug(text, slug):
     return None
 
 
+def fetch_album_photos(album_id):
+    """走公开 API 取相册的全部照片。
+
+    不能从相册页 RSC 里取：相册页按 INFINITE_SCROLL_GRID_INITIAL（60）分页，
+    RSC 里最多拼到 100 张，香港 140 张只能拿到最近的 100 张（2023–2025 的全丢）。
+    /api/photos 的 album 过滤认的是 album.id，不是 slug；默认已排除 hidden。
+    """
+    q = urllib.parse.quote(json.dumps({"album": {"id": album_id}, "limit": 1000}))
+    return json.loads(fetch("/api/photos?q=" + q))
+
+
 def pick(photo):
     """只保留页面用得到的字段，减小 JSON 体积。"""
     return {
@@ -323,7 +333,7 @@ def main():
     for slug in slugs:
         text = rsc_stream(fetch("/album/" + urllib.parse.quote(slug)))
         album = album_by_slug(text, slug) or {"title": slug, "slug": slug, "description": None}
-        photos = json_array_at(text, "photos")
+        photos = fetch_album_photos(album["id"]) if album.get("id") else json_array_at(text, "photos")
         # 只跳过 hidden；excludeFromFeeds 的照片在相册页里照常显示（只是不进首页 feed），要保留
         seen, unique = set(), []
         for p in photos:

@@ -5,7 +5,7 @@
   "lat": 22.5431,
   "lng": 114.0579
  },
- "total": 258,
+ "total": 464,
  "trips": [
   {
    "id": "malaysia",
@@ -256,6 +256,119 @@
    ]
   },
   {
+   "id": "macau",
+   "color": "#fed7e2",
+   "slug": "澳门",
+   "title": "澳门",
+   "subtitle": "澳门",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E6%BE%B3%E9%97%A8",
+   "start": "2024-07-30",
+   "end": "2026-03-21",
+   "count": 16,
+   "shown": 10,
+   "geoCount": 1,
+   "places": [
+    {
+     "name": "澳门",
+     "lat": 22.1987,
+     "lng": 113.5439
+    }
+   ],
+   "cameras": [
+    [
+     "PENTAX 17",
+     10
+    ],
+    [
+     "SONY ILCE-7M4",
+     5
+    ],
+    [
+     "Apple iPhone 16 Pro Max",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "xian",
+   "color": "#fca5a5",
+   "slug": "西安",
+   "title": "西安",
+   "subtitle": "西安",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E8%A5%BF%E5%AE%89",
+   "start": "2023-09-23",
+   "end": "2023-12-12",
+   "count": 50,
+   "shown": 10,
+   "geoCount": 22,
+   "places": [
+    {
+     "name": "西安",
+     "lat": 34.3416,
+     "lng": 108.9398
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     49
+    ],
+    [
+     "DJI FC7303",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "hongkong",
+   "color": "#fbd38d",
+   "slug": "香港",
+   "title": "香港",
+   "subtitle": "香港",
+   "description": "",
+   "albumUrl": "https://photos.tanteng.space/album/%E9%A6%99%E6%B8%AF",
+   "start": "2023-04-06",
+   "end": "2026-09-26",
+   "count": 140,
+   "shown": 10,
+   "geoCount": 10,
+   "places": [
+    {
+     "name": "香港",
+     "lat": 22.3193,
+     "lng": 114.1694
+    }
+   ],
+   "cameras": [
+    [
+     "SONY ILCE-7M4",
+     80
+    ],
+    [
+     "PENTAX 17",
+     32
+    ],
+    [
+     "Nikon FM2",
+     14
+    ],
+    [
+     "Apple iPhone 16 Pro Max",
+     8
+    ],
+    [
+     "DJI FC7303",
+     5
+    ],
+    [
+     "Apple iPhone 11 Pro",
+     1
+    ]
+   ]
+  },
+  {
    "id": "japan",
    "color": "#f687b3",
    "slug": "",
@@ -295,50 +408,6 @@
      "name": "巴厘岛",
      "lat": -8.4095,
      "lng": 115.1889
-    }
-   ],
-   "cameras": []
-  },
-  {
-   "id": "hongkong",
-   "color": "#fbd38d",
-   "slug": "",
-   "title": "香港",
-   "subtitle": "香港",
-   "description": "",
-   "albumUrl": "",
-   "start": "",
-   "end": "",
-   "count": 0,
-   "shown": 0,
-   "geoCount": 0,
-   "places": [
-    {
-     "name": "香港",
-     "lat": 22.3193,
-     "lng": 114.1694
-    }
-   ],
-   "cameras": []
-  },
-  {
-   "id": "macau",
-   "color": "#fed7e2",
-   "slug": "",
-   "title": "澳门",
-   "subtitle": "澳门",
-   "description": "",
-   "albumUrl": "",
-   "start": "",
-   "end": "",
-   "count": 0,
-   "shown": 0,
-   "geoCount": 0,
-   "places": [
-    {
-     "name": "澳门",
-     "lat": 22.1987,
-     "lng": 113.5439
     }
    ],
    "cameras": []
@@ -405,28 +474,6 @@
      "name": "桂林",
      "lat": 25.2736,
      "lng": 110.2902
-    }
-   ],
-   "cameras": []
-  },
-  {
-   "id": "xian",
-   "color": "#fca5a5",
-   "slug": "",
-   "title": "西安",
-   "subtitle": "西安",
-   "description": "",
-   "albumUrl": "",
-   "start": "",
-   "end": "",
-   "count": 0,
-   "shown": 0,
-   "geoCount": 0,
-   "places": [
-    {
-     "name": "西安",
-     "lat": 34.3416,
-     "lng": 108.9398
     }
    ],
    "cameras": []
