@@ -15,7 +15,7 @@ description: 'hi，我是谈腾（Tony老师），一名后台开发工程师，
 ## 关于我
 
 - 🧑‍💻 后台开发工程师，关注 Golang，K8S，AI，Agent 等技术
-- 📷 喜欢[摄影](https://photos.tanteng.space/)，咖啡，旅行
+- 📷 喜欢摄影，咖啡，旅行
 - 📍 常驻深圳，来自湖北黄石
 
 ### 📷 摄影装备
@@ -26,7 +26,9 @@ description: 'hi，我是谈腾（Tony老师），一名后台开发工程师，
 - 📷 **DJI Mini 2** — 无人机
 - 📷 **DJI Nano** — 运动相机
 
-### ✈️ 旅行足迹
+摄影作品，请见[相册](https://photos.tanteng.space)。
+
+### ✈️ [旅行足迹](https://blog.tanteng.space/travel/)
 
 去过的国家：
 

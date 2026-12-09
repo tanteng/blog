@@ -44,12 +44,6 @@ weight = 1
     weight = 3
 
   [[menu.main]]
-    identifier = "travel"
-    name = "旅行"
-    url = "/travel/"
-    weight = 5
-
-  [[menu.main]]
     identifier = "about"
     name = "关于"
     url = "/about/"
