@@ -1,30 +1,72 @@
 ---
 title: "乔布斯的Stay Hungry, Stay Foolish"
 date: 2011-09-18T07:06:36+08:00
+lastmod: 2026-12-11
 draft: false
 tags: ['stevejobs']
 categories: ['reading-notes']
-description: "2005年，Steve Jobs在Stanford毕业典礼上演讲，送给了在场的年轻人一句「Stay Hungry, Stay Foolish」。这个演讲后来被广为流传，各种中译版也纷纷出现，有些人把这句话翻译为「求知若饥，虚心若愚」。《Cheers杂志》则把这句话翻译为「饥渴求知，虚怀若愚」。无论如何，我认为这些都是错误的解读。"
+description: "Stay Hungry, Stay Foolish 出自《全球概览》停刊号封底。从 Stewart Brand 的原始意象、他本人的解释，到 Jobs 在斯坦福演讲里的引用，再到两个词在英文里的用法，拆解这句话到底在说什么。"
 ---
 
-2005 年，Steve Jobs 在 Stanford 毕业典礼上演讲，最后送给了在场的年轻人一句「Stay Hungry,Stay Foolish.」这个演讲后来被广为流传，各种中译版也纷纷出现，有些人把这句话翻译为「求知若饥，虚心若愚」，《Cheers 杂志》则把这句话翻译为「饥渴求知，虚怀若愚」。无论如何，我认为这些都是错误的解读。
+> Stay hungry. Stay foolish.
+
+保持饥饿，保持笨拙。
 
 <!--more-->
 
-**什么叫 Hungry？**
+### 一句话的三次出场
 
-美国人不会用 hungry 来形容对于知识的追求。对知识，他们用的是「好奇」(curious)这个字。一个求知若渴的人，叫做「intellectually curious」或是「eager to learn」，但绝对不会是「intellectually hungry」，也极少是「hungry to learn」。
+这句话被记住，是因为 Jobs 在 2005 年 6 月 12 日斯坦福大学毕业典礼的结尾念了它。但在此之前，它已经出现过两次。
 
-用到 hungry 的时候，针对的是「成功」，也就是「hungry for success」。所以 Steve Jobs 的「Stay Hungry」，根本不是叫你去求「知」的意思，他真正想说的，是要你去不停的寻找成功，永远不知道满足。为什么？因为创业者最常犯的错误，除了做出没人要的东西之外，就是太快满足于初期的成功，接着开始以为自己是神，再也不会失败。
+第一次是在 1974 年。《Whole Earth Catalog》（《全球概览》）出完最后一期停刊，封底印着一张清晨乡间公路的照片，照片下方是一行小字：**Stay hungry. Stay foolish.** 那是杂志留给读者的告别语，出自创办人 Stewart Brand 和编辑部。
 
-杨致远就是最好的例子，90 年代末期 Yahoo 叱咤网络圈后，他开始陶醉于成功之中，成天打高尔夫球、旅行，结果呢？快转十年之后，Yahoo 现在的市值等于他们手中持有的阿里巴巴股票，也就是说这家母公司是一毛不值。为什么？因为他失去了 hungry。
+第二次是在 2012 年。乔布斯去世一年后，74 岁的 Brand 接受德国《The European Magazine》采访，第一次公开解释这句话从哪来、是什么意思——此前近四十年，他从未认真谈过。
 
-回头看 Steve Jobs，过去 14 年来，他像一头肌饿的猛兽，永远不会满足，Mac、iPod、iPhone、iPad， 一招接一招，不停直捣对手的心脏，如果不是因为健康状况，他大概永远没有停歇的一天，这就是 hungry，这就是 Fox 写的「稀有的猪」。
+第三次就是那场演讲。Jobs 先讲了这本杂志的来历，说它是「我们那一代人的圣经之一」「纸质版的 Google，比 Google 早了 35 年」，然后念出封底那句话，说「我一直以此自许。现在你们毕业了，我也用它祝福你们」。一句话经过这三手，才成了今天被广泛引用的那句。
 
-**什么叫 Foolish？**
+### Brand 的原始意象：黎明路上的旅人
 
-美国人也不会用 foolish 来形容虚心，虚心叫做「humble」、叫做「be a good listener」、叫做「be open to new ideas」。而 fool，根本不是「虚心的人」，fool 是「笨蛋」的意思。
+Brand 在采访里说，封底那张照片的背后是他脑海里的一个画面：一个漫游者日出时站在无名的路上，太阳升起来，火车从旁边呼啸而过。这个年轻人的心情如此自由，**他有点饿（hungry），也清楚自己对前面的路一无所知（foolish）**。
 
-「You gotta be a fool to believe that will work.」(你一定是个白痴才会相信那东西会成功)是所有的创业者最常听到的，而 Steve Jobs 想告诉你的，就是别理他们，继续当你的傻瓜。因为要革命，你就注定要在众人的误会中孤独的前进。
+这是这句话最原始的意思，几乎是字面的：
 
-所以各位创业者，记住 Steve Jobs 的 Stay Hungry, Stay Foolish.
+- **hungry** 是清晨上路那种空腹感——对还没见过、还没搞懂的东西有胃口
+- **foolish** 是明知自己一无所知，却依然站在路上
+
+Brand 说，1974 年的时候他显然没想到那么多，在那时这是一种很反文化的姿态。
+
+### Brand 后来给出的解释
+
+被问到「这句话到底什么意思」时，Brand 给了另一套说法，比原始意象更抽象：
+
+> 你需要有像初学者那样的心态去看待新事物。我们需要自信以及好奇心的结合。那是根植于我们天性深处的一种机会主义，并且是乐观的心态。我们的知识永远不够，所以要因此做点什么。
+
+关于 foolish，他说得更直接：
+
+> 假如你只是循规蹈矩，会跟很多重要的东西失之交臂。而假如你能够像一位傻瓜那样看世界，你会看到更多。
+
+两句合起来：对未知保持胃口，同时允许自己显得笨。这是作者本人的解释——注意它跟中文流行译法并不对应：Brand 说的是 beginner's mind、curiosity、confidence，不是「虚心」。
+
+### 两个词在英文里怎么说
+
+下面这层辨析出自一位网络作者的解读，原文题为《Stay hungry, stay foolish 不是什么「求知若饥，虚心若愚」》，2011 年发在豆瓣。他以「流行译法错了」为切入点谈自己的理解，与 Brand 的说法不同，附在这里作参照。
+
+**hungry。** 英语不会用 hungry 形容对知识的追求。对知识用的是 curious；一个求知若渴的人叫 intellectually curious 或 eager to learn，但不会是 intellectually hungry，也极少是 hungry to learn。hungry 搭配的往往是成功——hungry for success。按这个读法，Stay hungry 说的是别太早满足：一个停下寻找的人，通常不是因为得到了太多，而是因为觉得够了。
+
+**foolish。** 英语也不会用 foolish 来形容虚心。虚心是 humble、be a good listener、be open to new ideas；fool 不是「虚心的人」，fool 是「笨蛋」。「You gotta be a fool to believe that will work.」（你一定是个白痴才会相信那东西会成功）——这句话常被用来劝退。Stay foolish 说的是别被这种话拦住，继续当那个别人眼里的傻瓜。
+
+两种解释并不互斥：Brand 讲的是这句话的来处，网络作者讲的是两个词在英文里的用法。一个往回看，一个往外看。
+
+### 关于译法
+
+「求知若饥，虚心若愚」流传最广，但它是译者加工，不是 Jobs 或 Brand 的原话。它文雅、安全，把「有点饿、对前路一无所知」那个具体的画面，和「像傻瓜那样看世界」的莽撞意味都磨平了。这也是前一层辨析想纠正的东西。
+
+### 写在最后
+
+Jobs 在演讲里没有给这句话下定义。它放在三个故事的末尾：退学后仍去旁听书法课，被 Apple 炒掉后重新开始，确诊肿瘤后把死亡当成决策工具——三段当时都看不出意义的事，回望时连成了一条线。Stay hungry, Stay foolish 是对这条线的概括：对还没懂的事保持胃口，允许自己从新手做起。
+
+这句话之所以能被那么多人认领，或许正因为它的落点不在成功，而在出发——一个人站在黎明无名的路上，有点饿，也不知道前面是什么。
+
+**出处：** Steve Jobs 2005 年斯坦福大学毕业典礼演讲，Stanford Report 刊载的 prepared text，2005 年 6 月 12 日。全文见[乔布斯斯坦福毕业典礼演讲全文翻译（中英对照）](/posts/steve-jobs-stanford-commencement-address/)。
+
+**延伸阅读：** 奥隆《Stay hungry, stay foolish 不是什么「求知若饥，虚心若愚」》，豆瓣，2011 年 10 月 13 日：<https://www.douban.com/note/177803383/>。Brand 访谈中文译本见阮一峰《Stay hungry, Stay foolish 的原义》。
