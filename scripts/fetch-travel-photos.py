@@ -26,6 +26,7 @@ data/travel.json 里的 count 仍是相册的完整张数。
 import hashlib
 import json
 import re
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -178,6 +179,14 @@ TRIP_STYLE = {
     "西安": {"id": "xian", "color": "#fca5a5"},
 }
 
+# 暂不在 travel 页展示的相册 slug。
+# 没在 PLACES + TRIP_STYLE 里登记的相册会被兜底生成（中文 id、默认配色、无地点、
+# 无副标题），在地图上没有光点，样式也和别的旅行不一致 —— 与其半成品上线，不如先跳过。
+# 想展示时：把条目补进 PLACES + TRIP_STYLE，再从这里删掉即可。
+EXCLUDE_SLUGS = {
+    "胶片下的香港",
+}
+
 
 def fetch(path):
     req = urllib.request.Request(BASE + path, headers={"User-Agent": UA})
@@ -273,9 +282,14 @@ def fetch_album_photos(album_id):
     不能从相册页 RSC 里取：相册页按 INFINITE_SCROLL_GRID_INITIAL（60）分页，
     RSC 里最多拼到 100 张，香港 140 张只能拿到最近的 100 张（2023–2025 的全丢）。
     /api/photos 的 album 过滤认的是 album.id，不是 slug；默认已排除 hidden。
+
+    请求带一个时间戳参数绕过 CDN 缓存：该接口的响应头是
+    `public, s-maxage=300, stale-while-revalidate=86400`，在相册站改了照片日期后的
+    几分钟内，CDN 仍会返回旧值（实测：照片页已是新日期，API 仍是旧的，
+    加 `Cache-Control: no-cache` 请求头无效，只有换 query 才拿得到新数据）。
     """
     q = urllib.parse.quote(json.dumps({"album": {"id": album_id}, "limit": 1000}))
-    return json.loads(fetch("/api/photos?q=" + q))
+    return json.loads(fetch("/api/photos?q=" + q + "&_t=%d" % int(time.time())))
 
 
 def pick(photo):
@@ -323,11 +337,11 @@ def main():
     # 相册 slug 以 PLACES 登记的为准，逐个直接抓相册页。
     # 不依赖首页的 uniqueAlbums：相册站首页是 force-static 静态页，新建相册后
     # 要等 revalidate 才会重新生成，首页列表可能滞后（泰国之行就遇到过）。
-    slugs = list(PLACES)
+    slugs = [s for s in PLACES if s not in EXCLUDE_SLUGS]
     # 首页里多出来的、还没登记的相册也一并抓，避免漏掉（用默认标题与配色）
     for entry in json_array_at(rsc_stream(fetch("/")), "uniqueAlbums"):
         slug = entry["album"]["slug"]
-        if slug not in slugs:
+        if slug not in slugs and slug not in EXCLUDE_SLUGS:
             slugs.append(slug)
 
     trips = []
