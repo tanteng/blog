@@ -14,7 +14,7 @@ Elad Gil 在 2026 年 12 月 17 日发了一篇长文，标题是《AI 10X accel
 
 <!--more-->
 
-> **翻译体例说明**：英文原文在左栏，中文译文在右栏，按段落对齐。原文里的链接已抽到文末「原文提到的链接」一节。译文中的「我」指原文作者 Elad Gil。原文的 12 张配图已转存至本博客图床，图注为译者所加。
+> **翻译体例说明**：英文原文在左栏，中文译文在右栏，按段落对齐。原文引用了不少链接，只挑了几篇放在文末「延伸资料」。译文中的「我」指原文作者 Elad Gil。原文的 12 张配图已转存至本博客图床，图注为译者所加。
 
 ## 文章信息
 
@@ -484,35 +484,17 @@ Now is a good time to be optimistic about the future. We can cure many diseases 
 现在是对未来保持乐观的好时候。在不算太远的将来，我们可以治愈很多疾病（哪怕监管方挡在路上）。我们可以把科学发现和对宇宙的理解推向新的深度，同时让人们的生活更轻松、更好。网络事件和其他风险领域需要我们去应对。接下来十年有很多事要做，而 2027 年会是这段旅程里重要的一年。
 {{% /bilingual %}}
 
-## 原文提到的链接
+## 延伸资料
+
+原文引用的链接较多，这里只留几篇值得读的完整文章、报告和视频：
 
 - [原文：AI 10X acceleration in 2027（X 长文）](https://x.com/eladgil/status/2133665154470683001)
-- [Accelerando — Charles Stross](https://www.amazon.com/Accelerando-Singularity-Charles-Stross/dp/0441014151)
 - [Claude Opus 4.5 发布](https://www.anthropic.com/news/claude-opus-4-5)
 - [Cognition 估值 78 亿美元](https://cognition.com/blog/cognition-at-78b)
 - [OpenAI 数学仓库](https://github.com/openai/math/tree/main)
-- [alpo.ge/remark.pdf](https://alpo.ge/remark.pdf)
-- [Pi（机器人）](https://www.pi.website/)
-- [ChatGPT 发布](https://openai.com/index/chatgpt/)
-- [o1 推理模型](https://openai.com/index/learning-to-reason-with-llms/)
 - [AI is making capital and labor interchangeable](https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable)
 - [OpenAI《The State of Enterprise AI 2025》报告](https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf)
-- [Brain Co](https://brain.co/)
 - [OpenAI 纳维-斯托克斯方程求解](https://openai.com/index/navier-stokes-solution/)
-- [OpenAI / Hugging Face 事件](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)
 - [METR 的调查：agent 如何协同](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
-- [皮尤：2026 年美国人对 AI 的看法转为负面](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/)
-- [FBI IC3：朝鲜窃取加密货币](https://www.ic3.gov/psa/2025/psa250226)
-- [2014 年索尼影业被黑事件](https://en.wikipedia.org/wiki/2014_Sony_Pictures_hack)
-- [Devin 安全集群](https://cognition.com/blog/introducing-devin-security-swarm)
-- [Method Security 融资 1.4 亿美元](https://thenextweb.com/news/method-security-140m-series-b-1-4b-valuation-thrive-elad-gil)
 - [Ali Ghodsi 谈强 RSI 的四要素](https://www.youtube.com/watch?v=GzEtpAKYRvE&t=720s)
-- [A brief guide to startup pivots](https://blog.eladgil.com/p/a-brief-guide-to-startup-pivots-4-types)
-- [Isomorphic Labs](https://www.isomorphiclabs.com/)
-- [Bluenote](https://www.bluenote.ai/)
-- [Claude Conjectures](https://www.anthropic.com/conjectures)
-- [中国多肽成为科技圈最新生物黑客风潮](https://gvwire.com/2026/01/07/chinese-peptides-are-tech-worlds-latest-biohacking-fad/)
 - [Sid Sijbrandij：I'm going founder mode on my cancer](https://sijbrandij.substack.com/p/im-going-founder-mode-on-my-cancer)
-- [如何保障 DNA 供应链安全](https://ifp.org/how-to-secure-the-dna-supply-chain/)
-- [agentschoose：Supabase vs Neon](https://www.agentschoose.com/compare/supabase-vs-neon)
-- [Supabase 的 AI agent 数据库增长](https://www.mindstudio.ai/blog/supabase-ai-agent-database-growth)
