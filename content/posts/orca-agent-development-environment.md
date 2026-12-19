@@ -5,7 +5,7 @@ url: /2026/12/orca-ai-orchestrator/
 draft: false
 tags: ["agent", "ai-coding", "multi-agent", "devops", "mcp"]
 categories: ["ai"]
-description: "当 coding agent 能自己读仓库、改代码、跑测试，瓶颈就从写代码转到任务拆解、隔离、状态追踪和验收。文中以 Orca 为案例，看它如何把 AI 辅助开发重排成多 Agent 编排：协调者、worker 与人的三层角色，Run / Task / Dispatch 的完成权威模型，git worktree 隔离与消息交接，权限、决策、验收三处人机边界，以及从需求到 PR 的流程和适用边界。"
+description: "当 coding agent 能自己读仓库、改代码、跑测试，瓶颈就从写代码转到任务拆解、隔离、状态追踪和验收。文中以 Orca 为案例，看它如何把 AI 辅助开发重排成多 Agent 编排：协调者、worker 与人的三层角色，Run / Task / Dispatch 的完成权威模型，git worktree 隔离与消息交接，权限、决策、验收三处人机边界，Bot 这一层如何把任务入口换成外部事件驱动，以及多 Agent 的 token 成本从哪来、什么任务不该用它。"
 ---
 
 coding agent 已能独立读仓库、改代码、跑测试。任务一旦拆给多个 agent 并行，稀缺的不再是写代码，而是判断哪份结果算数：谁拆解、谁隔离、谁跟踪状态、谁决定合并。
@@ -24,9 +24,9 @@ Orca 是 Stably AI 开源的 AI 编排器（MIT 许可），不提供模型，�
 | 测试修复 | 人主导 | agent 执行，人监督 |
 | 人的职责 | 实现与决策 | 目标、架构、决策与验收 |
 
-AI Native 开发是更宽的说法，指围绕模型重排开发生命周期；「把 AI 抽掉流程还成立吗」可以作为辅助判断，但不是唯一标准。Agent 驱动开发只是其中一种组织方式，单个 agent 也能实现相当程度，多 Agent 编排是进一步拆开执行之后才出现的需求。它不等于 vibe coding——后者几乎不审阅就接受输出，前者要求能解释自己提交的改动；也跟「AI 原生应用」不是一回事，后者说的是产品本身围绕模型构建。
+AI Native 开发是更宽的说法，指围绕模型重排开发生命周期。Agent 驱动开发只是其中一种组织方式，单个 agent 也能实现相当程度，多 Agent 编排是进一步拆开执行之后才出现的需求。它不等于 vibe coding——后者几乎不审阅就接受输出，前者要求能解释自己提交的改动。
 
-现状有一组可核对的数字。Stack Overflow 2025 年调查（4.9 万名开发者、177 个国家）里 84% 已在用或计划用 AI 工具，51% 的专业开发者每天都用，但主动不信任输出准确性的比例（46%）已超过信任的（33%），最大挫败是「几乎对但不完全对」（66%）。METR 2025 年的随机对照试验（16 名资深开源开发者、246 个真实任务）发现，有 AI 可用时任务平均多花 19%，开发者自己却估计快了约 20%——这个结论限于该实验范围，不能推广成 AI 编程整体降低效率。Sonar 的调查给出另一侧：AI 生成或深度参与了 65% 的提交代码，比受访者一年前预测的时间表提前整整一年。empirica 按阶段拆解显示，变快的是实现、测试和文档，需求澄清与架构只略快，审阅可能变慢。
+现状有一组可核对的数字。Stack Overflow 2025 年调查（4.9 万名开发者、177 个国家）里，主动不信任输出准确性的比例（46%）已超过信任的（33%），最大挫败是「几乎对但不完全对」（66%）。METR 2025 年的随机对照试验（16 名资深开源开发者、246 个真实任务）发现，有 AI 可用时任务平均多花 19%，开发者自己却估计快了约 20%——这个结论限于该实验范围，不能推广成 AI 编程整体降低效率。
 
 瓶颈从写代码转到验证代码，同时单个 agent 的执行能力已强到可以拆开用：复杂任务能否拆成相互独立、可并行、有明确交付标准的工作单元，不同 agent 能否承担不同职责，改动互不干扰之后又如何汇总成一次交付。这四项都不是模型能力问题，而是编排问题。
 
@@ -63,6 +63,8 @@ flowchart TD
 ```
 
 图中的 Worker 是职责示例，Orca 并未固定预设四种。多 Agent 的价值不在数量而在职责分离和并行执行：启动四个 agent 做同一件事不一定比一个更有效，真正有价值的是把目标拆成相互独立、可并行、有明确交付标准的工作单元。
+
+分工要成立有两条前提。一是审查必须独立：承担审查的 worker 应当直接读需求和最终 diff，而不是继承实现者的推理过程——只听实现者解释自己为什么这么写，偏差会原样传下去。二是共享接口多的大规模重构不能一开始就并行：先由人把架构和模块边界定下来，再分给多个 worker 同时动手，否则各自改同一批接口，合并时冲突远大于并行省下的时间。
 
 - <strong>协调者（coordinator）</strong> 负责拆解和收口。拿到目标后拆成若干带依赖的任务，决定每个任务派给哪个 agent、跑在哪个 worktree，然后结束自己的回合——Orca 会在 worker 报告、提问或停止时把它唤醒。协调者不亲自改代码。
 - <strong>worker</strong> 负责执行。派发时收到一段 preamble，告知如何与协调者通信。契约是硬的：`worker_done` 必须且只能发一次，失败也要发；正文写清做了什么、发现了什么、还剩什么；必须同时带 task ID 和 dispatch ID。遇到问题不在自己的 TUI 里弹窗，用 `orca orchestration ask` 交给协调者，然后结束回合等唤醒。
@@ -121,13 +123,7 @@ orca orchestration check --run <runId>
 
 实际流程是六步：加仓库（侧边栏 **Add Repo** 指向本地 checkout，Orca 读 git 状态并把默认分支当作 base ref）、建 worktree（点仓库名旁的 `+`，输入任务名、选 start-from ref，可挂 GitHub PR、GitLab MR、Linear 或 Jira issue）、选 agent 并派活（workspace launcher 或终端 combobox，重复两次就是三个 worktree 跑同一个 prompt，扇出就是这么来的）、审阅（diff + Annotate AI Diff 行内批注）、交付（同一面板里 stage、commit、push、开 PR，其余 worktree 一键删除，分支跟着走）。GitHub 和 Linear 是原生集成，PR、issue 和看板都在应用内浏览。
 
-| 配置项 | 位置 | 建议 |
-|---|---|---|
-| Agent Permissions | Settings → Agents | 默认是 Yolo，仓库里有生产凭据或真实数据时改成 Manual |
-| Workspace Cleanup | Settings → Workspace Cleanup | 三条清理规则默认全关，并行多了磁盘会涨 |
-| Orca CLI | Settings → General → Orca CLI | 注册 `orca` 命令，否则 agent 和脚本都调不到 |
-
-要让 agent 自己能操作 Orca，还得装 skill。装了之后 agent 拿到一个短 `SKILL.md`，告诉它何时该用 Orca、怎么从运行中的 CLI 加载完整指南；命令 flag 都在二进制里，不会和 app 版本漂移。仓库级默认值放根目录 `orca.yaml` 并入库共用，`scripts.setup` 在新 worktree 创建后自动跑，`defaultTabs` 预设标签页，`worktree.sharedDirectories` 链接 gitignore 的大目录。注意 `defaultTabs` 第一个条目是给 agent 让位的，agent 启动优先，那个标签的模板命令不会执行。
+要让 agent 自己能操作 Orca，得先在 `Settings → General → Orca CLI` 注册 `orca` 命令，否则 agent 和脚本都调不到；再装 skill。装了之后 agent 拿到一个短 `SKILL.md`，告诉它何时该用 Orca、怎么从运行中的 CLI 加载完整指南；命令 flag 都在二进制里，不会和 app 版本漂移。仓库级默认值放根目录 `orca.yaml` 并入库共用，`scripts.setup` 在新 worktree 创建后自动跑，`defaultTabs` 预设标签页，`worktree.sharedDirectories` 链接 gitignore 的大目录。注意 `defaultTabs` 第一个条目是给 agent 让位的，agent 启动优先，那个标签的模板命令不会执行。
 
 ```bash
 npx skills add https://github.com/stablyai/orca \
@@ -138,18 +134,24 @@ npx skills add https://github.com/stablyai/orca \
 
 编排之外还有几项支撑长时间并行的能力：终端走 WebGL 渲染、无限分屏、滚动历史在重启后保留，首次启动可导入 Ghostty 设置；agent 完成或需要关注时会通知，会话可标记未读；状态栏显示 Claude 和 Codex 的用量、限额和重置倒计时，账号可热切换；`orca computer` 让 agent 操作原生桌面应用，列出应用、读无障碍树、点击控件、输入文本、截图，仍是 beta，各平台要单独的辅助功能权限。
 
+再往上一层是 Bot，把任务入口从手动启动改成外部事件驱动。bot 有名字、职责、记忆和 automations，常驻在一台电脑上，用的仍是你已登录的 Claude Code 或 Codex，因此消耗算在同一个订阅额度上。它可以从 Telegram、Feishu/Lark、iMessage、Slack、Discord、GitHub、Linear 接收请求，也能由 webhook 或定时触发（CLI 支持 cron 和 RRULE）。代码改动会派给独立 git worktree 里的 worker，PR 回到 bot；需要人拍板时挂在 **Needs you** 下等你，官方给了 24 个模板，覆盖盯 CI 判 flaky 还是真失败、Linear issue 分诊、工作日站会、审 PR、文档与代码同步这类例行活。这一层解决的是「任务从哪来、谁在无人值守时接手」，编排解决的是「一个任务内部怎么分工」，两者不互相替代。
+
 ## 什么时候值得用
 
-| 开发场景 | 是否适合 Orca |
+| 任务 | 用哪一层 |
 |---|---|
-| 日常代码补全、问答、bug 排查 | 不太需要 |
-| 单个 agent 执行完整开发任务 | 视复杂度而定 |
-| 多个 agent 并行开发、测试、审查 | 比较适合 |
+| 改一个函数、查一个明确的 bug、读一段代码 | 单个 agent |
+| 日常补全、问答 | 不需要 Orca |
+| 跨模块功能开发、大规模重构 | Orchestration |
+| 独立代码审查、复杂故障的多角度排查 | 多个 worker 并行 |
+| 定时扫描技术债、盯 CI、响应 issue | Bot |
 
-判断标准是可拆分性和并行度。Orca 最强的流程是扇出：同一个 prompt 发给多个 agent，比较改动，合并最好的一份。前提是手上真有多个 agent 订阅、经常同时开几个任务；只跑一个 agent、主要靠补全和问答时，传统 IDE 更贴合节奏。它的三端覆盖在同类里最全，加上 iOS 和 Android 伴侣应用，agent 完成时手机收到通知，可以在通勤路上看 diff、发后续指令。需要离开桌面时，SSH worktree 让 agent 跑在高性能远程机器上，文件编辑、git 和终端都完整可用；Remote Orca Server 让长任务在笔记本合盖后继续跑。
+判断标准是可拆分性和并行度。Orca 最强的流程是扇出：同一个 prompt 发给多个 agent，比较改动，合并最好的一份。前提是手上真有多个 agent 订阅、经常同时开几个任务；只跑一个 agent、主要靠补全和问答时，传统 IDE 更贴合节奏。iOS 和 Android 伴侣应用让 agent 完成时手机收到通知，可以在通勤路上看 diff、发后续指令。需要离开桌面时，SSH worktree 让 agent 跑在高性能远程机器上，文件编辑、git 和终端都完整可用；Remote Orca Server 让长任务在笔记本合盖后继续跑。
 
-代价也很明确。Electron 架构内存和体积偏大，有用户报告远程服务器上多个 Electron 进程空闲时持续占 CPU；每个 worktree 一份完整检出，磁盘随并行度增长，自动清理规则默认关闭。手机端定位是遥控器而非移动 IDE，不能创建 worktree 或执行 agent，且依赖桌面端在线。跨仓库任务目前没有好解法——一个任务要同时改前后端两个仓库时，agent 得自己去另一个项目切 worktree，而 diff 视图看不到另一个仓库的改动。编排功能本身仍是实验性的，需要在 `Settings → Experimental` 开启。
+代价也很明确。Electron 架构内存和体积偏大，有用户报告远程服务器上多个 Electron 进程空闲时持续占 CPU；每个 worktree 一份完整检出，磁盘随并行度增长，自动清理规则默认关闭。手机端定位是遥控器而非移动 IDE，不能创建 worktree 或执行 agent，且依赖桌面端在线。跨仓库任务有 Multi-Repo Project 和 Task Folder：一个非 git 父目录下的多个仓库被组织成一个项目，新建工作区时为每个选中的仓库生成同分支的 worktree，agent 在共享根目录里跨仓库读写，统一 Source Control 面板汇总所有 diff 和 PR 状态；代价是共享文件走链接，写穿链接会改到原目录。编排功能本身仍是实验性的，需要在 `Settings → Experimental` 开启。
 
-值得保留的不是功能清单，而是几个设计选择：Coordinator / Worker / Human 的职责分离，Run / Task / Dispatch 的任务模型，git worktree 的执行隔离，Message 和 Decision gate 的协作机制，以及 diff 审阅这最后一道人工验收。对应到工程上，变化有三处：从单体执行到任务分解，从共享对话上下文到显式状态管理，从人驱动每一步实现到人机分工。
+token 消耗是多 Agent 的另一项硬成本，官方状态栏把用量、限额和重置倒计时摆在眼前，但没解释花在哪。四处开销可以拆开看：每个 worker 各自读一遍代码的上下文，worker 与协调者之间传消息，多轮审查和修正，以及并行时几个 agent 重复调查同一件事。前两项随 worker 数量线性增长，后两项随审查轮次和任务重叠度增长——扇出三份同样的 prompt 排查同一个 bug，省的是时间，花的是三份上下文。
 
-编排器提供的不是更强的 agent，而是让复杂任务可以被组织和管理：目标拆成带依赖的 Task，每次执行归属一个 Dispatch，协作靠 Message 而不是共享上下文，人的判断固定在权限、决策和验收三个位置。这套对象模型的收益随并行度上升，任务不可拆分时它只是一层额外开销。Orca 文档里写明，它假定使用者会读 diff、在意 commit、愿意把 worktree 收拾干净。
+所以该不该上编排，判据不是任务多复杂，而是它能否降低管理成本：如果协调多个 agent 的开销和 token 消耗超过了并行带来的收益，单个 agent 就是更好的选择。
+
+值得保留的不是功能清单，而是几个设计选择：Coordinator / Worker / Human 的职责分离，Run / Task / Dispatch 的任务模型，git worktree 的执行隔离，Message 和 Decision gate 的协作机制，以及 diff 审阅这最后一道人工验收。对应到工程上，变化有三处：从单体执行到任务分解，从共享对话上下文到显式状态管理，从人驱动每一步实现到人机分工。编排器提供的不是更强的 agent，而是让复杂任务可以被组织和管理：目标拆成带依赖的 Task，每次执行归属一个 Dispatch，协作靠 Message 而不是共享上下文，人的判断固定在权限、决策和验收三个位置。Orca 文档里写明，它假定使用者会读 diff、在意 commit、愿意把 worktree 收拾干净。
