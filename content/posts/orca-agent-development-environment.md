@@ -1,6 +1,6 @@
 ---
 title: "从单 Agent 到多 Agent：Orca 如何重塑 AI 辅助开发"
-date: 2026-12-19T00:50:00+08:00
+date: 2026-12-15T00:50:00+08:00
 url: /2026/12/orca-ai-orchestrator/
 draft: false
 tags: ["agent", "ai-coding", "multi-agent", "devops", "mcp"]
