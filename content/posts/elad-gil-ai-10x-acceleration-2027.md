@@ -14,16 +14,6 @@ Elad Gil 在 2026 年 12 月 17 日发了一篇长文，标题是《AI 10X accel
 
 <!--more-->
 
-> **翻译体例说明**：英文原文在左栏，中文译文在右栏，按段落对齐。原文引用了不少链接，只挑了几篇放在文末「延伸资料」。译文中的「我」指原文作者 Elad Gil。原文的 12 张配图已转存至本博客图床，图注为译者所加。
-
-## 文章信息
-
-- 标题：AI 10X acceleration in 2027
-- 作者：Elad Gil
-- 发布：2026 年 12 月 17 日，X 长文
-- 篇幅：24 个小节，12 张配图
-- 原文链接：https://x.com/eladgil/status/2133665154470683001
-
 ## 开篇
 
 {{% bilingual %}}
@@ -484,17 +474,4 @@ Now is a good time to be optimistic about the future. We can cure many diseases 
 现在是对未来保持乐观的好时候。在不算太远的将来，我们可以治愈很多疾病（哪怕监管方挡在路上）。我们可以把科学发现和对宇宙的理解推向新的深度，同时让人们的生活更轻松、更好。网络事件和其他风险领域需要我们去应对。接下来十年有很多事要做，而 2027 年会是这段旅程里重要的一年。
 {{% /bilingual %}}
 
-## 延伸资料
-
-原文引用的链接较多，这里只留几篇值得读的完整文章、报告和视频：
-
-- [原文：AI 10X acceleration in 2027（X 长文）](https://x.com/eladgil/status/2133665154470683001)
-- [Claude Opus 4.5 发布](https://www.anthropic.com/news/claude-opus-4-5)
-- [Cognition 估值 78 亿美元](https://cognition.com/blog/cognition-at-78b)
-- [OpenAI 数学仓库](https://github.com/openai/math/tree/main)
-- [AI is making capital and labor interchangeable](https://blog.eladgil.com/p/ai-is-making-capital-and-labor-interchangeable)
-- [OpenAI《The State of Enterprise AI 2025》报告](https://cdn.openai.com/pdf/7ef17d82-96bf-4dd1-9df2-228f7f377a29/the-state-of-enterprise-ai_2025-report.pdf)
-- [OpenAI 纳维-斯托克斯方程求解](https://openai.com/index/navier-stokes-solution/)
-- [METR 的调查：agent 如何协同](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)
-- [Ali Ghodsi 谈强 RSI 的四要素](https://www.youtube.com/watch?v=GzEtpAKYRvE&t=720s)
-- [Sid Sijbrandij：I'm going founder mode on my cancer](https://sijbrandij.substack.com/p/im-going-founder-mode-on-my-cancer)
+原文：https://x.com/eladgil/status/2133665154470683001
