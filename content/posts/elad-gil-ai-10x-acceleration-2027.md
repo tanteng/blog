@@ -12,7 +12,7 @@ Elad Gil 在 2026 年 12 月 17 日发了一篇长文，标题是《AI 10X accel
 
 作者是硅谷的连续创业者兼投资人，MIT 生物学博士。早年在 Google 做移动产品，2009 年把自己创办的 Mixer Labs 卖给 Twitter，后出任 Twitter 企业战略副总裁，之后联合创办基因检测公司 Color Health。他投过 Airbnb、Stripe、Coinbase、Figma、Instacart，也是 Anthropic、Perplexity、Mistral、Cognition、Harvey 的早期投资人，2026 年福布斯 Midas 榜排第六。文中不少判断来自他跟前沿实验室打交道的直接观察。
 
-原文地址：https://x.com/eladgil/status/2133665154470683001
+原文地址：[Elad Gil 在 X 上的原帖](https://x.com/eladgil/status/2133665154470683001)
 
 <!--more-->
 
