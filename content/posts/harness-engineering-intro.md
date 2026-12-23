@@ -72,7 +72,7 @@ Proposal → Planning → Implementation → Archive
 
 ## OpenSpec 与 Harness Engineering 的关系
 
-OpenSpec 和 Harness Engineering 解决的是不同层次的问题：**OpenSpec 解决的是"人和 AI 对需求的理解不一致"——AI 容易自己脑补细节，做出来的东西不符合预期，所以 OpenSpec 强制在写代码之前先生成 proposal/specs/design/tasks 文档，人审阅同意了才让动手；Harness Engineering 解决的是"AI 写代码时不稳定、不可靠"——AI 会犯重复错误、谎报完成、架构随时间漂移，所以 Harness 通过约束、验证、反馈回路让 AI 的产出保持稳定。两者并非竞争关系，而是互补的：OpenSpec 覆盖了 Harness Engineering 的第一支柱——上下文工程（通过 AGENTS.md 让 AI 知道项目规范是什么），但架构约束和熵管理这些部分还需要 Linter、测试覆盖率、GC Agent 等独立去补充。
+OpenSpec 和 Harness Engineering 解决的是不同层次的问题：**OpenSpec 解决的是"人和 AI 对需求的理解不一致"**——AI 容易自己脑补细节，做出来的东西不符合预期，所以 OpenSpec 强制在写代码之前先生成 proposal/specs/design/tasks 文档，人审阅同意了才让动手；Harness Engineering 解决的是"AI 写代码时不稳定、不可靠"——AI 会犯重复错误、谎报完成、架构随时间漂移，所以 Harness 通过约束、验证、反馈回路让 AI 的产出保持稳定。两者并非竞争关系，而是互补的：OpenSpec 覆盖了 Harness Engineering 的第一支柱——上下文工程（通过 AGENTS.md 让 AI 知道项目规范是什么），但架构约束和熵管理这些部分还需要 Linter、测试覆盖率、GC Agent 等独立去补充。
 
 ## 最小可行示例
 

@@ -159,7 +159,7 @@ A knowledge graph model is especially suitable for representing structured and u
 {{% bilingual %}}
 In a knowledge graph, facts and entities are represented as nodes with attributes connected with typed relationships, which also carry attributes for qualification. This graph model can scale from a simple family tree to the complete digital twin of a company encompassing employees, customers, processes, products, partnerships, and resources, with millions or billions of connections.
 <!--col-->
-在知识图谱中，事实和实体被表示为带属性的节点，节点之间通过**有类型的关系（typed relationship）**相连，关系本身同样携带属性以作限定。这个图模型的可扩展范围，从一个简单的家谱，一直到一个企业的完整数字孪生——涵盖员工、客户、流程、产品、合作伙伴和资源，连接数可达数百万乃至数十亿。
+在知识图谱中，事实和实体被表示为带属性的节点，节点之间通过**有类型的关系（typed relationship）** 相连，关系本身同样携带属性以作限定。这个图模型的可扩展范围，从一个简单的家谱，一直到一个企业的完整数字孪生——涵盖员工、客户、流程、产品、合作伙伴和资源，连接数可达数百万乃至数十亿。
 {{% /bilingual %}}
 
 {{% bilingual %}}
@@ -606,7 +606,7 @@ If you want to learn more about GraphRAG, check out these resources:
 2. RAG 能治幻觉，但**基础 RAG 把问题换成了另一个问题**——它只在向量库里做语义搜索，抓到的是孤立的 chunk；
 3. 孤立 chunk 缺的是「关系」，而关系恰好是图最擅长表达的东西，所以检索层应该换成图检索。
 
-这三步里，第 2 步是全文的支点，也是最容易被读者跳过的地方。很多人读 GraphRAG 的文章，第一反应是「上一套图数据库」。但文章的逻辑不是「图数据库更好」，而是**「向量检索解决的是相似度问题，不是结构问题」**——两者回答的是不同的问题，不是同一个问题的强弱版本。
+这三步里，第 2 步是全文的支点，也是最容易被读者跳过的地方。很多人读 GraphRAG 的文章，第一反应是「上一套图数据库」。但文章的逻辑不是「图数据库更好」，而是 **「向量检索解决的是相似度问题，不是结构问题」**——两者回答的是不同的问题，不是同一个问题的强弱版本。
 
 下面这张图把 RAG 的三个阶段和 GraphRAG 的插点画在一起：
 
@@ -689,7 +689,7 @@ flowchart TD
 
 ### 五、8 类 Retriever 怎么选：一张决策表
 
-文章列了 8 种检索器类型，但没说什么时候用哪个。按我的理解，选择的关键变量是**「问题是否需要跨越文本边界」**和**「答案需要多强的可追溯性」**：
+文章列了 8 种检索器类型，但没说什么时候用哪个。按我的理解，选择的关键变量是 **「问题是否需要跨越文本边界」** 和 **「答案需要多强的可追溯性」**：
 
 | Retriever 类型 | 本质 | 适合什么 | 代价 |
 | --- | --- | --- | --- |
@@ -730,7 +730,7 @@ flowchart TD
 - **安全边界**：LLM 生成的查询进到生产库，需要严格的只读约束和资源上限（超时、行数限制），否则一个笛卡尔积就能把库拖垮；
 - **测试困难**：每个自然语言问题的正确查询不唯一，很难构建标准答案集。
 
-更稳的替代路线是**「查询模板 + LLM 做意图分类」**：用 LLM 把问题分到某个已知模板上，再把槽位填进去。模板是专家写死的 Cypher，可测试、可解释、可限流。文章自己也提到 Query Templates 可以「通过给问题分类来选择」——这其实就是这条路线的雏形，只是它没强调这是 Text2Cypher 的降级替代方案。
+更稳的替代路线是 **「查询模板 + LLM 做意图分类」**：用 LLM 把问题分到某个已知模板上，再把槽位填进去。模板是专家写死的 Cypher，可测试、可解释、可限流。文章自己也提到 Query Templates 可以「通过给问题分类来选择」——这其实就是这条路线的雏形，只是它没强调这是 Text2Cypher 的降级替代方案。
 
 ### 八、`SimpleKGPipeline` 代码里的三个关键点
 

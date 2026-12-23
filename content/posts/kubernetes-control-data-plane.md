@@ -428,6 +428,6 @@ Kubernetes 的架构看似复杂，本质上是非常优雅的**分布式控制�
 - **数据平面** = 执行层 = kubelet + kube-proxy + 容器运行时
 - **协作机制** = 声明式 API + list/watch + reconciliation loop
 
-掌握这套架构的关键，不是记住每个组件的命令，而是理解**"期望状态 vs 实际状态"的循环**——这是 Kubernetes 一切自动化能力的思想根源。
+掌握这套架构的关键，不是记住每个组件的命令，而是理解 **"期望状态 vs 实际状态"的循环**——这是 Kubernetes 一切自动化能力的思想根源。
 
 2020 年的云原生版图里，Kubernetes 已经不只是"容器编排工具"，而是**新的分布式应用基础设施**。Prometheus Operator、Istio、Argo CD 等项目都在 K8s 之上构建生态。**学懂 K8s 架构，是云原生时代的必修课。**

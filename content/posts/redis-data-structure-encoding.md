@@ -95,7 +95,7 @@ graph LR
 - **无指针**：所有 entry 在一块连续内存上，没有 malloc/free，没有指针，CPU 缓存极友好
 - **变长 prevlen**：每个 entry 记录前一项长度，方便从后向前遍历（`ZREVRANGE` 用得到）
 
-代价是著名的**连锁更新（cascade update）**问题：在 entry N 的长度从 250 变成 256（恰好跨过 254 字节门槛）时，entry N+1 的 prevlen 要从 1 字节扩到 5 字节，自己又会膨胀超过 254，进而触发 N+2 的 prevlen 也膨胀……最坏情况 O(n²)。Redis 文档承认这是 ziplist 存在的最坏情况，但因为 entry 普遍较短，实际很少触发。
+代价是著名的**连锁更新（cascade update）** 问题：在 entry N 的长度从 250 变成 256（恰好跨过 254 字节门槛）时，entry N+1 的 prevlen 要从 1 字节扩到 5 字节，自己又会膨胀超过 254，进而触发 N+2 的 prevlen 也膨胀……最坏情况 O(n²)。Redis 文档承认这是 ziplist 存在的最坏情况，但因为 entry 普遍较短，实际很少触发。
 
 ### 2.2 intset：纯整数的紧凑结构
 

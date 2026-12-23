@@ -183,7 +183,7 @@ spec:
 | Contour | VMware/Heptio | Envoy 内核，老牌实现 |
 | Traefik | Traefik Labs | 轻量、配置友好 |
 
-**Envoy Gateway 1.0（2024-03-13 GA）**是 2024 年事实标准：完整 Gateway API conformance、90+ 贡献者、内置 Rate Limiting / OAuth 2.0 / ClientTrafficPolicy / BackendTrafficPolicy / SecurityPolicy。
+**Envoy Gateway 1.0（2024-03-13 GA）** 是 2024 年事实标准：完整 Gateway API conformance、90+ 贡献者、内置 Rate Limiting / OAuth 2.0 / ClientTrafficPolicy / BackendTrafficPolicy / SecurityPolicy。
 
 ## 三、Native Sidecar Containers：1.28 beta → 1.29 GA
 

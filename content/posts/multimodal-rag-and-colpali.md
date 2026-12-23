@@ -500,7 +500,7 @@ Layout-aware 模型仍是多模态检索的有效方案，但**管线复杂、�
   - `rag-retrieval-modern-stack-hybrid-rerank.md`：聚焦传统 RAG 检索管线（BM25 + 向量 + rerank）
   - `rag-retrieval-pipeline-and-rerank.md`：聚焦 rerank 模型选择
 
-本文聚焦**"文档本身就是图像时"的检索范式**——ColPali/ColQwen 是这个新场景的最优解。
+本文聚焦 **"文档本身就是图像时"的检索范式**——ColPali/ColQwen 是这个新场景的最优解。
 
 ## 小结
 

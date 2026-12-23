@@ -34,7 +34,7 @@ sequenceDiagram
     S->>C: 结果
 ```
 
-InnoDB 以**页（page）**为单位管理数据，默认每页 16KB。即使只查一行，也会把整页（通常包含几百行）读进内存。下次查同一页的相邻记录就直接命中了。
+InnoDB 以**页（page）** 为单位管理数据，默认每页 16KB。即使只查一行，也会把整页（通常包含几百行）读进内存。下次查同一页的相邻记录就直接命中了。
 
 这就是 Buffer Pool 存在的全部理由：**用空间换时间，把磁盘 I/O 变成内存读**。
 
@@ -75,7 +75,7 @@ flowchart LR
 
 设想热数据约占 Buffer Pool 的 10%，但你跑了一个 `SELECT * FROM huge_table` 读入大量冷数据。朴素 LRU 把新数据全插到链表头，热数据瞬间被挤到尾部。扫描结束后，热数据已经不在内存里——查询延迟陡升。
 
-InnoDB 用**中点插入策略（Midpoint Insertion）**解决：
+InnoDB 用**中点插入策略（Midpoint Insertion）** 解决：
 
 ```mermaid
 flowchart LR

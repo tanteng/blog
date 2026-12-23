@@ -52,7 +52,7 @@ graph TB
 
 ## 二、改良版四层架构（依赖倒置）
 
-《实现领域驱动设计》（Vaughn Vernon）中提出了基于**依赖倒置原则（DIP）**的改良架构：
+《实现领域驱动设计》（Vaughn Vernon）中提出了基于**依赖倒置原则（DIP）** 的改良架构：
 
 ```mermaid
 graph TB

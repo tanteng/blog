@@ -422,7 +422,7 @@ config/
 routes/
 ```
 
-Go 项目更强调**包（package）**的组织：
+Go 项目更强调**包（package）** 的组织：
 
 ```
 myapp/
