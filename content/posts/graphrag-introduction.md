@@ -136,7 +136,7 @@ Global Search 本质是个 map-reduce：不遍历全图，让每个社区先"自
 - **社区**：暂无（这一版没做 Leiden 划分，所以只支持"实体相关"的查询，见后面的局限）
 - **抽取方式**：每篇文章正文调 LLM 抽三元组，结果缓存到本地（断点续跑，下次只重抽变化的文章）
 
-下面这张图围绕**"乔布斯"**这个实体展开，红色节点是直接命中，蓝色是邻居节点。你可以拖拽、缩放、点击节点看度数，左上角搜索框能定位到任意实体。
+下面这张图围绕「**乔布斯**」这个实体展开，红色节点是直接命中，蓝色是邻居节点。你可以拖拽、缩放、点击节点看度数，左上角搜索框能定位到任意实体。
 
 <iframe src="/interactive/blog-knowledge-graph.html" style="width: 100%; border: none; border-radius: 16px; overflow: hidden;" height="820" loading="lazy"></iframe>
 
