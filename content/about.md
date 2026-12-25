@@ -5,7 +5,8 @@ date: 1989-10-31T00:00:00+08:00
 draft: false
 layout: about
 omit_header_description: true
-description: 'hi，我是谈腾（Tony老师），一名后台开发工程师，来自湖北，现居深圳。博客内容主要关于 AI、Agent、Golang、K8S 等，作为我的个人知识库，还有生活记录等。'
+description: '大家好，我是 Tony 老师，一名喜欢摄影的后台开发工程师，来自湖北，现居深圳。'
+og:description: '一名喜欢摄影的攻城狮'
 ---
 
 👋 hi，我是 tony 老师，欢迎来到我的个人博客。
