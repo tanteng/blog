@@ -74,13 +74,33 @@ tbody tr:hover td {
   background-color: #eef3fb !important;
 }
 
-/* 移动端：水平滚动，避免表格撑破布局 */
+/* 表格外层滚动容器（由 layouts/_default/_markup/render-table.html 生成） */
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 移动端：窄表撑满容器，宽表由外层容器横向滚动
+   注意：不要对 table 用 display:block —— 那会让内部的 thead/tbody 被浏览器包成一个按内容
+   宽度收缩的匿名表格，表格外框撑满容器而内容只占一部分，窄表右侧出现空白、表头蓝条也只
+   盖住左边一截（2026-12-29 修复）。滚动交给外层 .table-wrap 后，table 保持正常表格布局：
+   width:100% 让窄表撑满，单元格 nowrap 让宽表自然溢出并触发外层滚动。 */
 @media screen and (max-width: 768px) {
-  table {
-    display: block !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
+  .table-wrap {
     white-space: nowrap;
+  }
+  .table-wrap table {
+    width: 100% !important;
+    max-width: none !important;
+    font-size: 0.86rem !important;
+  }
+  .table-wrap th {
+    font-size: 0.8rem !important;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 12px 10px !important;
   }
 }
 
