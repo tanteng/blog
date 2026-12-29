@@ -1,0 +1,14 @@
+{{- /* 项目覆盖版：themes/ananke/layouts/404.html
+   相对主题的差异：header block 改调 site-banner.html（本站统一封面 banner），
+   而不是主题的 page-header.html —— 后者只读页面级 featured_image，404 页没有 front
+   matter，会退化成黑底 <header>，和全站其它页面的封面不一致。 */ -}}
+{{ define "header" }}
+  {{ partials.Include "site-banner.html" (dict "page" . "variant" "page") }}
+{{ end }}
+{{ define "main" }}
+    <article class="center cf pv5 measure-wide-l">
+      <h1>
+        {{ lang.Translate "notFoundTitle" | compare.Default "This is not the page you were looking for" }}
+      </h1>
+    </article>
+{{ end }}

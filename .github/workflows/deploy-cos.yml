@@ -21,8 +21,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          submodules: recursive
           fetch-depth: 2
+
+      # 主题通过 Hugo Modules 引入（go.mod require github.com/gohugo-ananke/ananke/v2），
+      # 构建时需要 go 工具链把模块拉到模块缓存。之前是 themes/ananke 目录直放，
+      # 所以只需 checkout；改模块后不装 go 会报 "module not found"。
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
 
       - name: Setup Hugo
         run: |
@@ -113,7 +121,9 @@ jobs:
           echo "$CHANGED_FILES"
 
           # 1. 全局文件检测：模板/样式/配置等变更影响所有页面，需全站清理
-          GLOBAL_CHANGES=$(echo "$CHANGED_FILES" | grep -E "^(layouts/|static/|config\.|themes/|assets/|i18n/|\.github/)" || true)
+          # themes/ 已随主题改用 Hugo Modules 移除；go.mod / go.sum 换主题版本等价于
+          # 换模板，必须和 layouts/ 一样按全站清理处理。
+          GLOBAL_CHANGES=$(echo "$CHANGED_FILES" | grep -E "^(layouts/|static/|config\.|go\.mod|go\.sum|assets/|i18n/|\.github/)" || true)
           if [ -n "$GLOBAL_CHANGES" ] || [ "$FORCE_PURGE_ALL" = "true" ]; then
             echo "🔄 检测到全局文件变更（模板/样式/配置），需清理全站缓存"
             echo "$GLOBAL_CHANGES"

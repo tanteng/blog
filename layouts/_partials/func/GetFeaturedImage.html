@@ -1,9 +1,16 @@
 {{/*
 	GetFeaturedImage (项目覆盖版)
 
-	继承 Ananke 默认行为（featured_image → images 数组第一项 → cover 资源），
-	但对 section 在 excludeSections 列表里的页面直接返回空字符串，避免 notes
-	这类把 images 字段当作正文图片而非封面的 section 被自动套上封面。
+	相对主题（ananke v2.29.0）layouts/_partials/func/GetFeaturedImage.html 的差异：
+	对 section 在 excludeSections 列表里的页面直接返回空字符串，避免 notes 这类把
+	images 字段当作正文图片而非封面的 section 被自动套上封面。其余逻辑与官方一致。
+
+	官方 v2.29 新增了 GetFeaturedImageResource 回落（front matter 的 featured_image /
+	images 指向 assets/ 里的资源时，改用该资源而不是拼 URL）。本站目前 assets/ 下没有
+	图片，这个回落不会命中，但保持与官方一致，避免以后用 page bundle / assets 封面时
+	行为出现分歧。
+
+	@return RelPermalink 到封面图；没有则返回空字符串（视为 false）。
 */}}
 
 {{ $linkToCover := "" }}
@@ -40,6 +47,11 @@
         {{ end }}
       {{ end }}
     {{ end }}
+  {{ end }}
+
+  {{/* 官方 v2.29 的回落：front matter 指向 assets/ 里的资源时用资源本身。 */}}
+  {{ with partials.Include "func/GetFeaturedImageResource.html" . }}
+    {{ $linkToCover = .RelPermalink }}
   {{ end }}
 {{ end }}
 

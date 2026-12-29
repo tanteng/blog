@@ -1,8 +1,16 @@
 baseURL = "https://blog.tanteng.space"
 defaultContentLanguage = 'zh'
 title = "Tony老师的博客"
-theme = "ananke"
+# 主题通过 Hugo Modules 引入（go.mod 里 require，版本锁定在 v2.29.0）。
+# 之前是 themes/ananke 目录直放 —— 那种方式没法版本化，升级要整目录替换，
+# 主题自带的 .github/ tests/ 等开发文件也会被带进仓库。
+# 改模块路径后，themes/ 目录已删除；本地首次构建需联网拉模块（go.sum 已锁哈希）。
+theme = "github.com/gohugo-ananke/ananke/v2"
 resourceDir = "../resources"
+
+# 压制 ananke 的弃用提示。项目已不再覆盖 site-header / page-header / site-navigation，
+# 这条留着是防止以后误加覆盖时能第一时间在构建日志里看到。
+ignoreLogs = ['ananke-deprecated-site-header', 'ananke-deprecated-page-header', 'ananke-deprecated-site-navigation']
 
 [languages.zh]
 # v0.158.0 起 languageName 已移除，改用 label
@@ -55,15 +63,28 @@ weight = 1
 pagerSize = 30
 
 [params]
-customCSS = ["css/custom.css"]
-mainSections = ["posts"]
-recent_posts_number = 20
+# 注意：这里原来有 customCSS = ["css/custom.css"]，但主题 site-style.html 读的是
+# site.Params.ananke.custom_css（下划线），驼峰写法不生效 —— 真正加载自定义样式靠
+# layouts/partials/head-additions.html 走资源管线引入 assets/css/custom.css。
+# 已删除该无效键，避免误以为「改了这里就能换样式」。
+#
+# 另删了四个从未生效的键：
+#   mainSections / recent_posts_number —— 只有官方 layouts/home.html 读，
+#     但首页已被项目级 layouts/home.html 整体覆盖（用 slice "posts" "notes" 混排 + 置顶 + 分页）。
+#   params.copyright —— 官方 footer 读的是顶层 .Site.Copyright，不是 params.copyright，
+#     写在这里一直是死值（footer 实际回落成 .Site.Title）。
+#   open_graph_title —— 官方主题与项目模板均无引用（opengraph.html 只读
+#     open_graph_description / open_graph_image）。
 featured_image = "https://tanteng.space/blog-cover.jpg"
 description = "记录生活与成长的空间。热爱摄影、旅行、技术，这里有技术笔记与生活随想。"
-copyright = "谈腾"
-open_graph_title = "Tony老师的博客"
 open_graph_description = "Hi，我是Tony老师"
 open_graph_image = "https://tanteng.space/blog-cover.jpg"
+
+[params.ananke.header]
+# 导航栏分组：logo 一组、菜单一组、搜索框单独一组（slot，<60em 时独占一行）。
+# 官方默认是 [["logo"],["languages","menu","social"]]，本站多一个自定义 search 组件，
+# 实现见 layouts/_partials/hooks/header/search.html。
+navigation = [["logo"], ["languages", "menu", "social"], ["search"]]
 
 [minify]
   [minify.tdewolff]

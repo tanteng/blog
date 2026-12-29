@@ -1,0 +1,16 @@
+{{- /*
+  Header 组件：导航栏里的站内搜索框（提交到 /search/）。
+
+  启用方式：config.toml 的 [params.ananke.header] navigation 第三组 ["search"]。
+  官方 header 机制下，组件名 <name> 会渲染 layouts/_partials/hooks/header/<name>.html，
+  不需要覆盖 site-navigation.html（那是 v3 会失效的 deprecated 写法）。
+
+  宽度说明：官方 _styles.css 给 slot 组里的直接子元素加了
+  `.ananke-nav-slot > * { flex: 1 1 auto }`（让「单个搜索表单填满 slot」），
+  桌面端 slot 本身是 `flex: 1 1 10rem; max-width: 28rem`，所以表单会被撑到 ~432px。
+  站内搜索框只需要一行短输入，用 max-width 收回到接近原来的紧凑宽度。
+*/ -}}
+<form class="search-form flex items-center mr3 mt2 mt0-l" action="/search/" method="get">
+  <input type="search" name="q" placeholder="搜索..." aria-label="搜索文章"
+         class="search-form-input f6 f5-ns input-reset ba b--white-40 bg-transparent white pa2 br-pill">
+</form>

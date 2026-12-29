@@ -1,5 +1,5 @@
 {{ define "header" }}
-  {{ partials.Include "site-header.html" . }}
+  {{ partials.Include "site-banner.html" (dict "page" . "variant" "site") }}
 {{ end }}
 
 {{ define "main" }}

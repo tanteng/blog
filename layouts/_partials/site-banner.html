@@ -1,0 +1,65 @@
+{{- /*
+  站点 banner：官方 site-header.html / page-header.html 的项目级替代。
+
+  为什么不用官方那两个 partial：
+  官方只读「页面级」featured_image，页面没写就退化成黑底 <header>（无封面）。
+  本站要的是「全站每个页面都有封面」，这个兜底官方参数表达不了 ——
+  用 [cascade.params] featured_image 会连带把首页列表卡片也刷成有图（实测踩过）。
+  所以这里显式补站点级兜底，其余（导航、标题/描述）全部走官方机制。
+
+  为什么是新建文件而不是继续覆盖官方 partial：
+  覆盖 site-header / page-header / site-navigation 属于 ananke v2.21 起标记
+  deprecated、v3 会失效的写法。本文件不是官方 partial 的同名覆盖，不触发弃用警告。
+
+  @param page     page    当前页面。
+  @param variant  string  "site"（首页/列表页/词条页）或 "page"（单页/404）。
+                         沿用官方 header context 的 variant 语义：site 用站点级
+                         封面 class 默认值并渲染 h1，page 用页面级并渲染 div。
+*/ -}}
+{{- $page := .page -}}
+{{- $variant := .variant | compare.Default "page" -}}
+{{- $is_site := compare.Eq $variant "site" -}}
+
+{{- /* 页面有没有自己的封面来源（front matter 或页面资源），决定要不要打 default-cover。
+       CSS 靠 default-cover 区分「默认封面靠左偏移」和「自定义封面居中」。 */ -}}
+{{- $has_own_image := false -}}
+{{- with $page.Params.featured_image -}}
+  {{- $has_own_image = true -}}
+{{- else -}}
+  {{- with $page.Params.images -}}
+    {{- $has_own_image = true -}}
+  {{- else -}}
+    {{- with $page.Resources.ByType "image" -}}
+      {{- with .GetMatch "**{feature,cover}*" -}}
+        {{- $has_own_image = true -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $featured_image := partials.Include "func/GetFeaturedImage.html" $page -}}
+{{- if not $featured_image -}}
+  {{- $featured_image = site.Params.featured_image | default "https://tanteng.space/blog-cover.jpg" | urls.AbsURL -}}
+{{- end -}}
+
+{{- $featured_image_class := cond $is_site
+      (site.Params.featured_image_class | compare.Default "cover bg-top")
+      ($page.Params.featured_image_class | compare.Default "cover bg-center") -}}
+{{- $cover_dimming_class := cond $is_site
+      (site.Params.cover_dimming_class | compare.Default "bg-black-60")
+      ($page.Params.cover_dimming_class | compare.Default "bg-black-60") -}}
+
+<header class="{{ $featured_image_class }}{{ if or $is_site (not $has_own_image) }} default-cover{{ end }}"
+        style="background-image: url('{{ $featured_image }}');">
+  <div class="{{ $cover_dimming_class }}">
+    {{ partials.Include "site-navigation.html" $page }}
+    <div class="{{ $page.Param "header_section_class" | compare.Default "tc-l pv4 pv6-l ph3 ph4-ns" }}">
+      {{ if not $page.Params.omit_header_text }}
+        {{ partials.Include "header/content.html" (collections.Dictionary
+            "page" $page
+            "variant" $variant
+            "featured_image" $featured_image) }}
+      {{ end }}
+    </div>
+  </div>
+</header>

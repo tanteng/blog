@@ -72,7 +72,7 @@
   {{- if .IsSection -}}{{- $body_classes = $body_classes | append "is-section" -}}{{- end -}}
 
   <body class="{{ delimit $body_classes " " }}">
-    {{ block "header" . }}{{ partials.Include "site-header.html" .}}{{ end }}
+    {{ block "header" . }}{{ partials.Include "site-banner.html" (dict "page" . "variant" "site") }}{{ end }}
     <main class="pb5" role="main">
       {{ block "main" . }}{{ end }}
     </main>

@@ -4,8 +4,13 @@ public
 
 resources/_gen
 
+# Hugo Modules：hugo mod vendor 生成的本地依赖副本。
+# 平时不用它（go.mod/go.sum 已锁版本，构建时按需拉取）；只有需要离线构建时才生成。
+_vendor/
+
 .claude/
 .workbuddy/
 .worktrees/
 node_modules/
 package-lock.json
+.DS_Store

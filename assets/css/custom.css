@@ -1191,3 +1191,85 @@ body.tv-lock { overflow: hidden; }
   /* 转圈还是要转（否则看不出在加载），只是放慢一点 */
   .tv-lb-spinner { animation-duration: 2s; }
 }
+
+/* ------------------------------------------------------------------ *
+ * 官方 header 机制下的导航搜索框（layouts/_partials/hooks/header/search.html）
+ *
+ * 官方 _styles.css 为了让「slot 组里的单个搜索表单填满整组」，给 slot 的直接子元素
+ * 加了 `.ananke-nav-slot > * { flex: 1 1 auto }`，桌面端 slot 是
+ * `flex: 1 1 10rem; max-width: 28rem` —— 结果输入框被撑到 ~432px。
+ * 站内搜索只需一行短输入，这里收回到原来的紧凑宽度（约 186px）。
+ * ------------------------------------------------------------------ */
+.search-form-input {
+  flex: 0 1 186px;
+  max-width: 186px;
+  min-width: 0;
+}
+
+/* H5（<60em）：slot 组独占一行，搜索框回到整行宽，和改用官方导航前一致。 */
+@media screen and (max-width: 59.99em) {
+  .search-form-input {
+    flex: 1 1 auto;
+    max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 导航三组时，菜单组回到右侧
+ *
+ * 官方 .ananke-nav-inner 是 `justify-content: space-between`，官方注释写的是
+ * 「第一组在起点、最后一组在终点、其余组在中间」。官方默认只有两组
+ * （logo / 菜单），所以 logo 左、菜单右；本站为了常驻搜索框配了三组
+ * （logo / 菜单 / 搜索），space-between 就把菜单挤到了正中间。
+ *
+ * 桌面端（≥60em）改成：logo 贴左，菜单与搜索一起贴右 —— 与改用官方导航前的
+ * 布局一致。H5 不动：logo 与汉堡按钮一行、搜索框独占一行、菜单收进面板。
+ * ------------------------------------------------------------------ */
+@media screen and (min-width: 60em) {
+  .ananke-nav-inner {
+    justify-content: flex-start;
+  }
+  .ananke-nav-panel {
+    margin-left: auto;
+  }
+  .ananke-nav-slot {
+    flex: 0 0 auto;
+    max-width: none;
+    margin-inline: 1.5rem 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 收敛到官方模板后需要补回的两处版式
+ *
+ * 背景：项目原先覆盖了 categories.html / tags.html / summary-with-image.html
+ * 三个官方 partial 来改版式，现已删除覆盖、改为「官方模板 + CSS 覆盖」。
+ * 下面两条把项目版的视觉效果补回来，改的是官方模板产出的结构，不用维护模板副本。
+ * ------------------------------------------------------------------ */
+
+/* 1) 分类/标签药丸间距。
+ *    官方 categories.html / tags.html：li 无 margin，间距靠 a 上的 mb2（8px）。
+ *    项目版是 li 上 mr2 mb3（横向 8px、纵向 16px），药丸之间更松。
+ *    官方 li 是 display:inline，margin-bottom 不生效，所以先转 inline-block
+ *    （这也是文件开头那条 ul.pa0 li.list.di 规则存在的原因）。
+ *    下面把横向间距和纵向间距补到项目版的值。 */
+ul.pa0 li.list.di {
+  margin-right: 0.5rem;
+  margin-bottom: 1rem;
+}
+ul.pa0 li.list.di > a {
+  margin-bottom: 0;
+}
+
+/* 2) 首页 post 卡片的水平内边距。
+ *    官方 summary-with-image.html 外层 div 带 `ph3 ph0-l`：桌面端 ph0-l 归零，
+ *    H5（<60em）留 16px 水平内边距。项目版去掉了 ph3 —— 那个内边距是配「白底卡片」
+ *    用的，而本站首页 post 卡片没有白底、分隔线（.bb）又是通栏的，多出来的 16px 会让
+ *    H5 上 post 的文字比随笔（note）卡片靠右 16px，也和卡片自身的封面图、分隔线左边缘
+ *    对不齐。桌面端本来就是 0，不受影响。 */
+@media screen and (max-width: 59.99em) {
+  article.bb > .db.pv4 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
