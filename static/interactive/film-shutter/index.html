@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-pagefind-ignore>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>胶片机械快门是怎么工作的 · 交互演示</title>
+<meta name="description" content="在浏览器里拆开一台纵走式焦平面快门：前后帘幕运动、缝隙宽度、曝光窗口，切换快门速度看它怎么变。">
+<meta name="theme-color" content="#0f1115">
+<link rel="stylesheet" href="../lib/core/interactive.css">
+<style>
+  /* 本演示专有样式；通用样式在 ../lib/core/interactive.css */
+  .views {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 10px;
+    padding: 12px 12px 34px;
+  }
+
+  .view {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    border: 1px solid var(--ix-border);
+    border-radius: var(--ix-radius-sm);
+    background: #12151c;
+    overflow: hidden;
+  }
+
+  .view canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 画布上不做拖拽操作，纵向滑动必须放行给文章页滚动 */
+    touch-action: pan-y;
+  }
+
+  .ix-hud-bottom { justify-content: center; }
+
+  .ix-panel section { display: grid; gap: 8px; }
+
+  /* 快门速度档位：六个胶囊，移动端会自动折成两行 */
+  .ix-steps { gap: 6px; }
+
+  .ix-step {
+    font-family: var(--ix-mono);
+    padding: 7px 10px;
+  }
+
+  .ix-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .ix-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .ix-stat-value { font-size: 14px; }
+
+  #explain { min-height: 5.5em; }
+  #explain b { color: var(--ix-accent); font-weight: 600; }
+  #explain .w { color: var(--ix-warm); font-family: var(--ix-mono); }
+  #explain .bad { color: var(--ix-bad); font-weight: 600; }
+  #explain .good { color: var(--ix-good); font-weight: 600; }
+
+  .legend { display: grid; gap: 6px; font-size: 12px; color: var(--ix-text-dim); }
+  .legend-row { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 14px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+
+  /* 嵌入模式（?embed=1）：文章正文里已有标题和说明，iframe 内不再重复一遍 */
+  .ix-embed .ix-head { display: none; }
+
+  @media (max-width: 860px) {
+    .views {
+      flex-direction: column;
+      padding: 8px 8px 30px;
+      gap: 8px;
+    }
+
+    .ix-panel { gap: 10px; padding: 10px 12px 14px; }
+    .ix-step { padding: 6px 8px; font-size: 12px; }
+    #explain { min-height: 0; }
+  }
+</style>
+</head>
+<body class="ix-body">
+<div class="ix-layout">
+  <main class="ix-stage" id="stage">
+    <div class="views">
+      <div class="view">
+        <canvas id="cv-shutter" role="img"
+                aria-label="从镜头方向看画幅窗口：前帘向下拉开，后帘随后向下合拢，两帘之间是通光缝隙"></canvas>
+      </div>
+      <div class="view">
+        <canvas id="cv-timing" role="img"
+                aria-label="时间-位置图：横轴是时间，纵轴是画面位置，前帘线与后帘线之间的平行四边形就是曝光窗口"></canvas>
+      </div>
+    </div>
+
+    <div class="ix-hud-bottom">
+      <span class="ix-note" id="hint">慢放演示 · 每个位置的曝光时长都等于设定值</span>
+    </div>
+  </main>
+
+  <aside class="ix-panel" id="panel">
+    <section class="ix-head">
+      <h1 class="ix-title">胶片机械快门是怎么工作的</h1>
+      <p class="ix-sub">纵走式焦平面快门：前帘拉开开始曝光，后帘合拢结束曝光，两帘启动的时间差就是快门速度。</p>
+    </section>
+
+    <section>
+      <p class="ix-section">快门速度</p>
+      <div class="ix-steps" id="speeds" role="group" aria-label="快门速度档位"></div>
+    </section>
+
+    <section>
+      <div class="ix-row-2">
+        <button class="ix-btn ix-btn-primary" id="btn-play">释放快门</button>
+        <button class="ix-btn" id="btn-reset">回到起点</button>
+      </div>
+      <label class="ix-field">
+        <span>时间</span>
+        <input class="ix-range" id="scrub" type="range" min="0" max="1000" step="1" value="0">
+        <span class="ix-field-value" id="scrub-val">0.0ms</span>
+      </label>
+    </section>
+
+    <section>
+      <p class="ix-section">讲解</p>
+      <div class="ix-callout" id="explain"></div>
+    </section>
+
+    <section>
+      <div class="ix-stats">
+        <div class="ix-stat">
+          <div class="ix-stat-label">每点曝光</div>
+          <div class="ix-stat-value" id="stat-exp">–</div>
+        </div>
+        <div class="ix-stat">
+          <div class="ix-stat-label">缝隙宽度</div>
+          <div class="ix-stat-value" id="stat-gap">–</div>
+        </div>
+        <div class="ix-stat">
+          <div class="ix-stat-label">整幅扫完</div>
+          <div class="ix-stat-value" id="stat-total">–</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="ix-section">探针：看某一行的曝光窗口</p>
+      <label class="ix-field">
+        <span>位置</span>
+        <input class="ix-range" id="probe" type="range" min="0" max="24" step="0.5" value="12">
+        <span class="ix-field-value" id="probe-val">12mm</span>
+      </label>
+      <p class="ix-note" id="probe-note"></p>
+    </section>
+
+    <section>
+      <p class="ix-section">帘幕走完画幅的时间</p>
+      <div class="ix-steps" id="travels" role="group" aria-label="帘幕走完画幅所需时间"></div>
+      <p class="ix-note">帘幕速度是机身结构决定的固定值，快门速度只改两帘之间的缝隙宽度，不改帘幕跑多快。</p>
+    </section>
+
+    <section>
+      <p class="ix-section">图例</p>
+      <div class="legend">
+        <div class="legend-row"><span class="swatch" style="background:#7fb3d5"></span>前帘：拉开，开始曝光</div>
+        <div class="legend-row"><span class="swatch" style="background:#f6ad55"></span>后帘：合拢，结束曝光</div>
+        <div class="legend-row"><span class="swatch" style="background:#f2ead8"></span>已曝光的胶片，越亮累积越多</div>
+      </div>
+    </section>
+
+    <p class="ix-note">示意模型：帘幕匀速运动、画幅高度按 24mm 计。真实快门有加速段与回弹，帘幕也由多片叶片折叠而成，这里只保留时间关系。</p>
+  </aside>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

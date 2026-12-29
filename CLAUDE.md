@@ -20,6 +20,7 @@ Pagefind 默认会索引 `public/**/*.html`。要排除某个页面，**官方�
 
 - `/profile.html`（个人介绍传送门 — 含联系方式 / 邮箱 / 外部链接）
 - `/interactive/llm-training/`（WebGL 演示页 — 内容全在 canvas 里，无可索引文本）
+- `/interactive/film-shutter/`（Canvas 演示页 — 内容全在 canvas 里，无可索引文本）
 
 新增排除页面时，在 `<html>` 标签加 `data-pagefind-ignore`，并在本节列表追加；不要使用 Pagefind CLI glob 黑名单（维护性差）。
 
