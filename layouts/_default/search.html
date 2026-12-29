@@ -1,32 +1,92 @@
 {{ define "main" }}
 <article class="cf ph3 ph5-l pv3 pv4-l f4 measure-wide-l center">
+  <h1 class="f2 fw2 mt3 mb3">搜索</h1>
+
+  {{ with site.SearchClient }}
+    {{- $client := . -}}
+    {{- if not hugo.IsDevelopment -}}
+      {{- $client = $client | minify | fingerprint -}}
+    {{- end -}}
+    <input
+      type="search"
+      class="search-input"
+      data-search-client="{{ $client.RelPermalink }}"
+      placeholder="输入关键词搜索文章…"
+      aria-label="搜索文章"
+      aria-controls="search-results"
+      autocomplete="off">
+  {{ else }}
+    {{ errorf "site.SearchClient 为空：config.toml 的 [search] enable 没开，搜索页无法工作" }}
+  {{ end }}
+
+  <div id="search-facets" class="search-facets"></div>
+  <p id="search-status" class="search-status" aria-live="polite"></p>
   <div id="search-results"></div>
 </article>
 
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-<script src="/pagefind/pagefind-ui.js"></script>
-<style>
-.pagefind-ui__result-title { display: none; }
-</style>
-<script>
-  window.addEventListener('load', function() {
-    new PagefindUI({
-      element: "#search-results",
-      showSubResults: false,
-      showImages: false
-    });
+{{- /* 搜索索引里的分类是 frontmatter 的英文 slug，这里把 slug → 中文显示名映射交给前端，
+       新增/改名分类只改 content/categories/<slug>/_index.md，不用动 JS。 */ -}}
+{{- $names := dict -}}
+{{- range $slug, $weighted := site.Taxonomies.categories -}}
+  {{- with $weighted.Page -}}
+    {{- $names = merge $names (dict $slug .Title) -}}
+  {{- end -}}
+{{- end -}}
+<script type="application/json" id="search-category-names">{{ $names | jsonify | safeJS }}</script>
 
-    const params = new URLSearchParams(window.location.search);
-    const query = params.get('q');
-    if (query) {
-      setTimeout(function() {
-        const input = document.querySelector('.pagefind-ui__search-input');
-        if (input) {
-          input.value = query;
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      }, 500);
-    }
-  });
-</script>
+<style>
+  .search-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #333;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+  }
+  .search-input:focus { border-color: #357edd; box-shadow: 0 0 0 3px rgba(53,126,221,.15); }
+  .search-facets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 0; }
+  .search-facet-label { font-size: .85rem; color: #777; }
+  .search-facet {
+    padding: 4px 12px;
+    font-size: .85rem;
+    color: #555;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .search-facet.is-active { color: #fff; background: #357edd; border-color: #357edd; }
+  .search-status { margin: 16px 0 8px; font-size: .9rem; color: #777; }
+  .search-list { list-style: none; margin: 0; padding: 0; }
+  .search-item { padding: 18px 0; border-bottom: 1px solid #eee; }
+  .search-item:last-child { border-bottom: 0; }
+  .search-item-title { display: block; font-size: 1.05rem; color: #357edd; text-decoration: none; }
+  .search-item-title:hover { text-decoration: underline; }
+  .search-item-crumbs { margin: 4px 0 0; font-size: .8rem; color: #999; }
+  .search-hits { list-style: none; margin: 10px 0 0; padding: 0 0 0 14px; border-left: 2px solid #eee; }
+  .search-hit { padding: 6px 0; }
+  .search-hit-title { display: block; font-size: .95rem; color: #4a4a4a; text-decoration: none; }
+  .search-hit-title:hover { color: #357edd; text-decoration: underline; }
+  .search-hit-crumbs { margin: 2px 0 0; font-size: .78rem; color: #aaa; }
+  .search-hit-snippet { margin: 4px 0 0; font-size: .85rem; line-height: 1.55; color: #666; }
+  .search-hits-more { margin: 6px 0 0 14px; font-size: .8rem; color: #aaa; }
+</style>
+
+{{- /* 搜索客户端脚本走 js.Build（esbuild）；search.js 用了顶层 await 之外的动态 import，
+       这里按官方示例用 esm 格式打包，module 脚本默认 defer，DOM 已就绪。 */ -}}
+{{ with resources.Get "js/search.js" }}
+  {{ $opts := dict "format" "esm" "minify" (not hugo.IsDevelopment) "sourceMap" (cond hugo.IsDevelopment "linked" "none") }}
+  {{ with . | js.Build $opts }}
+    {{ if hugo.IsDevelopment }}
+      <script type="module" src="{{ .RelPermalink }}"></script>
+    {{ else }}
+      {{ with . | fingerprint }}
+        <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 {{ end }}

@@ -12,7 +12,24 @@
 {{- with .Site.Title -}}
 <meta property="og:site_name" content="{{ . }}" />
 {{- end -}}
-{{- with .Param "og:description" | default (.Param "description" | default .Site.Params.open_graph_description) -}}
+{{- /* og:description 回落链（v0.169 起 .Param "description" 已弃用，改用 .Description）：
+       页面 og:description → 页面 description → 站点 params.description → 站点 open_graph_description。
+       写法要点：
+       - .Param "og:description" 不触发弃用（不是内置 front matter 字段），保留原写法。
+       - .Description 只读页面级 front matter，不像旧的 .Param "description" 那样会回落到站点
+         params.description，所以站点级回落要显式补。
+       - 站点级回落只在页面「没有 description 这个 key」时才走：页面写了 description: ""
+         （如首页）时旧链得到空值，直接落到 open_graph_description，不能再插站点 params.description。
+         用 isset 区分这两种情况，否则首页 og:description 会从 open_graph_description 变成站点简介。 */ -}}
+{{- $og_description := .Param "og:description" -}}
+{{- if not $og_description -}}
+  {{- if isset .Params "description" -}}
+    {{- $og_description = .Description -}}
+  {{- else -}}
+    {{- $og_description = .Site.Params.description -}}
+  {{- end -}}
+{{- end -}}
+{{- with $og_description | default .Site.Params.open_graph_description -}}
 <meta property="og:description" content="{{ . }}" />
 {{- end -}}
 {{- if .IsPage -}}

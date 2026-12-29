@@ -5,7 +5,8 @@ theme = "ananke"
 resourceDir = "../resources"
 
 [languages.zh]
-languageName = "中文"
+# v0.158.0 起 languageName 已移除，改用 label
+label = "中文"
 weight = 1
 
 [related]
@@ -90,4 +91,28 @@ open_graph_image = "https://tanteng.space/blog-cover.jpg"
 
 [markup.mermaid]
   generateSWM = true
+
+# Hugo 内置客户端搜索（v0.172.0 引入，替代 Pagefind）
+# 索引与 JS 客户端都由 hugo 构建时生成到 public/_search/，不需要 npx pagefind 后处理。
+[search]
+  enable = true
+  # 只索引普通页面：home/section/taxonomy/term 列表页内容重复，索引进去只会稀释结果
+  includes = [{ kind = 'page' }]
+  # 搜索页自身不进索引，避免搜「搜索」把搜索页搜出来
+  excludes = [{ path = '/search' }]
+  # 标题级结果：命中文章里某个小节时，直接跳到该小节锚点
+  fragments = true
+  # 分面：按分类筛选（客户端 filters 可用）
+  facets = ['categories']
+  # 标签权重调高，让「按标签命中」排在纯正文命中之前
+  [search.fields]
+    content = 1
+    description = 2
+    headings = 3
+    keywords = 3
+    summary = 2
+    title = 5
+    [search.fields.params]
+      tags = 3
+
 

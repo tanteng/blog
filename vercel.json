@@ -1,7 +1,7 @@
 {
   "build": {
     "env": {
-      "HUGO_VERSION": "0.146.4"
+      "HUGO_VERSION": "0.173.2"
     }
   }
 }

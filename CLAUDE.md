@@ -6,25 +6,48 @@
 
 ## 技术栈
 
-- **框架**: Hugo
+- **框架**: Hugo 0.173.2（CI 与本机一致）
 - **主题**: Ananke
 - **部署**: GitHub Actions → 腾讯云 COS → 腾讯云 EdgeOne CDN
 - **语言**: 中文为主
-- **站内搜索**: [Pagefind](https://pagefind.app/)（`package.json` 的 `npm run build` 自动跑 `hugo && pagefind --site public --force-language zh`）
+- **站内搜索**: Hugo 内置客户端搜索（v0.172.0 引入），索引与 JS 客户端都由 `hugo` 构建时生成到 `public/_search/`，无需 `npx pagefind` 后处理
 
-## Pagefind 搜索索引规范
+## 站内搜索规范（内置客户端搜索）
 
-Pagefind 默认会索引 `public/**/*.html`。要排除某个页面，**官方方式是在 `<html>` 标签上加 `data-pagefind-ignore` 属性**（HTML 元素粒度同理可加 `<div data-pagefind-ignore>` 仅排除该块）。
+配置在 `config.toml` 的 `[search]`：
 
-**Hard rule：以下页面永远不进搜索索引：**
+```toml
+[search]
+  enable = true
+  includes = [{ kind = 'page' }]      # 只索引普通页面
+  excludes = [{ path = '/search' }]   # 搜索页自身不进索引
+  fragments = true                    # 标题级结果，命中可跳到小节锚点
+  facets = ['categories']             # 按分类筛选
+```
 
-- `/profile.html`（个人介绍传送门 — 含联系方式 / 邮箱 / 外部链接）
-- `/interactive/llm-training/`（WebGL 演示页 — 内容全在 canvas 里，无可索引文本）
-- `/interactive/film-shutter/`（Canvas 演示页 — 内容全在 canvas 里，无可索引文本）
+**收录口径：`includes = [{ kind = 'page' }]` 已经排除了所有列表页**，不需要再手工排除什么。
 
-新增排除页面时，在 `<html>` 标签加 `data-pagefind-ignore`，并在本节列表追加；不要使用 Pagefind CLI glob 黑名单（维护性差）。
+| 页面 | 是否进索引 | 由什么控制 |
+|------|-----------|-----------|
+| 文章 `content/posts/*.md`、随笔 `content/notes/*.md` | ✅ | `kind = 'page'` |
+| `/about/`、`/travel/` | ✅ | `kind = 'page'`（内容页，不是列表页） |
+| 首页、`/posts/`、分页 `/page/N/` | ❌ | `kind` 不是 `page`，`includes` 直接过滤掉 |
+| `/tags/*`、`/categories/*` | ❌ | 同上（`taxonomy` / `term`） |
+| `/search/` | ❌ | `excludes` |
+| `static/**`（`/profile.html`、`/interactive/*`） | ❌ | 静态文件不经过 Hugo 页面渲染，天然不进索引 |
 
-> 迁移到其他搜索引擎（lunr / fuse / algolia）时也必须保留本 hard rule。
+> **不要再加 `data-pagefind-ignore`**：那是 Pagefind 的机制，本项目已移除。Pagefind 时代的手工排除清单已全部清掉（`layouts/baseof.html`、`layouts/_partials/related-posts.html`、`static/profile.html`、`static/interactive/*/index.html`）。
+
+**搜索页实现：**
+
+- 模板 `layouts/_default/search.html`：用 `site.SearchClient` 输出输入框（`data-search-client` 指向客户端模块地址，**懒加载**：用户输入时才 `import()`），用 `js.Build`（esbuild，esm 格式）打包 `assets/js/search.js`。
+- 脚本 `assets/js/search.js`：`createSearch()` → `await client.init()` → `client.search(query, { limit, groupByPage: true, filters })`。
+  - `groupByPage: true` **必须开**：不开的话同一篇文章的多个小节会平铺占满结果页（实测搜「快门」前 6 条全来自同一篇）。
+  - 分类中文名由模板从 `site.Taxonomies.categories` 注入 `<script type="application/json" id="search-category-names">`，增删分类只改 `content/categories/<slug>/_index.md`，不用动 JS。**注意 `jsonify` 要配 `safeJS`**，否则 `--minify` 会把 JSON 里的引号转义成 `\"`，前端 `JSON.parse` 失败、分类退回显示 slug。
+  - 结果里的 `hierarchy` 面包屑对所有文章都是「文章列表 › 标题」，无信息量，**改用 `facets.categories`**。
+- 分类名是 frontmatter 的英文 slug，显示中文靠 `content/categories/<slug>/_index.md` 的 `title`；slug 缺 `_index.md` 时搜索页和分类页都会回落成 slug。
+
+**缓存注意：** `public/_search/` 里 `c_*.json` / `r_*.json` / `client.min.<hash>.js` 都带内容哈希，只有 **`meta.json` 不带**——它记录当前所有 chunk 的文件名清单。所以 CI 的精准 purge 固定列表里必须带 `/_search/meta.json`，否则 COS `--delete` 删掉旧 chunk 后，CDN 仍发旧 `meta.json`，客户端请求已不存在的 chunk → 404 → 搜索整体失效。
 
 ## 工作流程
 
@@ -68,7 +91,7 @@ Pagefind 默认会索引 `public/**/*.html`。要排除某个页面，**官方�
 
 ```
 static/interactive/
-├── index.html            # 演示索引页（可进搜索索引）
+├── index.html            # 演示索引页
 ├── lib/                  # 共享基础，所有演示共用，不要复制到各演示目录
 │   ├── three/            # vendor：three.module.min.js（r170）、OrbitControls.js、LICENSE
 │   └── core/             # interactive.css（设计 token + 通用控件）、stage.js（WebGL 舞台封装）
@@ -79,7 +102,7 @@ static/interactive/
 
 1. **依赖走本地 vendor，不走 CDN**：页面用 importmap 把 `three` 指向 `../lib/three/three.module.min.js`、`three/addons/` 指向 `../lib/three/`。新增库放进 `lib/` 并保留 LICENSE（国内访问 CDN 不稳，且演示页要能离线自测）。
 2. **ES module 必须走 http**：`file://` 打不开，本地预览用 `hugo server`，不要直接双击 HTML。
-3. **演示页不进搜索索引**：`<html>` 加 `data-pagefind-ignore`，并在上方「Pagefind 搜索索引规范」的列表里登记；索引页 `interactive/index.html` 例外，它负责被搜到。
+3. **演示页天然不进搜索索引**：`static/` 下的文件不经过 Hugo 页面渲染，内置搜索只索引 `kind = 'page'` 的页面，不需要也不能靠 `data-pagefind-ignore`（那是 Pagefind 的机制，已移除）。索引页 `interactive/index.html` 同样在 `static/` 下，也搜不到——要让它可搜就得改成 `content/` 下的真实页面。
 4. **复用 `lib/core`**：页面用 `body.ix-body` + `.ix-layout` / `.ix-stage` / `.ix-canvas` / `.ix-overlay` / `.ix-panel` 骨架与 `.ix-btn` / `.ix-step` / `.ix-stat` / `.ix-range` 等控件；演示专有样式写在自己页面的 `<style>` 里，不要复制一份通用样式。`stage.js` 负责 renderer、DPR 上限、resize、不可见时停帧、3D 标签投影、拾取。
 5. **自动化校验**：headless 下 `--dump-dom` + `--virtual-time-budget` **不会**推进 `requestAnimationFrame` 循环（表现为训练步数为 0、看起来像没跑）。必须用 CDP 脚本按真实时间等待后读运行时状态并截图（参考 `~/.workbuddy/skills/hugo-post-preflight/scripts/cdp-shot.mjs`）；WebGL 需要 `--enable-unsafe-swiftshader --use-angle=swiftshader`。演示页可暴露只读调试句柄（如 `window.__llmDemo`）供校验读取内部状态。校验嵌入场景时要先 `scrollTo` 到 iframe 位置再等（`loading="lazy"` + 舞台 IntersectionObserver 停帧），用 `iframe.contentWindow` 读内部状态（同源可读）。
 
@@ -149,15 +172,18 @@ hugo server
 **调试时必须同时测试生产构建：**
 
 ```bash
-npm run build  # 构建到 public/，必须检查实际输出
-hugo server -D # 开发模式可能有容错机制
+npm run build              # = hugo --minify --cleanDestinationDir，构建到 public/，必须检查实际输出
+hugo --minify -d /tmp/xxx  # 想验证但不碰 public/（有常驻 server 在写）时用这个
+hugo server -D             # 开发模式可能有容错机制
 ```
 
 本地开发时 `hugo server` 能"容错"跳过错误路径，但生产构建 `hugo --minify` 会严格遵循路径规范，导致修改不生效。
 
+> `npm run build` 现在是纯 Hugo 命令（`package.json` 已无 `pagefind` 依赖），搜索索引由 `hugo` 一并生成。
+
 ### Hugo Render Hook 规范
 
-**Markdown render hook 放 `layouts/_markup/`**（Hugo v0.134+ 规范路径，CI 0.160.0 / 本机 0.158.0）：
+**Markdown render hook 放 `layouts/_markup/`**（Hugo v0.134+ 规范路径）：
 
 - `layouts/_markup/render-<element>.html` = 规范路径，如 `render-table.html`、`render-image.html`
 - `layouts/_default/_markup/` = 旧路径，仍兼容但已非推荐，不要新增

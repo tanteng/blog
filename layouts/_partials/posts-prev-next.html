@@ -3,7 +3,7 @@
   取所有 Section=posts、非草稿页面，按 Date 倒序，找当前页索引取邻居。
 */ -}}
 {{- $pages := where .Site.RegularPages "Section" "posts" -}}
-{{- $pages = where $pages "Params.draft" "ne" true -}}
+{{- $pages = where $pages "Draft" "ne" true -}}
 {{- $sorted := $pages.ByDate.Reverse -}}
 {{- $idx := -1 -}}
 {{- range $i, $p := $sorted -}}

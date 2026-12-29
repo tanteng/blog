@@ -2,9 +2,6 @@
   "name": "hugo-blog",
   "version": "1.0.0",
   "scripts": {
-    "build": "hugo && pagefind --site public --force-language zh"
-  },
-  "devDependencies": {
-    "pagefind": "^1.1.0"
+    "build": "hugo --minify --cleanDestinationDir"
   }
 }

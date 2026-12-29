@@ -17,7 +17,7 @@
      普通：剩余页面按日期降序 */}}
   {{ $sections := slice "posts" "notes" }}
   {{ $allPages := where .Site.RegularPages "Section" "in" $sections }}
-  {{ $pinned := where $allPages "Params.weight" "gt" 0 }}
+  {{ $pinned := where $allPages "Weight" "gt" 0 }}
   {{ $sorted := $pinned.ByDate.Reverse | append $allPages.ByDate.Reverse }}
   {{ $sorted = $sorted | uniq }}
   {{ $paginator := .Paginate $sorted 15 }}

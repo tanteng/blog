@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: '0.160.0'
+  HUGO_VERSION: '0.173.2'
 
 jobs:
   deploy:
@@ -23,11 +23,6 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 2
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: '24'
 
       - name: Setup Hugo
         run: |
@@ -42,10 +37,9 @@ jobs:
       - name: Build
         # --cleanDestinationDir 清空 public/ 中上一次 build 留下的 orphan 输出
         # （如 front matter 的 url 字段变更后，旧路径 HTML 不会被自动删除）
+        # 搜索索引 public/_search/ 由 hugo 构建时一并生成（config.toml 的 [search]），
+        # 不再需要 npx pagefind 后处理；cleanDestinationDir 同时清掉上次的旧索引文件。
         run: hugo --minify --cleanDestinationDir
-
-      - name: Build search index
-        run: npx pagefind --site public --force-language zh
 
       - name: Install coscli
         run: |
@@ -301,7 +295,13 @@ jobs:
 
           BASE="https://blog.tanteng.space"
           # 公共列表页：任何内容变更都需要刷新（首页/文章列表/分类列表/标签列表/笔记列表）
-          ALL_URLS="[\"${BASE}/\",\"${BASE}/posts/\",\"${BASE}/categories/\",\"${BASE}/tags/\",\"${BASE}/notes/\"]"
+          # ⚠️ /_search/meta.json 必须一起清：它是搜索索引里唯一不带内容哈希的文件，内部记录了
+          # 当前所有 chunk（c_*.json / r_*.json）的文件名清单，而 chunk 名带哈希、内容一改就变。
+          # 只清文章 URL 时，COS 的 --delete 会删掉旧 chunk，CDN 却还发旧 meta.json，
+          # 客户端照着旧清单去请求已不存在的 chunk → 404 → 搜索整体失效。
+          # （/search/ 页本身不用固定清：它引用的客户端脚本内容不随文章变化、哈希稳定；
+          #   改 layouts/ 会触发全站 prefix 清理，改 content/search.md 走 top_urls。）
+          ALL_URLS="[\"${BASE}/\",\"${BASE}/posts/\",\"${BASE}/categories/\",\"${BASE}/tags/\",\"${BASE}/notes/\",\"${BASE}/_search/meta.json\"]"
 
           # 拼装完整 URL 列表：通用 + 各类特定 URL
           append_urls() {
