@@ -154,3 +154,24 @@ hugo server -D # 开发模式可能有容错机制
 ```
 
 本地开发时 `hugo server` 能"容错"跳过错误路径，但生产构建 `hugo --minify` 会严格遵循路径规范，导致修改不生效。
+
+### Hugo Render Hook 规范
+
+**Markdown render hook 放 `layouts/_markup/`**（Hugo v0.134+ 规范路径，CI 0.160.0 / 本机 0.158.0）：
+
+- `layouts/_markup/render-<element>.html` = 规范路径，如 `render-table.html`、`render-image.html`
+- `layouts/_default/_markup/` = 旧路径，仍兼容但已非推荐，不要新增
+- 文件名可带 kind / layout / 输出格式 / 语言限定，如 `render-table.rss.xml`
+
+模板写法对齐官方示例：单元格文本用 `.Text`（已渲染的 `template.HTML`，直接输出），对齐用
+`{{ printf " style=%q" (printf "text-align: %s" .Alignment) | safeHTMLAttr }}`，并保留
+`{{ range $k, $v := .Attributes }}` 输出 Markdown attributes。上下文与示例见
+<https://gohugo.io/render-hooks/tables/>。
+
+**本项目已有的项目级 hook：**
+
+- `layouts/_markup/render-table.html` —— 把表格包进 `<div class="table-wrap">`，横向滚动交给外层
+  容器。移动端表格「窄表撑满、宽表滚动」必须这样做：不能用 `table { display: block }`，
+  display:block 会让内部行组被包成按内容收缩的匿名表格，窄表右侧留白。样式在
+  `assets/css/custom.css`「表格外层滚动容器」节。
+

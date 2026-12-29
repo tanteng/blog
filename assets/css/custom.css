@@ -74,7 +74,7 @@ tbody tr:hover td {
   background-color: #eef3fb !important;
 }
 
-/* 表格外层滚动容器（由 layouts/_default/_markup/render-table.html 生成） */
+/* 表格外层滚动容器（由 layouts/_markup/render-table.html 生成） */
 .table-wrap {
   max-width: 100%;
   overflow-x: auto;
