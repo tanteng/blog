@@ -1240,6 +1240,25 @@ body.tv-lock { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------------ *
+ * 导航当前页选中态（PC + H5 通用）
+ *
+ * config.toml 已把菜单改成 pageRef，官方模板会输出 aria-current="page"
+ * （首页 / 关于 / 分类）或 aria-current="true"（文章页所在的「文章」栏目），
+ * 但官方 _styles.css 没有为 aria-current 写任何样式，所以菜单看不见选中态。
+ * 这里给所有断点加 2px 白色下划线；透明底边预留位置，选中/悬停不引起布局跳动。
+ * ------------------------------------------------------------------ */
+.ananke-nav-item > .ananke-nav-link {
+  border-bottom: 2px solid transparent;
+}
+.ananke-nav-item > .ananke-nav-link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+}
+.ananke-nav-item > .ananke-nav-link[aria-current] {
+  border-bottom-color: rgba(255, 255, 255, 0.9);
+  color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
  * H5 导航（<60em）：菜单常显 + 可读性与触控热区修正
  *
  * 【1. 菜单常显，不收进汉堡按钮】
@@ -1271,7 +1290,7 @@ body.tv-lock { overflow: hidden; }
  *   嵌在白色药丸框里像没设计过。
  * - hover 只把 .9 提到 1.0 透明度、无下划线，视觉上等于没变（触屏上也不存在）。
  * - 当前页原先无任何指示：菜单项用 url 定义时官方 GetMenuCurrent 输出空，
- *   已改 config.toml 用 pageRef（见该文件注释），这里给 aria-current 加样式。
+ *   已改 config.toml 用 pageRef（见该文件注释），选中态样式见上一节（PC/H5 通用）。
  * ------------------------------------------------------------------ */
 @media screen and (max-width: 59.99em) {
   /* 1) 汉堡按钮隐藏 + panel 常显 */
@@ -1317,16 +1336,8 @@ body.tv-lock { overflow: hidden; }
     align-items: center;
     min-height: 2.75rem !important;
     padding: 0 !important;
-    border-bottom: 2px solid transparent;
   }
-  /* hover：除提亮外加下划线，触屏外也能看出反馈 */
-  .ananke-nav-item > .ananke-nav-link:hover {
-    border-bottom-color: rgba(255, 255, 255, 0.45);
-  }
-  /* 当前页：page / true（section 下的文章页）都算 */
-  .ananke-nav-item > .ananke-nav-link[aria-current] {
-    border-bottom-color: rgba(255, 255, 255, 0.85);
-  }
+  /* hover 与当前页下划线见上一节「导航当前页选中态」（PC/H5 通用） */
 
   /* 4) 搜索框：半透明深底 + 44px 高 + placeholder / focus 可见 */
   .search-form-input {
@@ -1372,8 +1383,8 @@ body.tv-lock { overflow: hidden; }
  *
  * 现在给所有带封面的页面一个统一的 min-height：
  *   - H5（<60em）统一 375px（取 /about/ 原高度，一屏能看到封面 + 首张卡片）
- *   - PC（≥60em）统一 min(560px, 62vh)：900 高的视口 558px、768 高的笔记本
- *     476px，避免封面吃掉整屏
+ *   - PC（≥60em）统一 min(420px, 48vh)：900 高的视口 420px、768 高的笔记本
+ *     368px，避免封面吃掉整屏
  * 文字多的页面（长标题 + 描述的文章）自然撑高时以内容为准，min-height 只兜底。
  * 注意这是「图片放大」不是「露出更多」：cover 取较大缩放比，H5 加高后横向可见
  * 范围收窄到约 39%，想真正看到更多内容得换竖构图封面。
@@ -1383,8 +1394,8 @@ body.tv-lock { overflow: hidden; }
  *     header.cover.default-cover { background-position: -20px top !important }，
  *     这里用 body 前缀 + !important 覆盖成 -70px top，让躺着的大玩偶、左侧
  *     书脊和右侧木马摆件都入画；自定义封面（:not(.default-cover)）仍居中。
- *   - PC：y=10%（bg-top 是 0%、bg-center 是 50%）。高度收到 560px 后宽屏
- *     （1920/2560）上图片按宽度铺满、纵向有 135–367px 余量，贴顶部才能把
+ *   - PC：y=10%（bg-top 是 0%、bg-center 是 50%）。高度收到 420px 后宽屏
+ *     （1920/2560）上图片按宽度铺满、纵向有 275–507px 余量，贴顶部才能把
  *     躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75% 只剩
  *     肚皮一条、30% 也切到头部。1440 宽下按高度铺满、没有纵向余量，位置不变。
  *   - 首页另加横向 62%：横向裁掉约 15% 时往左让右侧摆件完整入画。
@@ -1397,7 +1408,7 @@ body.tv-lock { overflow: hidden; }
  * min-height。
  * ------------------------------------------------------------------ */
 /* 全站 banner 最小高度：H5 统一 375px（/about/ 原高度），PC 在 ≥60em 里
- * 覆盖为 min(560px, 62vh)。覆盖全部页面类型 —— body class 由 baseof.html
+ * 覆盖为 min(420px, 48vh)。覆盖全部页面类型 —— body class 由 baseof.html
  * 按 .Kind 生成 is-<kind>：is-home 首页、is-page 单页（about / search /
  * 文章）、is-section 栏目（/posts/ /notes/）、is-taxonomy 分类标签总览
  * （/categories/ /tags/）、is-term 具体词条页（/categories/xxx/ /tags/xxx/
@@ -1434,7 +1445,7 @@ body.is-home header.cover {
 }
 
 /* PC 端所有 banner 的取景贴顶部：y=10%（bg-top 是 0%、bg-center 是 50%）。
- * 高度收到 560px 后宽屏（1920/2560）上图片按宽度铺满、纵向有 135–367px 余量，
+ * 高度收到 420px 后宽屏（1920/2560）上图片按宽度铺满、纵向有 275–507px 余量，
  * 贴顶部才能把躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75%
  * 会只剩玩偶肚皮一条、头被裁掉，30% 也切到头部。1440 宽下封面按高度铺满、
  * 整张图已完整显示，没有纵向余量，位置不变。 */
@@ -1466,15 +1477,15 @@ body.page-search header.cover > div > .tc-l {
   margin-bottom: auto;
 }
 
-/* PC（≥60em）所有页面统一高度 min(560px, 62vh)。
+/* PC（≥60em）所有页面统一高度 min(420px, 48vh)。
  *
  * 【为什么文章页也要把 pv6-l 上下内边距归零】
  * 之前文章页保留 pv6-l（上下各 128px），文字多的文章自然撑到 619–691px，
- * 词条页/列表页只有 476–560px。banner 用 background-size: cover，缩放比
+ * 词条页/列表页只有 368–420px。banner 用 background-size: cover，缩放比
  * 由「容器高度」决定 —— 高度不同 → 缩放不同 → 同一张封面在两页上大小、
  * 取景范围都不一样（1024×768 下词条页可见原图 1432×695，文章页 1150×695）。
- * 归零内边距后文章标题/描述自然高约 276px，在 1024×768（476px）里放得下，
- * 所有页面高度都锁到 min(560px, 62vh)，取景完全一致。
+ * 归零内边距后文章标题/描述自然高约 276px，普通标题在 1024×768（368px）里
+ * 放得下、高度锁到 min(420px, 48vh)；超长标题仍按内容撑高，取景会略变。
  * 只有标题+描述长到超过剩余高度（> 容器高 - 导航高）时才仍按内容撑高。 */
 @media screen and (min-width: 60em) {
   body.is-home header.cover,
@@ -1491,7 +1502,7 @@ body.page-search header.cover > div > .tc-l {
   body.page-search header.cover > div,
   body.is-page header.cover,
   body.is-page header.cover > div {
-    min-height: min(560px, 62vh);
+    min-height: min(420px, 48vh);
   }
 
   /* 文字区吃满剩余高度并居中，pv6-l 的上下内边距归零 —— 居中后不需要这层
