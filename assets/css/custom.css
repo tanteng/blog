@@ -1397,15 +1397,20 @@ body.tv-lock { overflow: hidden; }
  * min-height。
  * ------------------------------------------------------------------ */
 /* 全站 banner 最小高度：H5 统一 375px（/about/ 原高度），PC 在 ≥60em 里
- * 覆盖为 min(560px, 62vh)。覆盖首页 is-home、列表 is-section、分类标签
- * is-taxonomy、单页 is-page（about / search / 文章详情）。文字多的页面
- * （如长标题文章）自然撑高时以内容为准，最小高度只兜底。 */
+ * 覆盖为 min(560px, 62vh)。覆盖全部页面类型 —— body class 由 baseof.html
+ * 按 .Kind 生成 is-<kind>：is-home 首页、is-page 单页（about / search /
+ * 文章）、is-section 栏目（/posts/ /notes/）、is-taxonomy 分类标签总览
+ * （/categories/ /tags/）、is-term 具体词条页（/categories/xxx/ /tags/xxx/
+ * ——注意是 is-term 不是 is-taxonomy，早先漏了它导致词条页停在 497px）。
+ * 文字多的页面（如长标题文章）自然撑高时以内容为准，最小高度只兜底。 */
 body.is-home header.cover,
 body.is-home header.cover > div,
 body.is-section header.cover,
 body.is-section header.cover > div,
 body.is-taxonomy header.cover,
 body.is-taxonomy header.cover > div,
+body.is-term header.cover,
+body.is-term header.cover > div,
 body.is-page header.cover,
 body.is-page header.cover > div {
   min-height: 375px;
@@ -1439,11 +1444,13 @@ body.is-home header.cover {
   }
 }
 
-/* 站点类页面（列表 / 分类标签 / 关于 / 搜索）文字区垂直居中：遮罩 div 转
- * flex 列，文字区用上下 auto margin 居中（H5 与 PC 通用）。文字多的页面没有
- * 剩余空间时 auto margin 归零，布局与改动前一致。 */
+/* 所有页面文字区垂直居中（H5 与 PC 通用）：遮罩 div 转 flex 列，文字区用
+ * 上下 auto margin 居中。文字多的页面没有剩余空间时 auto margin 归零，布局
+ * 与改动前一致。 */
 body.is-section header.cover > div,
 body.is-taxonomy header.cover > div,
+body.is-term header.cover > div,
+body.is-page header.cover > div,
 body.page-about header.cover > div,
 body.page-search header.cover > div {
   display: flex;
@@ -1451,23 +1458,24 @@ body.page-search header.cover > div {
 }
 body.is-section header.cover > div > .tc-l,
 body.is-taxonomy header.cover > div > .tc-l,
+body.is-term header.cover > div > .tc-l,
+body.is-page header.cover > div > .tc-l,
 body.page-about header.cover > div > .tc-l,
 body.page-search header.cover > div > .tc-l {
   margin-top: auto;
   margin-bottom: auto;
 }
 
-/* 文章详情页（is-page）文字区同样居中。 */
-body.is-page header.cover > div {
-  display: flex;
-  flex-direction: column;
-}
-body.is-page header.cover > div > .tc-l {
-  margin-top: auto;
-  margin-bottom: auto;
-}
-
-/* PC（≥60em）站点类页面与文章页统一高度 min(560px, 62vh)，文字区吃满剩余高度。 */
+/* PC（≥60em）所有页面统一高度 min(560px, 62vh)。
+ *
+ * 【为什么文章页也要把 pv6-l 上下内边距归零】
+ * 之前文章页保留 pv6-l（上下各 128px），文字多的文章自然撑到 619–691px，
+ * 词条页/列表页只有 476–560px。banner 用 background-size: cover，缩放比
+ * 由「容器高度」决定 —— 高度不同 → 缩放不同 → 同一张封面在两页上大小、
+ * 取景范围都不一样（1024×768 下词条页可见原图 1432×695，文章页 1150×695）。
+ * 归零内边距后文章标题/描述自然高约 276px，在 1024×768（476px）里放得下，
+ * 所有页面高度都锁到 min(560px, 62vh)，取景完全一致。
+ * 只有标题+描述长到超过剩余高度（> 容器高 - 导航高）时才仍按内容撑高。 */
 @media screen and (min-width: 60em) {
   body.is-home header.cover,
   body.is-home header.cover > div,
@@ -1475,6 +1483,8 @@ body.is-page header.cover > div > .tc-l {
   body.is-section header.cover > div,
   body.is-taxonomy header.cover,
   body.is-taxonomy header.cover > div,
+  body.is-term header.cover,
+  body.is-term header.cover > div,
   body.page-about header.cover,
   body.page-about header.cover > div,
   body.page-search header.cover,
@@ -1484,13 +1494,15 @@ body.is-page header.cover > div > .tc-l {
     min-height: min(560px, 62vh);
   }
 
-  /* 站点类页面文字区吃满剩余高度并居中；同时把 pv6-l 的上下各 128px 内边距
-   * 归零 —— 居中后不需要这层留白，留着会让 /about/（文字自然高 245px）在
-   * 1024/1280/1366 宽下撑到 588px，破坏统一高度。 */
+  /* 文字区吃满剩余高度并居中，pv6-l 的上下内边距归零 —— 居中后不需要这层
+   * 留白，留着会让 /about/（文字自然高 245px）在 1024/1280/1366 宽下撑到
+   * 588px、文章页撑到 619–691px，破坏统一高度。 */
   body.is-section header.cover > div > .tc-l,
   body.is-taxonomy header.cover > div > .tc-l,
+  body.is-term header.cover > div > .tc-l,
   body.page-about header.cover > div > .tc-l,
-  body.page-search header.cover > div > .tc-l {
+  body.page-search header.cover > div > .tc-l,
+  body.is-page header.cover > div > .tc-l {
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
