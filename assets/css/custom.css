@@ -1364,53 +1364,139 @@ body.tv-lock { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------------ *
- * 首页封面高度与取景
+ * 全站 banner 高度与取景
  *
  * 首页用 omit_header_text 去掉了文字区（h1 与 logo 重复），header 只剩导航：
- * H5 176px、桌面 87px。封面图是 1920x695（2.76:1 宽幅），这个高度下
- * H5 只能露出纵向 100% 但主体被压得很小、书脊文字看不清；桌面纵向只露 19%。
+ * H5 176px、桌面 87px；文章页无描述时也只有一行标题。封面图是 1920x695
+ * （2.76:1 宽幅），header 矮时主体被压得很小、书脊文字看不清。
  *
- * 给首页 header 一个固定高度，让封面主体（玩偶 + 书脊）能看清 —— 与文章页
- * 有标题/描述撑高 header 时的观感一致。360px 是最终取舍点（400px 偏高，
- * 正文被挤得太少）：H5 一屏能同时看到封面与第一张卡片。
+ * 现在给所有带封面的页面一个统一的 min-height：
+ *   - H5（<60em）统一 375px（取 /about/ 原高度，一屏能看到封面 + 首张卡片）
+ *   - PC（≥60em）统一 min(560px, 62vh)：900 高的视口 558px、768 高的笔记本
+ *     476px，避免封面吃掉整屏
+ * 文字多的页面（长标题 + 描述的文章）自然撑高时以内容为准，min-height 只兜底。
+ * 注意这是「图片放大」不是「露出更多」：cover 取较大缩放比，H5 加高后横向可见
+ * 范围收窄到约 39%，想真正看到更多内容得换竖构图封面。
  *
- * 注意这是「图片放大」不是「露出更多」：cover 取较大缩放比，加高后横向可见
- * 范围从 80% 收窄到约 39%。想真正看到更多内容得换竖构图封面。
- *
- * 桌面端用 min() 按视口比例封顶：窄窗口（1024–1280）下 360px 会占掉近半屏，
- * 270px 起、随视口放宽到 360px。
- *
- * 【取景往左平移】
- * H5 横向只露 39%（约 753px 原图宽度），此前默认位置贴在画面左缘（旧的
- * background-position: -20px），右侧的玩具木马被裁掉一半。整体往左移到
- * -140px 后取景落在「书脊中段 + 木马摆件」：木马完整落在右侧三分之二处，
- * 与左侧的站名/菜单形成左右平衡；再往左（-220px 起）左侧书脊会被切掉，
- * 也看不到顶部玩偶的暗色背景，导航文字对比度变差。
+ * 【取景】
+ *   - H5：文件前部「移动端封面图样式」用
+ *     header.cover.default-cover { background-position: -20px top !important }，
+ *     这里用 body 前缀 + !important 覆盖成 -70px top，让躺着的大玩偶、左侧
+ *     书脊和右侧木马摆件都入画；自定义封面（:not(.default-cover)）仍居中。
+ *   - PC：y=10%（bg-top 是 0%、bg-center 是 50%）。高度收到 560px 后宽屏
+ *     （1920/2560）上图片按宽度铺满、纵向有 135–367px 余量，贴顶部才能把
+ *     躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75% 只剩
+ *     肚皮一条、30% 也切到头部。1440 宽下按高度铺满、没有纵向余量，位置不变。
+ *   - 首页另加横向 62%：横向裁掉约 15% 时往左让右侧摆件完整入画。
+ *   - H5 与 PC 用互斥媒体查询（max-width:59.99em / min-width:60em）分开。
  *
  * 【遮罩必须跟着一起长高】
  * 遮罩是 header 的直接子 div（.bg-black-60），高度由内容撑开 —— 首页内容只有
  * 导航，min-height 只作用在 header 上时遮罩仍停在 176px，封面下方那截
- * 完全没有遮罩，书脊发亮、饱和度过高，和文章页（遮罩满铺 564px）
- * 观感不一致。所以两个元素都要给 min-height。
+ * 完全没有遮罩，书脊发亮、饱和度过高。所以 header 和遮罩 div 两个都要给
+ * min-height。
  * ------------------------------------------------------------------ */
+/* 全站 banner 最小高度：H5 统一 375px（/about/ 原高度），PC 在 ≥60em 里
+ * 覆盖为 min(560px, 62vh)。覆盖首页 is-home、列表 is-section、分类标签
+ * is-taxonomy、单页 is-page（about / search / 文章详情）。文字多的页面
+ * （如长标题文章）自然撑高时以内容为准，最小高度只兜底。 */
 body.is-home header.cover,
-body.is-home header.cover > div {
-  min-height: 360px;
+body.is-home header.cover > div,
+body.is-section header.cover,
+body.is-section header.cover > div,
+body.is-taxonomy header.cover,
+body.is-taxonomy header.cover > div,
+body.is-page header.cover,
+body.is-page header.cover > div {
+  min-height: 375px;
 }
 body.is-home header.cover {
-  background-position: 62% 0%;
+  background-position: 62% 10%;
 }
-/* 移动端另有旧规则 header.cover.default-cover { background-position: -20px top !important }
- *（文件前部「移动端封面图样式」），几乎贴左边缘；首页想再往左移只能更高优先级 + !important。 */
-@media screen and (max-width: 768px) {
-  body.is-home header.cover.default-cover {
-    background-position: -140px top !important;
+
+/* H5（<60em）统一取景：以 /about/ 原有的 -20px top 为基准再往左挪到 -70px，
+ * 让躺着的玩偶、左侧书脊和右侧木马摆件都进画。
+ * 文件前部「移动端封面图样式」在 max-width:768px 下用
+ * header.cover.default-cover { background-position: -20px top !important }，
+ * 这里用 body 前缀提高优先级 + !important 覆盖；自定义封面
+ * （:not(.default-cover)）仍保持居中，不受影响。
+ * H5 与 PC 的样式用媒体查询彻底分开：H5 走 max-width:59.99em，PC 走
+ * min-width:60em，两边互斥、互不覆盖。 */
+@media screen and (max-width: 59.99em) {
+  body header.cover.default-cover {
+    background-position: -70px top !important;
   }
 }
+
+/* PC 端所有 banner 的取景贴顶部：y=10%（bg-top 是 0%、bg-center 是 50%）。
+ * 高度收到 560px 后宽屏（1920/2560）上图片按宽度铺满、纵向有 135–367px 余量，
+ * 贴顶部才能把躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75%
+ * 会只剩玩偶肚皮一条、头被裁掉，30% 也切到头部。1440 宽下封面按高度铺满、
+ * 整张图已完整显示，没有纵向余量，位置不变。 */
+@media screen and (min-width: 60em) {
+  header.cover {
+    background-position-y: 10%;
+  }
+}
+
+/* 站点类页面（列表 / 分类标签 / 关于 / 搜索）文字区垂直居中：遮罩 div 转
+ * flex 列，文字区用上下 auto margin 居中（H5 与 PC 通用）。文字多的页面没有
+ * 剩余空间时 auto margin 归零，布局与改动前一致。 */
+body.is-section header.cover > div,
+body.is-taxonomy header.cover > div,
+body.page-about header.cover > div,
+body.page-search header.cover > div {
+  display: flex;
+  flex-direction: column;
+}
+body.is-section header.cover > div > .tc-l,
+body.is-taxonomy header.cover > div > .tc-l,
+body.page-about header.cover > div > .tc-l,
+body.page-search header.cover > div > .tc-l {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* 文章详情页（is-page）文字区同样居中。 */
+body.is-page header.cover > div {
+  display: flex;
+  flex-direction: column;
+}
+body.is-page header.cover > div > .tc-l {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* PC（≥60em）站点类页面与文章页统一高度 min(560px, 62vh)，文字区吃满剩余高度。 */
 @media screen and (min-width: 60em) {
   body.is-home header.cover,
-  body.is-home header.cover > div {
-    min-height: min(360px, 30vh);
+  body.is-home header.cover > div,
+  body.is-section header.cover,
+  body.is-section header.cover > div,
+  body.is-taxonomy header.cover,
+  body.is-taxonomy header.cover > div,
+  body.page-about header.cover,
+  body.page-about header.cover > div,
+  body.page-search header.cover,
+  body.page-search header.cover > div,
+  body.is-page header.cover,
+  body.is-page header.cover > div {
+    min-height: min(560px, 62vh);
+  }
+
+  /* 站点类页面文字区吃满剩余高度并居中；同时把 pv6-l 的上下各 128px 内边距
+   * 归零 —— 居中后不需要这层留白，留着会让 /about/（文字自然高 245px）在
+   * 1024/1280/1366 宽下撑到 588px，破坏统一高度。 */
+  body.is-section header.cover > div > .tc-l,
+  body.is-taxonomy header.cover > div > .tc-l,
+  body.page-about header.cover > div > .tc-l,
+  body.page-search header.cover > div > .tc-l {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 }
 
