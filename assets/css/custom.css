@@ -1223,7 +1223,7 @@ body.tv-lock { overflow: hidden; }
  * （logo / 菜单 / 搜索），space-between 就把菜单挤到了正中间。
  *
  * 桌面端（≥60em）改成：logo 贴左，菜单与搜索一起贴右 —— 与改用官方导航前的
- * 布局一致。H5 不动：logo 与汉堡按钮一行、搜索框独占一行、菜单收进面板。
+ * 布局一致。H5 的菜单常显规则见下面「H5 菜单常显」一节。
  * ------------------------------------------------------------------ */
 @media screen and (min-width: 60em) {
   .ananke-nav-inner {
@@ -1236,6 +1236,181 @@ body.tv-lock { overflow: hidden; }
     flex: 0 0 auto;
     max-width: none;
     margin-inline: 1.5rem 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * H5 导航（<60em）：菜单常显 + 可读性与触控热区修正
+ *
+ * 【1. 菜单常显，不收进汉堡按钮】
+ * 官方 <60em 会把菜单收进汉堡按钮：CSS 用 `.ananke-js .ananke-nav:not(
+ * .ananke-nav-expanded) .ananke-nav-panel { display: none }` 隐藏 panel，
+ * site-scripts.html 的 JS 再给 <nav> 加 ananke-nav-collapsed 并把按钮取消
+ * hidden。改用官方导航前（v2.19）本站菜单是横向平铺的，没有汉堡按钮。
+ * 本站只有 4 个一级菜单项、无子菜单，收起收益不大、反而多一次点击。
+ * 只改 CSS、不覆盖 site-scripts.html（那份 JS 有 300 行）：JS 仍会加
+ * ananke-js / collapsed class，但那两条 CSS 规则已被这里盖掉。
+ *
+ * 【2. 文字对比度 —— 原先不达 AA】
+ * 封面是书架照片，白色书脊压暗（bg-black-60）后仍有 85–101 亮度，而导航文字是
+ * rgba(255,255,255,.9)。按 WCAG 取「文字正下方最亮像素」算，最坏情况：logo
+ * 2.75:1、搜索框 2.33:1、菜单项 2.20–2.30:1，全部不到 AA 4.5:1 的一半
+ * （区域均值好看是假象 —— 首页项均值 12.3:1 只是正好落在深色玩偶上）。
+ * 两条修法叠加：导航区再叠一层渐变压暗（只压导航，封面下半部分保持通透）+
+ * 文字提到纯白并加局部投影。
+ *
+ * 【3. 触控热区 —— 回归，已补回】
+ * 官方 H5 原本给菜单项 `min-height: 2.75rem`（44px）和 `padding: .5rem 0`，
+ * 正是为触控设计的；早前把菜单从竖排压成横排时把这两个值清成了 0，热区退化成
+ * 32×22px（Apple HIG 44pt / Material 48dp）。这里按官方值补回。
+ *
+ * 【4. placeholder / focus / hover / 当前页】
+ * - placeholder 是浏览器默认灰 rgb(117,117,117)，落在深色封面上约 1.8:1，几乎
+ *   看不见；官方与项目 CSS 都没有 ::placeholder 规则。
+ * - focus 是浏览器默认蓝环（outline: 1px auto rgb(0,95,204)，offset -2px），
+ *   嵌在白色药丸框里像没设计过。
+ * - hover 只把 .9 提到 1.0 透明度、无下划线，视觉上等于没变（触屏上也不存在）。
+ * - 当前页原先无任何指示：菜单项用 url 定义时官方 GetMenuCurrent 输出空，
+ *   已改 config.toml 用 pageRef（见该文件注释），这里给 aria-current 加样式。
+ * ------------------------------------------------------------------ */
+@media screen and (max-width: 59.99em) {
+  /* 1) 汉堡按钮隐藏 + panel 常显 */
+  .ananke-nav-toggle {
+    display: none !important;
+  }
+  .ananke-js .ananke-nav:not(.ananke-nav-expanded) .ananke-nav-panel,
+  .ananke-nav-collapsed .ananke-nav-panel,
+  .ananke-nav-panel {
+    display: flex !important;
+  }
+
+  /* 2) 导航区渐变压暗 —— 只压导航，封面下半部分保持通透 */
+  .ananke-nav {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.42) 70%,
+      rgba(0, 0, 0, 0.28) 100%
+    );
+  }
+  .ananke-nav-brand,
+  .ananke-nav-link {
+    color: #fff;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+
+  /* 3) 菜单项：横向平铺 + 热区补回 44px
+   *    min-height 必须加在 <a> 上 —— 可点击的是链接，官方原本也是
+   *    `.ananke-nav-item > .ananke-nav-link { min-height: 2.75rem }`；
+   *    加在 li 上无效（实测 a 自身仍只有 20.4px 高）。 */
+  .ananke-nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .ananke-nav-item {
+    display: flex !important;
+    padding-right: 0 !important;
+  }
+  .ananke-nav-item > .ananke-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem !important;
+    padding: 0 !important;
+    border-bottom: 2px solid transparent;
+  }
+  /* hover：除提亮外加下划线，触屏外也能看出反馈 */
+  .ananke-nav-item > .ananke-nav-link:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.45);
+  }
+  /* 当前页：page / true（section 下的文章页）都算 */
+  .ananke-nav-item > .ananke-nav-link[aria-current] {
+    border-bottom-color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* 4) 搜索框：半透明深底 + 44px 高 + placeholder / focus 可见 */
+  .search-form-input {
+    min-height: 2.75rem;
+    background: rgba(0, 0, 0, 0.38);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+  .search-form-input::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .search-form-input:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 1px;
+    border-color: #fff;
+  }
+
+  /* 5) 三行之间不画分隔线，只靠间距分组。
+   *    官方给 .ananke-nav-panel 加了 border-top（菜单上方那条线）；上一轮为了
+   *    「三行分隔统一」给 .ananke-nav-slot 也加了一条（搜索框上方）。两条在
+   *    封面照片上都会切出生硬的横线、且贴着药丸搜索框上下沿，显脏 —— 都去掉。
+   *    官方那条要显式 border-top: 0 盖掉，光不写不会消失。 */
+  .ananke-nav-lead {
+    padding-bottom: 0.25rem;
+  }
+  .ananke-nav-slot {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ananke-nav-panel {
+    margin-top: 0 !important;
+    padding-top: 0.25rem;
+    border-top: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 首页封面高度与取景
+ *
+ * 首页用 omit_header_text 去掉了文字区（h1 与 logo 重复），header 只剩导航：
+ * H5 176px、桌面 87px。封面图是 1920x695（2.76:1 宽幅），这个高度下
+ * H5 只能露出纵向 100% 但主体被压得很小、书脊文字看不清；桌面纵向只露 19%。
+ *
+ * 给首页 header 一个固定高度，让封面主体（玩偶 + 书脊）能看清 —— 与文章页
+ * 有标题/描述撑高 header 时的观感一致。360px 是最终取舍点（400px 偏高，
+ * 正文被挤得太少）：H5 一屏能同时看到封面与第一张卡片。
+ *
+ * 注意这是「图片放大」不是「露出更多」：cover 取较大缩放比，加高后横向可见
+ * 范围从 80% 收窄到约 39%。想真正看到更多内容得换竖构图封面。
+ *
+ * 桌面端用 min() 按视口比例封顶：窄窗口（1024–1280）下 360px 会占掉近半屏，
+ * 270px 起、随视口放宽到 360px。
+ *
+ * 【取景往左平移】
+ * H5 横向只露 39%（约 753px 原图宽度），此前默认位置贴在画面左缘（旧的
+ * background-position: -20px），右侧的玩具木马被裁掉一半。整体往左移到
+ * -140px 后取景落在「书脊中段 + 木马摆件」：木马完整落在右侧三分之二处，
+ * 与左侧的站名/菜单形成左右平衡；再往左（-220px 起）左侧书脊会被切掉，
+ * 也看不到顶部玩偶的暗色背景，导航文字对比度变差。
+ *
+ * 【遮罩必须跟着一起长高】
+ * 遮罩是 header 的直接子 div（.bg-black-60），高度由内容撑开 —— 首页内容只有
+ * 导航，min-height 只作用在 header 上时遮罩仍停在 176px，封面下方那截
+ * 完全没有遮罩，书脊发亮、饱和度过高，和文章页（遮罩满铺 564px）
+ * 观感不一致。所以两个元素都要给 min-height。
+ * ------------------------------------------------------------------ */
+body.is-home header.cover,
+body.is-home header.cover > div {
+  min-height: 360px;
+}
+body.is-home header.cover {
+  background-position: 62% 0%;
+}
+/* 移动端另有旧规则 header.cover.default-cover { background-position: -20px top !important }
+ *（文件前部「移动端封面图样式」），几乎贴左边缘；首页想再往左移只能更高优先级 + !important。 */
+@media screen and (max-width: 768px) {
+  body.is-home header.cover.default-cover {
+    background-position: -140px top !important;
+  }
+}
+@media screen and (min-width: 60em) {
+  body.is-home header.cover,
+  body.is-home header.cover > div {
+    min-height: min(360px, 30vh);
   }
 }
 

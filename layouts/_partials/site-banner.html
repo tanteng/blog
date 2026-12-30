@@ -53,13 +53,16 @@
         style="background-image: url('{{ $featured_image }}');">
   <div class="{{ $cover_dimming_class }}">
     {{ partials.Include "site-navigation.html" $page }}
+    {{- /* omit_header_text：整块文字区（标题 + 描述）都不渲染。
+           条件必须包住外层 div —— 写在 div 内部会留下一个带 pv4 pv6-l 的空壳，
+           桌面端凭空多出 8rem 空白。首页用它去掉与 logo 重复的 h1。 */ -}}
+    {{ if not $page.Params.omit_header_text }}
     <div class="{{ $page.Param "header_section_class" | compare.Default "tc-l pv4 pv6-l ph3 ph4-ns" }}">
-      {{ if not $page.Params.omit_header_text }}
-        {{ partials.Include "header/content.html" (collections.Dictionary
-            "page" $page
-            "variant" $variant
-            "featured_image" $featured_image) }}
-      {{ end }}
+      {{ partials.Include "header/content.html" (collections.Dictionary
+          "page" $page
+          "variant" $variant
+          "featured_image" $featured_image) }}
     </div>
+    {{ end }}
   </div>
 </header>

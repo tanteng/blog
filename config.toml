@@ -34,16 +34,21 @@ weight = 1
   priority = 0.5
 
 [menu]
+  # 用 pageRef 而不是 url：Hugo 的 IsMenuCurrent / HasMenuCurrent 只对 pageRef
+  # 生效，用 url 时官方 navigation/menu.html 输出的 aria-current 永远为空，
+  # 导航就没有「当前页」指示。pageRef 会自动生成 href，无需再写 url。
+  # 实测：首页 / /posts/ / /about/ 输出 aria-current=page，文章详情页的
+  # 「文章」项输出 aria-current=true（HasMenuCurrent 覆盖 section 下的页面）。
   [[menu.main]]
     identifier = "home"
     name = "首页"
-    url = "/"
+    pageRef = "/"
     weight = -1
 
   [[menu.main]]
     identifier = "posts"
     name = "文章"
-    url = "/posts/"
+    pageRef = "/posts"
     weight = 1
 
   [[menu.main]]
@@ -55,7 +60,7 @@ weight = 1
   [[menu.main]]
     identifier = "about"
     name = "关于"
-    url = "/about/"
+    pageRef = "/about"
     weight = 10
 
 [pagination]
