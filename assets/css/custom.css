@@ -1376,14 +1376,15 @@ body.tv-lock { overflow: hidden; }
  * 骑马企鹅 478）。只在两种构图完全不同的屏幕形态各裁一张：
  *   手机竖屏 <37.5em（<600px）  cover-h5.jpg 780×780（1:1），高 375
  *     → 裁原图 x=170–865 全高：大企鹅头 + 红围巾 + 书脊 + 玩具企鹅全入画
- *   平板 37.5em–59.99em（600–959px）  同一张 cover-pc-v6.jpg，高 375
+ *   平板 37.5em–59.99em（600–959px）  同一张 cover-pc-v7.jpg，高 375
  *     → 导航是 H5 堆叠式（≈180px），装不下 240px 级高度；横向裁左侧
- *   PC ≥60em（960px+）         cover-pc-v6.jpg 1920×420（4.57:1），
+ *   PC ≥60em（960px+）         cover-pc-v7.jpg 1920×420（4.57:1），
  *     高 clamp(240px, 21.88vw, 420px)
- *     → 裁原图 y=15–435：躺着的企鹅整只（只裁掉 15px 绒毛顶）+ 书脊
- *       185px（占图高 44%，书脊标题基本都能看到）。底边 435 停在玩具
- *       头顶 447 之上 12px，不会切到玩具 —— 这是不出现「半个玩具头」
- *       的最大高度；再高就得整只玩具入画（≥660 高，2.9:1，吃 2/3 屏）。
+ *     → 原图取窗 x=140–1920、y=30–419（1780×389，4.57:1）再 LANCZOS 放大回
+ *       1920×420（×1.08）。相对 v6（x 0–1920、y 15–435）整体左移 140px：
+ *       去掉最左侧的红色盒子，右侧多露出两本书脊；代价是顶部绒毛再裁 15px、
+ *       底部书脊再裁 16px。躺着的企鹅整只仍在；底边 419 离玩具头顶 447
+ *       还有 28px，不会切到玩具。
  *       等比对照：320 高（6:1）最多只能装 320px 高的画面，企鹅（y 0–240）
  *       和书（y 240–447）加起来 447px，放不下 —— 想两者都多露只能加高。
  *
@@ -1391,17 +1392,17 @@ body.tv-lock { overflow: hidden; }
  *   21.88vw = 420/1920 = 图比例 4.57:1 的倒数，1097–1920 宽容器比例
  *   恒为 4.57 → 整图零裁切（1280/1366/1440/1536/1600/1920 全整图）；
  *   ≤1097 触 240px 下限，容器变窄 → cover 横向裁右侧书脊
- *   （960 宽可见原图 x 0–1680、768 宽可见 x 0–1344，保住企鹅头 + 书脊）；
+ *   （960 宽可见约原图 x 140–1697、768 宽 x 140–1386，保住企鹅头 + 书脊）；
  *   ≥1920 封顶 420px，容器变扁 → cover 纵向裁底部（y 贴 0，2560 宽时
- *   可见原图 y 15–330，企鹅 + 书脊上半仍在）。
+ *   可见原图 y 30–345，企鹅 + 书脊上半仍在）。
  *   各视口占比：1920×950 → 420px（44%）、1440×800 → 315px（39%）、
  *   1280×800 → 280px（35%）、1024×768 → 240px（31%）、768×1024 → 23%。
  *   高度只跟宽度走、不跟 vh：同一屏幕拉高拉矮窗口 banner 不动。
  *
- * 【图放哪】static/images/cover/（cover-h5 / cover-pc-v6），CSS 写根相对路径
+ * 【图放哪】static/images/cover/（cover-h5 / cover-pc-v7），CSS 写根相对路径
  * /images/cover/xxx.jpg —— 线上落到 https://blog.tanteng.space/images/...，
  * 本地 hugo server 也直接读。换图覆盖同名文件；大改构图时连文件名一起
- * 升版（如 cover-pc → cover-pc-v6）来躲 CDN/浏览器对旧 URL 的强缓存。自定义封面
+ * 升版（如 cover-pc-v6 → cover-pc-v7）来躲 CDN/浏览器对旧 URL 的强缓存。自定义封面
  * （:not(.default-cover)）保留内联背景图，下面的 .default-cover 规则不命中。
  *
  * 各页 body class 由 baseof 按 .Kind 生成 is-<kind>：is-home / is-page /
@@ -1436,7 +1437,7 @@ body.is-page header.cover > div {
 /* 平板 + PC（≥37.5em / 600px）：6:1 宽屏裁切图，贴左上保企鹅头 */
 @media screen and (min-width: 37.5em) {
   header.cover.default-cover {
-    background-image: url("/images/cover/cover-pc-v6.jpg") !important;
+    background-image: url("/images/cover/cover-pc-v7.jpg") !important;
     background-position: 0% 0% !important;
     background-size: cover !important;
   }
