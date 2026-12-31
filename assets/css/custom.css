@@ -104,13 +104,9 @@ tbody tr:hover td {
   }
 }
 
-/* 移动端封面图样式 */
+/* 移动端封面图样式（默认封面的图与位置改由文末「全站 banner 高度与取景」
+ * 按断点分档设置，这里不再写死 -20px 偏移） */
 @media screen and (max-width: 768px) {
-  /* 默认封面：靠左偏移 */
-  header.cover.default-cover {
-    background-size: cover !important;
-    background-position: -20px top !important;
-  }
   /* 文章自定义封面：正常居中 */
   header.cover:not(.default-cover) {
     background-size: cover !important;
@@ -1275,8 +1271,9 @@ body.tv-lock { overflow: hidden; }
  * rgba(255,255,255,.9)。按 WCAG 取「文字正下方最亮像素」算，最坏情况：logo
  * 2.75:1、搜索框 2.33:1、菜单项 2.20–2.30:1，全部不到 AA 4.5:1 的一半
  * （区域均值好看是假象 —— 首页项均值 12.3:1 只是正好落在深色玩偶上）。
- * 两条修法叠加：导航区再叠一层渐变压暗（只压导航，封面下半部分保持通透）+
- * 文字提到纯白并加局部投影。
+ * 修法：文字提到纯白 + 局部投影。曾同时给导航区再叠一层渐变压暗，但两层
+ * 遮罩叠出「上深下浅」的硬边（像两块遮罩），已去掉；只靠 bg-black-60 +
+ * 纯白 + 投影实测最坏对比度 5.75:1（各断点 5.75–7.3:1），AA 4.5 已通过。
  *
  * 【3. 触控热区 —— 回归，已补回】
  * 官方 H5 原本给菜单项 `min-height: 2.75rem`（44px）和 `padding: .5rem 0`，
@@ -1303,15 +1300,13 @@ body.tv-lock { overflow: hidden; }
     display: flex !important;
   }
 
-  /* 2) 导航区渐变压暗 —— 只压导航，封面下半部分保持通透 */
-  .ananke-nav {
-    background: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.62) 0%,
-      rgba(0, 0, 0, 0.42) 70%,
-      rgba(0, 0, 0, 0.28) 100%
-    );
-  }
+  /* 2) 导航文字纯白 + 投影，不再单独压暗。
+   *    此前这里给 .ananke-nav 叠过一层 linear-gradient（顶部 62% → 28%），
+   *    本意是补 H5 导航对比度；但 header 本身已有 bg-black-60 遮罩，两层
+   *    叠加后导航区比下方封面深一档，且 .ananke-nav 的底边是硬边，看起来
+   *    像两块不同深浅的遮罩（实际上确实是两层）。实测只靠 bg-black-60，
+   *    导航区白字最坏对比度 5.75:1（各断点 5.75–7.3:1，AA 4.5 通过），
+   *    再加投影足够了，所以去掉这层渐变，只留一个遮罩。 */
   .ananke-nav-brand,
   .ananke-nav-link {
     color: #fff;
@@ -1375,45 +1370,52 @@ body.tv-lock { overflow: hidden; }
 }
 
 /* ------------------------------------------------------------------ *
- * 全站 banner 高度与取景
+ * 全站 banner 高度与取景（按断点分档裁切图）
  *
- * 首页用 omit_header_text 去掉了文字区（h1 与 logo 重复），header 只剩导航：
- * H5 176px、桌面 87px；文章页无描述时也只有一行标题。封面图是 1920x695
- * （2.76:1 宽幅），header 矮时主体被压得很小、书脊文字看不清。
+ * 封面原图 1920×695（2.76:1）。此前用 background-size: cover 把同一张图
+ * 塞进各种比例的容器 —— 窗口宽/高一变，cover 缩放比就变：960px 宽横向
+ * 裁 30%，2560×1080 超宽屏纵向裁 40%；H5 靠 -70px 偏移硬凑构图。
  *
- * 现在给所有带封面的页面一个统一的 min-height：
- *   - H5（<60em）统一 375px（取 /about/ 原高度，一屏能看到封面 + 首张卡片）
- *   - PC（≥60em）统一 min(420px, 48vh)：900 高的视口 420px、768 高的笔记本
- *     368px，避免封面吃掉整屏
- * 文字多的页面（长标题 + 描述的文章）自然撑高时以内容为准，min-height 只兜底。
- * 注意这是「图片放大」不是「露出更多」：cover 取较大缩放比，H5 加高后横向可见
- * 范围收窄到约 39%，想真正看到更多内容得换竖构图封面。
+ * 现在按断点分三张裁切图，并让容器比例在各档内恒定（或接近图比例），
+ * 任意窗口下构图一致：
+ *   手机 <37.5em（<600px）     高 375，1:1 图 780×780
+ *   平板 37.5em–59.99em        高 375，2:1 图 1390×695
+ *   PC   ≥60em（960px+）       高 clamp(440px, 36.2vw, 560px)，
+ *                              960–1547 用原图 2.76:1，≥1548 换宽屏图 3.43:1
  *
- * 【取景】
- *   - H5：文件前部「移动端封面图样式」用
- *     header.cover.default-cover { background-position: -20px top !important }，
- *     这里用 body 前缀 + !important 覆盖成 -70px top，让躺着的大玩偶、左侧
- *     书脊和右侧木马摆件都入画；自定义封面（:not(.default-cover)）仍居中。
- *   - PC：y=10%（bg-top 是 0%、bg-center 是 50%）。高度收到 420px 后宽屏
- *     （1920/2560）上图片按宽度铺满、纵向有 275–507px 余量，贴顶部才能把
- *     躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75% 只剩
- *     肚皮一条、30% 也切到头部。1440 宽下按高度铺满、没有纵向余量，位置不变。
- *   - 首页另加横向 62%：横向裁掉约 15% 时往左让右侧摆件完整入画。
- *   - H5 与 PC 用互斥媒体查询（max-width:59.99em / min-width:60em）分开。
+ * 【图放哪】三张裁切图在 static/images/cover/（cover-h5 / cover-tablet /
+ * cover-pc），CSS 里写根相对路径 /images/cover/xxx.jpg —— 线上自动落到
+ * https://blog.tanteng.space/images/cover/xxx.jpg，本地 hugo server 也能
+ * 直接读到，不依赖外部图床。960–1547 档用的原图是 static/images/
+ * blog-cover.jpg（首页 featured_image 走 https://blog.tanteng.space/
+ * images/blog-cover.jpg）。换图只需覆盖 static/images/cover/ 下同名文件。
  *
- * 【遮罩必须跟着一起长高】
- * 遮罩是 header 的直接子 div（.bg-black-60），高度由内容撑开 —— 首页内容只有
- * 导航，min-height 只作用在 header 上时遮罩仍停在 176px，封面下方那截
- * 完全没有遮罩，书脊发亮、饱和度过高。所以 header 和遮罩 div 两个都要给
- * min-height。
+ * 【取景与裁切来源】
+ *   - 手机 1:1：裁原图 x=170–865（y 全高）。左=大企鹅头+红围巾，中=书脊，
+ *     右=戴耳机的小企鹅+木马。320 窄屏（0.85 比例）横向裁 15%，
+ *     位置 45% 0% 往左让头不被切。
+ *   - 平板 2:1：裁原图 x=130–1520。企鹅头→木马→小企鹅→红围巾企鹅公仔
+ *     →Linux 书。600–700 窄平板（比例 1.6–1.9）会横向裁，位置 0% 0% 从
+ *     左侧起保企鹅头；959 宽（2.56）改纵向裁 22%，0% 顶部保住头。
+ *   - PC 原图段（960–1547）：36.2vw = 695/1920 的图比例，1215–1547 宽
+ *     容器比例恒为 2.76 → 整图零裁切（1280/1366/1440/1536 全整图）；
+ *     960–1215 有 440px 下限，比例 2.18–2.76，最多横裁 21%，
+ *     position-x 20% 贴左保企鹅头。
+ *   - PC 宽屏图 ≥1548（1920×560，3.43:1，裁掉原图底部 135px 书架下沿）：
+ *     1548–1920 横向裁 ≤19%（position-x 25% 贴左保头），1920 整图，
+ *     1920–2560 纵向裁 ≤25%（position-y 0% 贴顶保企鹅头+书脊上半）。
+ *   - PC 高度不再用 62vh：同一屏幕拉高/拉矮窗口 banner 不变，高度只跟
+ *     宽度走（36.2vw），440 兜底、560 封顶。
+ *   - 自定义封面（:not(.default-cover)）保留内联背景图，下面的
+ *     .default-cover 规则不命中它。
+ *
+ * 各页 body class 由 baseof 按 .Kind 生成 is-<kind>：is-home / is-page /
+ * is-section / is-taxonomy / is-term 都套同一组最小高度，文字多的页面
+ * 自然撑高时以内容为准。
+ *
+ * 【遮罩必须跟着一起长高】遮罩是 header 的直接子 div（.bg-black-60），
+ * 只给 header min-height 时遮罩仍停在导航高度，所以两个元素都要给。
  * ------------------------------------------------------------------ */
-/* 全站 banner 最小高度：H5 统一 375px（/about/ 原高度），PC 在 ≥60em 里
- * 覆盖为 min(420px, 48vh)。覆盖全部页面类型 —— body class 由 baseof.html
- * 按 .Kind 生成 is-<kind>：is-home 首页、is-page 单页（about / search /
- * 文章）、is-section 栏目（/posts/ /notes/）、is-taxonomy 分类标签总览
- * （/categories/ /tags/）、is-term 具体词条页（/categories/xxx/ /tags/xxx/
- * ——注意是 is-term 不是 is-taxonomy，早先漏了它导致词条页停在 497px）。
- * 文字多的页面（如长标题文章）自然撑高时以内容为准，最小高度只兜底。 */
 body.is-home header.cover,
 body.is-home header.cover > div,
 body.is-section header.cover,
@@ -1426,32 +1428,38 @@ body.is-page header.cover,
 body.is-page header.cover > div {
   min-height: 375px;
 }
-body.is-home header.cover {
-  background-position: 62% 10%;
-}
 
-/* H5（<60em）统一取景：以 /about/ 原有的 -20px top 为基准再往左挪到 -70px，
- * 让躺着的玩偶、左侧书脊和右侧木马摆件都进画。
- * 文件前部「移动端封面图样式」在 max-width:768px 下用
- * header.cover.default-cover { background-position: -20px top !important }，
- * 这里用 body 前缀提高优先级 + !important 覆盖；自定义封面
- * （:not(.default-cover)）仍保持居中，不受影响。
- * H5 与 PC 的样式用媒体查询彻底分开：H5 走 max-width:59.99em，PC 走
- * min-width:60em，两边互斥、互不覆盖。 */
-@media screen and (max-width: 59.99em) {
-  body header.cover.default-cover {
-    background-position: -70px top !important;
+/* 手机（<37.5em / 600px）：1:1 裁切图 */
+@media screen and (max-width: 37.49em) {
+  header.cover.default-cover {
+    background-image: url("/images/cover/cover-h5.jpg") !important;
+    background-position: 45% 0% !important;
+    background-size: cover !important;
   }
 }
 
-/* PC 端所有 banner 的取景贴顶部：y=10%（bg-top 是 0%、bg-center 是 50%）。
- * 高度收到 420px 后宽屏（1920/2560）上图片按宽度铺满、纵向有 275–507px 余量，
- * 贴顶部才能把躺着的那只企鹅（头部 + 红围巾 + 白肚子）完整露出来；试过 75%
- * 会只剩玩偶肚皮一条、头被裁掉，30% 也切到头部。1440 宽下封面按高度铺满、
- * 整张图已完整显示，没有纵向余量，位置不变。 */
+/* 平板（37.5em–59.99em / 600–959px）：2:1 裁切图 */
+@media screen and (min-width: 37.5em) and (max-width: 59.99em) {
+  header.cover.default-cover {
+    background-image: url("/images/cover/cover-tablet.jpg") !important;
+    background-position: 0% 0% !important;
+    background-size: cover !important;
+  }
+}
+
+/* PC（≥60em / 960px）：960–1547 用内联的原图，贴左上 */
 @media screen and (min-width: 60em) {
-  header.cover {
-    background-position-y: 10%;
+  header.cover.default-cover {
+    background-position: 20% 0% !important;
+    background-size: cover !important;
+  }
+}
+
+/* PC 宽屏（≥96.75em / 1548px）：换 3.43:1 裁切图，贴左上 */
+@media screen and (min-width: 96.75em) {
+  header.cover.default-cover {
+    background-image: url("/images/cover/cover-pc.jpg") !important;
+    background-position: 25% 0% !important;
   }
 }
 
@@ -1477,15 +1485,14 @@ body.page-search header.cover > div > .tc-l {
   margin-bottom: auto;
 }
 
-/* PC（≥60em）所有页面统一高度 min(420px, 48vh)。
+/* PC（≥60em）所有页面统一高度 clamp(440px, 36.2vw, 560px)（见上方说明）。
  *
  * 【为什么文章页也要把 pv6-l 上下内边距归零】
  * 之前文章页保留 pv6-l（上下各 128px），文字多的文章自然撑到 619–691px，
  * 词条页/列表页只有 368–420px。banner 用 background-size: cover，缩放比
  * 由「容器高度」决定 —— 高度不同 → 缩放不同 → 同一张封面在两页上大小、
- * 取景范围都不一样（1024×768 下词条页可见原图 1432×695，文章页 1150×695）。
- * 归零内边距后文章标题/描述自然高约 276px，普通标题在 1024×768（368px）里
- * 放得下、高度锁到 min(420px, 48vh)；超长标题仍按内容撑高，取景会略变。
+ * 取景范围都不一样。归零内边距后文章标题/描述自然高约 276px，在 1024 宽
+ * 的 440px 里放得下，所有页面高度锁到同一值，取景完全一致。
  * 只有标题+描述长到超过剩余高度（> 容器高 - 导航高）时才仍按内容撑高。 */
 @media screen and (min-width: 60em) {
   body.is-home header.cover,
@@ -1502,7 +1509,7 @@ body.page-search header.cover > div > .tc-l {
   body.page-search header.cover > div,
   body.is-page header.cover,
   body.is-page header.cover > div {
-    min-height: min(420px, 48vh);
+    min-height: clamp(440px, 36.2vw, 560px);
   }
 
   /* 文字区吃满剩余高度并居中，pv6-l 的上下内边距归零 —— 居中后不需要这层

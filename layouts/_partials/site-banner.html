@@ -39,7 +39,7 @@
 
 {{- $featured_image := partials.Include "func/GetFeaturedImage.html" $page -}}
 {{- if not $featured_image -}}
-  {{- $featured_image = site.Params.featured_image | default "https://tanteng.space/blog-cover.jpg" | urls.AbsURL -}}
+  {{- $featured_image = site.Params.featured_image | default "https://blog.tanteng.space/images/blog-cover.jpg" | urls.AbsURL -}}
 {{- end -}}
 
 {{- $featured_image_class := cond $is_site

@@ -1,6 +1,6 @@
 ---
 title: ""
-featured_image: "https://tanteng.space/blog-cover.jpg"
+featured_image: "https://blog.tanteng.space/images/blog-cover.jpg"
 featured_image_class: "cover bg-top"
 description: ""
 # 首页的 header h1 与导航 logo 文字相同（都回落成站点名），且首页列表本身就是
