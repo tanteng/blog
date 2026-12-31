@@ -1374,8 +1374,10 @@ body.tv-lock { overflow: hidden; }
  *
  * 封面原图 1920×695（2.76:1），y≈447 起是两个玩具企鹅（口罩企鹅 447、
  * 骑马企鹅 478）。只在两种构图完全不同的屏幕形态各裁一张：
- *   手机竖屏 <37.5em（<600px）  cover-h5.jpg 780×780（1:1），高 375
- *     → 裁原图 x=170–865 全高：大企鹅头 + 红围巾 + 书脊 + 玩具企鹅全入画
+ *   手机竖屏 <37.5em（<600px）  cover-h5-v2.jpg 780×780（1:1），高 375
+ *     → 裁原图 x=135–830 全高（v1 是 x=170–865，整体右挪 35px）：大企鹅头 +
+ *       红围巾 + 书脊 + 玩具企鹅入画；左缘完整露出《教父宝典》+ 留白，
+ *       右缘木马尾巴略裁。320 窄屏横向裁 15%，position 45% 0% 往左让头不被切。
  *   平板 37.5em–59.99em（600–959px）  同一张 cover-pc-v8.jpg，高 375
  *     → 导航是 H5 堆叠式（≈180px），装不下 240px 级高度；横向裁左侧
  *   PC ≥60em（960px+）         cover-pc-v8.jpg 1920×420（4.57:1），
@@ -1400,7 +1402,7 @@ body.tv-lock { overflow: hidden; }
  *   1280×800 → 280px（35%）、1024×768 → 240px（31%）、768×1024 → 23%。
  *   高度只跟宽度走、不跟 vh：同一屏幕拉高拉矮窗口 banner 不动。
  *
- * 【图放哪】static/images/cover/（cover-h5 / cover-pc-v8），CSS 写根相对路径
+ * 【图放哪】static/images/cover/（cover-h5-v2 / cover-pc-v8），CSS 写根相对路径
  * /images/cover/xxx.jpg —— 线上落到 https://blog.tanteng.space/images/...，
  * 本地 hugo server 也直接读。换图覆盖同名文件；大改构图时连文件名一起
  * 升版（如 cover-pc-v7 → cover-pc-v8）来躲 CDN/浏览器对旧 URL 的强缓存。自定义封面
@@ -1429,7 +1431,7 @@ body.is-page header.cover > div {
 /* 手机（<37.5em / 600px）：1:1 裁切图 */
 @media screen and (max-width: 37.49em) {
   header.cover.default-cover {
-    background-image: url("/images/cover/cover-h5.jpg") !important;
+    background-image: url("/images/cover/cover-h5-v2.jpg") !important;
     background-position: 45% 0% !important;
     background-size: cover !important;
   }
