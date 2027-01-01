@@ -1377,7 +1377,9 @@ body.tv-lock { overflow: hidden; }
  *   手机竖屏 <37.5em（<600px）  cover-h5-v2.jpg 780×780（1:1），高 375
  *     → 裁原图 x=135–830 全高（v1 是 x=170–865，整体右挪 35px）：大企鹅头 +
  *       红围巾 + 书脊 + 玩具企鹅入画；左缘完整露出《教父宝典》+ 留白，
- *       右缘木马尾巴略裁。320 窄屏横向裁 15%，position 45% 0% 往左让头不被切。
+ *       右缘木马尾巴略裁。H5 一律按宽度铺、贴顶（100% auto），不随文章页
+ *       header 被长标题撑高而放大，全站（首页/列表/文章）取景一致，详见
+ *       下方 H5 媒体查询里的说明。
  *   平板 37.5em–59.99em（600–959px）  同一张 cover-pc-v8.jpg，高 375
  *     → 导航是 H5 堆叠式（≈180px），装不下 240px 级高度；横向裁左侧
  *   PC ≥60em（960px+）         cover-pc-v8.jpg 1920×420（4.57:1），
@@ -1428,12 +1430,20 @@ body.is-page header.cover > div {
   min-height: 375px;
 }
 
-/* 手机（<37.5em / 600px）：1:1 裁切图 */
+/* 手机（<37.5em / 600px）：1:1 裁切图，按宽度铺满、贴顶，不随 header 高度缩放。
+ * 文章页标题/描述长时 header 会被内容撑高（首页 375，长标题文章可到 500+），
+ * 用 cover 会改按高度放大（560/375≈1.5×）→ 横幅取景和首页对不上。
+ * 改成 100% auto：图恒为「容器宽 × 容器宽」贴顶（390 宽 → 390×390），
+ * 首页 375 高时底裁 15px，和原来 cover 的呈现一致；文章页超出 390 的
+ * 部分用底部采样色 #ceae8b（书架木板平均色，再经 bg-black-60 压暗）续上，
+ * 全站（首页/列表/词条/文章）取景一致。 */
 @media screen and (max-width: 37.49em) {
   header.cover.default-cover {
     background-image: url("/images/cover/cover-h5-v2.jpg") !important;
-    background-position: 45% 0% !important;
-    background-size: cover !important;
+    background-position: left top !important;
+    background-size: 100% auto !important;
+    background-repeat: no-repeat !important;
+    background-color: #ceae8b !important;
   }
 }
 
